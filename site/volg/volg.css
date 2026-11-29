@@ -56,7 +56,8 @@
 .klsub{font-size:12px;color:var(--muted);margin-top:2px;margin-bottom:14px}
 .wbt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:var(--radius-lg);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.35);margin-bottom:14px}
 .wbt-lbl{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--green-t)}
-.wbt-lbl i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:adem 2s ease-in-out infinite}
+.wbt-lbl i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.kaart.speelt .wbt-lbl i{animation:adem 2s ease-in-out infinite}
 @keyframes adem{50%{opacity:.35}}
 .wbt b{display:block;font:700 24px 'Space Mono',monospace;margin-top:2px}
 .wbt-knop{display:flex;align-items:center;gap:7px;height:44px;padding:0 18px;border-radius:var(--radius-pill);background:var(--red);color:#fff;font-size:14px;font-weight:600}

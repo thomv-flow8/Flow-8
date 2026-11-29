@@ -123,7 +123,7 @@
         var vg = $(k, '[data-vg]'); vg.textContent = '18/22'; vg.classList.remove('klaar');
         var sec = 41 * 60 + 8, klok = $(k, '[data-klok]');
         var zet = function(){ klok.textContent = '00:' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); };
-        zet(); k._klok = setInterval(function(){ sec++; zet(); }, 1000);
+        zet(); if (k._speelt) k._klok = setInterval(function(){ sec++; zet(); }, 1000);   // klok loopt pas tijdens het afspelen
       },
       eind: function(k){
         var vg = $(k, '[data-vg]'); vg.textContent = '22/22'; vg.classList.add('klaar');
@@ -207,15 +207,25 @@
     soorten[k.dataset.soort].reset(k);
   }
   function speel(k){
-    reset(k);
-    var s = soorten[k.dataset.soort];
-    if (rust) { s.eind(k); return; }
-    s.speel(k, function(ms, f){ k._t.push(setTimeout(f, ms)); });
+    k._speelt = true; reset(k); k.classList.add('speelt');
+    var eind = 0;
+    soorten[k.dataset.soort].speel(k, function(ms, f){ eind = Math.max(eind, ms); k._t.push(setTimeout(f, ms)); });
+    k._t.push(setTimeout(function(){ k._speelt = false; }, eind + 400));
   }
   kaarten.forEach(function(k){ var s = soorten[k.dataset.soort]; if (s.init) s.init(k); schaal(k); ro.observe(k); reset(k); });
-  // Eén keer afspelen zodra de kaart voor de helft in beeld is.
+  // Met een muis: afspelen bij hover (of toetsenbordfocus); de eindstand blijft staan en een volgende hover
+  // speelt opnieuw. Zonder hover (telefoon, tablet): één keer afspelen zodra de kaart voor de helft in beeld is.
+  // Bij "minder beweging": meteen de eindstand, zonder animatie.
+  var hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting) { io.unobserve(e.target); e.target._klaar.then(function(){ schaal(e.target); speel(e.target); }); } });
   }, { threshold: .5 });
-  kaarten.forEach(function(k){ io.observe(k); });
+  kaarten.forEach(function(k){
+    if (rust) { k._klaar.then(function(){ schaal(k); soorten[k.dataset.soort].eind(k); }); return; }
+    if (!hover) { io.observe(k); return; }
+    var kaart = k.getRootNode().host.closest('.volg-kaart');
+    var start = function(){ if (!k._speelt) k._klaar.then(function(){ schaal(k); speel(k); }); };
+    kaart.addEventListener('mouseenter', start);
+    kaart.addEventListener('focus', start);
+  });
 })();
