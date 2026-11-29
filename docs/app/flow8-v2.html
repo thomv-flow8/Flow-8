@@ -4792,7 +4792,17 @@ function _renderWerkbonInvul(werkbonId, wb, uren, fotos, documenten, forceerComp
     // Wacht op een eventueel nog niet opgeslagen bevinding, anders toont het
     // overzichtsscherm de vorige tekst.
     var _klaar = (typeof window._wbBevFlush === 'function') ? window._wbBevFlush() : Promise.resolve();
-    Promise.resolve(_klaar).then(function(){ _wbAfrondDialoog(state); });
+    Promise.resolve(_klaar).then(function(){
+      // Loopt je werktijd nog, dan eerst stoppen: anders mist het afrondscherm die uren.
+      var _mij = getMijnMedId();
+      var _klok = _mij && state.wb.timerActief && state.wb.timerActief[_mij];
+      if(_klok){
+        toast('Stop eerst je werktijd, dan komen de uren op de bon','warning');
+        _wbTimerStopDialoog(state, _mij, _klok, function(){ _wbAfrondDialoog(state); });
+        return;
+      }
+      _wbAfrondDialoog(state);
+    });
   });
 
   var pdfBtn = document.getElementById('wb-pdf');
@@ -5124,7 +5134,7 @@ function _wbTimerStart(state, medId){
 }
 
 // Stop: bevestig-dialoog met Van/Tot vooringevuld (editbaar) + omschrijving; voegt de regel toe aan Uren.
-function _wbTimerStopDialoog(state, medId, actief){
+function _wbTimerStopDialoog(state, medId, actief, naOpslaan){
   var nu = new Date();
   var stopTijd = String(nu.getHours()).padStart(2,'0')+':'+String(nu.getMinutes()).padStart(2,'0');
   var mi = _wbMedInfo(medId);
@@ -5171,6 +5181,7 @@ function _wbTimerStopDialoog(state, medId, actief){
         _wbUpdateBadge('uren', state.uren.length);
         _wbTimerRerender(state);
         toast('Werktijd toegevoegd aan uren','success');
+        if(typeof naOpslaan === 'function') naOpslaan();
       })
       .catch(function(e){ toast('Mislukt: '+(e.message||e),'error'); });
   });
@@ -40781,7 +40792,7 @@ function _woTimerTik(){
     els.forEach(function(el){ el.textContent = tekst; });
   }, 1000);
 }
-function _woTimerKnop(scope){
+function _woTimerKnop(scope, naStop){
   var st = _woDetailState; if(!st) return;
   var mij = (typeof getMijnMedId==='function') ? getMijnMedId() : null; if(!mij) return;
   var actief = st.wo.timerActief ? st.wo.timerActief[mij] : null;
@@ -40811,6 +40822,7 @@ function _woTimerKnop(scope){
     fsWerkorderBijwerken(st.id, veld).catch(function(e){ toast('Klok stoppen mislukt: '+(e.message||e),'error'); });
     if(st.wo.timerActief) delete st.wo.timerActief[mij];
     _woRenderDetail();
+    if(typeof naStop === 'function') naStop();
   });
 }
 
@@ -41630,6 +41642,14 @@ function _woBlokAfronden(bi, zonderMail){
     toast('Zet eerst een handtekening voordat je afrondt','warning');
     return;
   }
+  // Alleen een klok in dít blok stoppen; een klok in een ander blok hoort bij werk dat nog loopt.
+  var _mij = (typeof getMijnMedId==='function') ? getMijnMedId() : null;
+  var _klok = _mij && st.wo.timerActief && st.wo.timerActief[_mij];
+  if(_klok && _klok.scope === skey){
+    toast('Stop eerst je werktijd, dan komen de uren op dit blok','warning');
+    _woTimerKnop(skey, function(){ _woBlokAfronden(bi, zonderMail); });
+    return;
+  }
 
   var mailNaar = bl.afronding && bl.afronding.mailNaar || 'kantoor';
   var wilMail = bl.afronding && bl.afronding.mail && zonderMail !== true;
@@ -41798,6 +41818,14 @@ function _woSimpelAfronden(zonderMail){
   var type = st.type, sec = (type&&type.secties)||{};
   if(sec.handtekening && !st.antwoorden._handtekening){
     toast('Zet eerst een handtekening voordat je afrondt','warning');
+    return;
+  }
+  // Loopt je werktijd nog, dan eerst stoppen en boeken; daarna gaat het afronden verder.
+  var _mij = (typeof getMijnMedId==='function') ? getMijnMedId() : null;
+  var _klok = _mij && st.wo.timerActief && st.wo.timerActief[_mij];
+  if(_klok){
+    toast('Stop eerst je werktijd, dan komen de uren op de werkorder','warning');
+    _woTimerKnop(_klok.scope, function(){ _woSimpelAfronden(zonderMail); });
     return;
   }
   // 'Afronden zonder versturen' slaat de mailstap over maar rondt verder identiek af.
