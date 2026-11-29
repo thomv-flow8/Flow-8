@@ -170,3 +170,65 @@
   sk.addEventListener('click', () => { const open = sk.getAttribute('aria-expanded') !== 'true'; sk.setAttribute('aria-expanded', open); sub.hidden = !open; });
   matchMedia('(min-width:821px)').addEventListener('change', e => { if (e.matches) zet(false); });
 })();
+
+// ── Ronde 1: hero met de camerarit, kaarten "Volg één opdracht" en de lichtlijn ertussen ──
+(function () {
+  const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const zichtbaar = (el, aan, uit, drempel) => {
+    if (!('IntersectionObserver' in window)) { aan(); return; }
+    new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? aan : uit)()), { threshold: drempel || 0 }).observe(el);
+  };
+
+  // Hero: bij "minder beweging" alleen het stilstaande beeld; buiten beeld pauzeren.
+  const rit = document.getElementById('rit');
+  if (rit) {
+    if (stil) { rit.removeAttribute('autoplay'); rit.pause(); }
+    else zichtbaar(rit, () => rit.play().catch(() => {}), () => rit.pause());
+    // De tijdlijn loopt mee met de video; klikken springt naar die plek.
+    const knoppen = [...document.querySelectorAll('.held-tijdlijn button')];
+    knoppen.forEach(k => k.addEventListener('click', () => { rit.currentTime = +k.dataset.t; if (!stil) rit.play().catch(() => {}); }));
+    const werk = () => {
+      const t = rit.currentTime;
+      knoppen.forEach(k => {
+        const van = +k.dataset.t, tot = +k.dataset.eind, aan = t >= van && t < tot;
+        k.classList.toggle('nu', aan);
+        k.style.setProperty('--v', aan ? ((t - van) / (tot - van)).toFixed(3) : 0);
+      });
+    };
+    rit.addEventListener('timeupdate', werk); werk();
+  }
+
+  // De lichtlijn: één doorlopend pad van kaart naar kaart, achter de kaarten langs.
+  // Zichtbaar in de tussenruimtes; de puls reist mee, ook "door" de kaarten heen.
+  const raster = document.querySelector('.volg-raster');
+  if (!raster) return;
+  const svg = raster.querySelector('.volg-lijn'), paden = [...svg.querySelectorAll('path')], puls = svg.querySelector('.vl-puls');
+  let anim = null;
+  const teken = () => {
+    const o = raster.getBoundingClientRect();
+    const r = [...raster.querySelectorAll('.volg-kaart')].map(k => { const b = k.getBoundingClientRect(); return { l: b.left - o.left, r: b.right - o.left, t: b.top - o.top, b: b.bottom - o.top, cx: (b.left + b.right) / 2 - o.left, cy: (b.top + b.bottom) / 2 - o.top }; });
+    if (r.length < 2) return;
+    svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`);
+    let d = `M ${r[0].cx} ${r[0].cy}`;
+    for (let i = 0; i < r.length - 1; i++) {
+      const a = r[i], b = r[i + 1];
+      if (Math.abs(a.cx - b.cx) < 4) {                     // onder elkaar (telefoon): recht omlaag
+        d += ` L ${b.cx} ${b.cy}`;
+      } else if (Math.abs(a.t - b.t) < 4) {                // naast elkaar: recht door de tussenruimte
+        d += ` L ${a.r} ${a.cy} L ${b.l} ${b.cy} L ${b.cx} ${b.cy}`;
+      } else {                                              // naar de volgende rij: omlaag, door de tussenruimte opzij, weer omlaag
+        const my = (a.b + b.t) / 2, rr = Math.min((b.t - a.b) / 2, 14), z = Math.sign(b.cx - a.cx) || 1;
+        d += ` L ${a.cx} ${my - rr} Q ${a.cx} ${my} ${a.cx + z * rr} ${my} L ${b.cx - z * rr} ${my} Q ${b.cx} ${my} ${b.cx} ${my + rr} L ${b.cx} ${b.cy}`;
+      }
+    }
+    paden.forEach(p => p.setAttribute('d', d));
+    if (stil) { puls.style.display = 'none'; return; }
+    const lengte = puls.getTotalLength();
+    puls.style.strokeDasharray = `26 ${lengte}`;
+    if (anim) anim.cancel();
+    anim = puls.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -lengte }], { duration: 9000, iterations: Infinity });
+  };
+  teken();
+  addEventListener('resize', teken);
+  if ('ResizeObserver' in window) new ResizeObserver(teken).observe(raster);
+})();

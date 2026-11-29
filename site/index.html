@@ -11,145 +11,67 @@
 </head>
 <body>
 <!-- deel:bovenin -->
-<section class="reis" id="reis">
-  <div class="podium">
-    <canvas id="doek" aria-label="Een lichtgevende 8 in de kleuren van het Flow 8-logo. Een lichtpunt, de opdracht, reist langs de 8 van kantoor naar monteur, werkplaats en klant."></canvas>
-    <div class="vignet" aria-hidden="true"></div>
-    <div class="korrel" aria-hidden="true"></div>
-    <div class="horizon" aria-hidden="true"></div>
-
-    <div class="intro" id="intro">
-      <h1>De brug tussen planner en monteur.</h1>
+<section class="held" id="top" aria-labelledby="held-kop">
+  <video class="held-video" id="rit" autoplay muted loop playsinline preload="auto" poster="{{w}}beeld/reis/rit-poster.webp" aria-label="Een camerarit langs een lichtlijn: van het planbord op kantoor naar de telefoon van de monteur, de mail bij de klant en de werkbank in de werkplaats.">
+    <source src="{{w}}beeld/reis/rit-720.mp4" type="video/mp4" media="(max-width: 900px)">
+    <source src="{{w}}beeld/reis/rit-1080.mp4" type="video/mp4">
+  </video>
+  <div class="held-waas" aria-hidden="true"></div>
+  <div class="wrap held-in">
+    <div class="held-kop">
+      <h1 id="held-kop">De brug tussen planner en monteur.</h1>
       <p>Geen briefjes, geen appjes, niets overtypen. Volg één opdracht door de dag: van de planning op kantoor tot de werkbon bij de klant.</p>
-      <div class="acties"><a class="knop groot" href="{{w}}contact/">Demo aanvragen</a><button class="link-pijl" type="button" data-ga="1">Volg een opdracht <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></button></div>
+      <div class="acties"><a class="knop groot" href="{{w}}contact/">Demo aanvragen</a><a class="link-pijl" href="#volg">Volg een opdracht <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></a></div>
     </div>
-
-    <div class="feiten" aria-label="In het kort">
-      <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Werkt op elke telefoon</span>
-      <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Live in twee weken</span>
-      <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15 16 9.5"/></svg>Eerste 3 maanden gratis</span>
-      <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/></svg>Servers in de EU</span>
-    </div>
-
-    <nav class="menu3d" aria-label="De dag van een opdracht">
-      <ol>
-        <li><button type="button" data-stap="1"><span>08:12</span>Kantoor</button></li>
-        <li><button type="button" data-stap="2"><span>10:05</span>Monteur</button></li>
-        <li><button type="button" data-stap="3"><span>10:40</span>Werkplaats</button></li>
-        <li><button type="button" data-stap="4"><span>11:30</span>Klant</button></li>
+    <div class="held-onder">
+      <ol class="held-tijdlijn" aria-label="Spring naar een plek in de video">
+        <li><button type="button" data-t="1.4" data-eind="6"><span>08:12</span>Kantoor</button></li>
+        <li><button type="button" data-t="6.2" data-eind="12"><span>10:05</span>Monteur</button></li>
+        <li><button type="button" data-t="12.2" data-eind="18"><span>10:06</span>Klant</button></li>
+        <li><button type="button" data-t="18.2" data-eind="27"><span>13:40</span>Werkplaats</button></li>
       </ol>
-    </nav>
-
-    <div id="uitlegs"></div>
-
-    <!-- 1 · Kantoor: de opdracht schuift in de planning -->
-    <figure class="scherm" data-scherm="1" data-b="600" data-h="384" aria-hidden="true">
-      <div class="binnen"><div class="m m-plan">
-        <div class="m-kop"><span class="titel">Planning</span><div class="m-seg"><span>Lijst</span><span class="aan">Week</span><span>Dag</span></div><div class="r"><span class="zacht" style="font-size:11px">3 – 5 november</span><span class="m-knop">+ Opdracht</span></div></div>
-        <div class="lijst"><div class="h4">IN TE PLANNEN</div></div>
-        <div class="m-kaartje k-o" style="left:18px;top:142px"><span class="t">Storing</span><b>Fam. Kok</b></div>
-        <div class="m-kaartje k-i" style="left:18px;top:188px"><span class="t">Installatie</span><b>VvE De Linde</b></div>
-        <div class="dagband" style="left:350px"></div>
-        <div class="kolkop" style="left:232px">MA<br><span style="font-weight:400">03-11</span></div>
-        <div class="kolkop vandaag" style="left:350px">DI<br><span style="font-weight:400">04-11</span></div>
-        <div class="kolkop" style="left:468px">WO<br><span style="font-weight:400">05-11</span></div>
-        <div class="rij" style="top:100px"></div><div class="rij" style="top:194px"></div><div class="rij" style="top:288px"></div>
-        <div class="mont" style="top:116px"><span class="av" style="background:#047857">DV</span><span><b>Daan</b><br><span class="zacht">Visser</span></span></div>
-        <div class="mont" style="top:210px"><span class="av" style="background:#3a56d4">SB</span><span><b>Sem</b><br><span class="zacht">Bakker</span></span></div>
-        <div class="mont" style="top:304px"><span class="av" style="background:#7c3aed">LS</span><span><b>Lotte</b><br><span class="zacht">Smit</span></span></div>
-        <div class="m-kaartje k-o" style="left:236px;top:110px"><span class="t">07:45</span><b>Bakkerij Smit</b></div>
-        <div class="vrij doel" style="left:354px;top:110px">08:30 vrij</div>
-        <div class="m-kaartje k-s" style="left:354px;top:152px"><span class="t">11:15</span><b>Hotel De Brug</b></div>
-        <div class="m-kaartje k-s" style="left:472px;top:110px"><span class="t">09:00</span><b>Garage Verbeek</b></div>
-        <div class="m-kaartje k-i" style="left:236px;top:204px"><span class="t">08:00</span><b>Kantoor Rijnzicht</b></div>
-        <div class="m-kaartje k-s" style="left:354px;top:204px"><span class="t">09:15</span><b>Fam. Bos</b></div>
-        <div class="m-kaartje k-w" style="left:354px;top:246px"><span class="t">13:00</span><b>Camping Rijnoord</b></div>
-        <div class="m-kaartje k-o" style="left:354px;top:298px"><span class="t">08:45</span><b>Sportpark Oost</b></div>
-        <div class="m-kaartje k-s" style="left:472px;top:298px"><span class="t">09:30</span><b>Fam. Jansen</b></div>
-        <div class="m-kaartje k-w" style="left:472px;top:340px"><span class="t">12:40</span><b>Basisschool De Wiek</b></div>
-        <div class="m-kaartje k-s vlieg"><span class="t">08:30</span><b>Fam. de Wit</b><span class="m-pil p1">Ingepland</span><span class="m-pil p2">Klaargezet</span></div>
-        <div class="m-toast"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Werkbon klaargezet op de telefoon van Daan</div>
-      </div></div>
-      <figcaption class="label">Voorbeeldgegevens · planning in Flow 8</figcaption>
-    </figure>
-
-    <!-- 2 · Monteur: de werkbon wordt afgerond -->
-    <figure class="scherm" data-scherm="2" data-b="300" data-h="566" aria-hidden="true">
-      <div class="binnen"><div class="m-tel"><div class="sch">
-        <div class="eiland"></div><div class="bar"><span>10:05</span><span>5G</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><span style="color:#3a56d4;font-weight:500">‹ Vandaag</span><span class="m-pil" style="background:#dbe4ff;color:#2f4bc8">Klaargezet</span></div>
-        <div class="mono zacht" style="margin-top:12px;font-size:10px">WB-2026-0142</div>
-        <div style="font-size:20px;font-weight:600;letter-spacing:-.01em">Fam. de Wit</div>
-        <div class="zacht">Lindelaan 12, Houten · Servicebeurt</div>
-        <div class="blok"><div class="h5">Checklist</div>
-          <div class="chk"><span class="vak"></span>Pomp gereinigd en gecontroleerd</div>
-          <div class="chk"><span class="vak"></span>Vlotter getest</div>
-          <div class="chk"><span class="vak"></span>Terugslagklep vervangen</div>
-        </div>
-        <div class="blok mat"><div class="h5">Materiaal</div><div style="display:flex;justify-content:space-between"><span>Terugslagklep 2 inch</span><span class="zacht">1 st</span></div></div>
-        <div class="blok"><div class="h5">Handtekening klant</div>
-          <svg class="hand" viewBox="0 0 240 70" width="100%" height="64" fill="none" stroke="#0d0f14" stroke-width="2.2" stroke-linecap="round"><path d="M14 52 C28 14 40 14 46 44 C51 66 64 20 76 24 C88 28 84 50 100 46 C120 42 128 18 148 22 C168 26 176 46 208 38 C218 36 224 30 228 26"/></svg>
-          <div class="zacht" style="font-size:10px">J. de Wit</div>
-        </div>
-        <div class="verstuur">Afronden en versturen<span class="gedaan"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Verstuurd · 10:05</span></div>
-      </div></div></div>
-      <figcaption class="label">Voorbeeldgegevens · werkbon op de telefoon</figcaption>
-    </figure>
-
-    <!-- 3 · Werkplaats: de werkorder loopt door de stappen -->
-    <figure class="scherm" data-scherm="3" data-b="560" data-h="372" aria-hidden="true">
-      <div class="binnen"><div class="m m-wo">
-        <div class="m-kop"><span class="titel">Werkorders</span><div class="r"><span class="m-knop">+ Werkorder</span></div></div>
-        <div class="ink">
-          <div style="display:flex;align-items:center;gap:12px"><span class="nr">REP-1043</span><span style="font-size:16px">Revisie dompelpomp</span>
-            <span class="st"><span class="m-pil" style="background:#eef0f4;color:#4a5060">Ontvangen</span><span class="m-pil" style="background:#e8eeff;color:#2f4bc8">Onderzocht</span><span class="m-pil" style="background:#fdf1dc;color:#92400e">In behandeling</span></span></div>
-          <div class="via zacht" style="margin-top:4px">Fam. de Wit · binnengekomen via werkbon <b style="color:#0d0f14">WB-2026-0142</b></div>
-          <div class="stappen"><div class="stap"><div class="balk"><i></i></div><span>Ontvangen</span></div><div class="stap"><div class="balk"><i></i></div><span>Onderzocht</span></div><div class="stap"><div class="balk"><i></i></div><span>In behandeling</span></div><div class="stap"><div class="balk"><i></i></div><span>Gereed</span></div></div>
-          <div class="twee">
-            <div class="vak"><div class="h5">Gegevens</div><dl><dt>Pomp</dt><dd>Dompelpomp DP-30</dd><dt>Serienummer</dt><dd class="mono" style="font-size:10px">1830-442</dd><dt>Bevinding</dt><dd>Lekkage bij de as</dd><dt>Prioriteit</dt><dd><span class="m-pil" style="background:#fdeaea;color:#b91c1c;height:18px">Hoog</span></dd><dt>Deadline</dt><dd>Vrijdag 7 november</dd></dl></div>
-            <div class="vak"><div class="h5">Historie</div><ul class="hist"><li><span class="mono">10:40</span>Aangemaakt vanuit werkbon</li><li><span class="mono">10:52</span>Pomp ontvangen</li><li><span class="mono">11:05</span>Keerring moet vervangen</li></ul></div>
-          </div>
-        </div>
-      </div></div>
-      <figcaption class="label">Voorbeeldgegevens · werkorder in de werkplaats</figcaption>
-    </figure>
-
-    <!-- 4 · Klant: de werkbon komt binnen in de mail -->
-    <figure class="scherm" data-scherm="4" data-b="560" data-h="360" aria-hidden="true">
-      <div class="binnen"><div class="m m-mail">
-        <div class="balk"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Postvak IN</span></div>
-        <div class="links">
-          <div class="item nieuw"><small>nu</small><b>Installatiebedrijf Van Dijk</b>Werkbon WB-2026-0142</div>
-          <div class="rest">
-            <div class="item"><small>ma</small><b>Installatiebedrijf Van Dijk</b><span class="zacht">Bevestiging servicebeurt</span></div>
-            <div class="item"><small>vr</small><b>Gemeente Houten</b><span class="zacht">Afvalkalender 2027</span></div>
-            <div class="item"><small>do</small><b>Webwinkel</b><span class="zacht">Je bestelling is onderweg</span></div>
-            <div class="item"><small>wo</small><b>Sportclub Houten</b><span class="zacht">Nieuwsbrief november</span></div>
-          </div>
-        </div>
-        <div class="lees">
-          <div class="van"><span class="av">VD</span><div><b>Installatiebedrijf Van Dijk</b><div class="zacht" style="font-size:10.5px">vandaag om 11:30</div></div></div>
-          <div class="h4">Werkbon WB-2026-0142</div>
-          <p>Beste meneer De Wit,<br><br>Hierbij ontvangt u de werkbon van de werkzaamheden van vandaag. In de bijlage vindt u alle details.<br><br>Met vriendelijke groet,<br>Installatiebedrijf Van Dijk</p>
-          <div class="bijlage"><span class="pdf">PDF</span><span><b>WB-2026-0142.pdf</b><br><span class="zacht" style="font-size:10px">148 kB</span></span></div>
-        </div>
-      </div></div>
-      <figcaption class="label">Voorbeeldgegevens · de mail bij de klant</figcaption>
-    </figure>
-
-    <div class="overgang" aria-hidden="true"><div class="stralen"></div><div class="bellen"><i style="left:65.8%;width:2.0px;height:2.0px;animation-duration:13.2s;animation-delay:-3.5s"></i><i style="left:9.5%;width:4.7px;height:4.7px;animation-duration:8.9s;animation-delay:-4.7s"></i><i style="left:67.3%;width:3.6px;height:3.6px;animation-duration:14.3s;animation-delay:-7.2s"></i><i style="left:17.3%;width:2.6px;height:2.6px;animation-duration:9.1s;animation-delay:-7.8s"></i><i style="left:3.8%;width:3.4px;height:3.4px;animation-duration:14.3s;animation-delay:-4.0s"></i><i style="left:43.4%;width:2.3px;height:2.3px;animation-duration:14.6s;animation-delay:-7.8s"></i><i style="left:63.5%;width:2.9px;height:2.9px;animation-duration:10.7s;animation-delay:-3.2s"></i><i style="left:50.6%;width:2.3px;height:2.3px;animation-duration:11.4s;animation-delay:-9.7s"></i><i style="left:23.7%;width:3.2px;height:3.2px;animation-duration:12.4s;animation-delay:-7.7s"></i><i style="left:78.2%;width:2.7px;height:2.7px;animation-duration:14.6s;animation-delay:-9.9s"></i><i style="left:91.3%;width:2.9px;height:2.9px;animation-duration:11.9s;animation-delay:-9.2s"></i><i style="left:36.3%;width:3.0px;height:3.0px;animation-duration:8.3s;animation-delay:-5.1s"></i><i style="left:18.2%;width:3.5px;height:3.5px;animation-duration:13.7s;animation-delay:-4.7s"></i><i style="left:37.5%;width:2.8px;height:2.8px;animation-duration:13.4s;animation-delay:-10.0s"></i><i style="left:48.8%;width:3.7px;height:3.7px;animation-duration:11.4s;animation-delay:-3.6s"></i><i style="left:52.3%;width:4.1px;height:4.1px;animation-duration:11.7s;animation-delay:-7.1s"></i><i style="left:47.0%;width:5.7px;height:5.7px;animation-duration:9.6s;animation-delay:-5.4s"></i><i style="left:36.9%;width:5.0px;height:5.0px;animation-duration:11.0s;animation-delay:-11.0s"></i></div></div>
-    <svg class="golfrand" aria-hidden="true"><defs><linearGradient id="golfGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop offset="0" stop-color="#7fe0f5" stop-opacity="0"/><stop class="gs1" offset=".35" stop-color="#7fe0f5" stop-opacity=".55"/><stop class="gs2" offset=".5" stop-color="#eefbff" stop-opacity="1"/><stop class="gs3" offset=".65" stop-color="#4f6ef5" stop-opacity=".55"/><stop offset="1" stop-color="#4f6ef5" stop-opacity="0"/></linearGradient><filter id="golfWaas" x="-5%" y="-200%" width="110%" height="500%"><feGaussianBlur stdDeviation="6"/></filter></defs><path class="g-gloed" filter="url(#golfWaas)" d=""/><path class="g-lijn" d=""/></svg>
-    <div class="vlakrand" aria-hidden="true"><i></i><b></b></div>
-    <div class="outro" id="outro">
-      <h2>Eén opdracht, vier mensen, nul keer overtypen.</h2>
-      <p>En daaromheen regelt Flow 8 de rest van je bedrijf.</p>
-      <span class="pijl-neer" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></span>
+      <div class="held-feiten" aria-label="In het kort">
+        <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Werkt op elke telefoon</span>
+        <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Live in twee weken</span>
+        <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15 16 9.5"/></svg>Eerste 3 maanden gratis</span>
+        <span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/></svg>Servers in de EU</span>
+      </div>
     </div>
   </div>
 </section>
 
 <main class="rust" id="meer">
-  <div class="landing"><div class="landing-blok"><span class="landing-halo"></span><span class="landing-flits"></span><div class="landing-tekst"><h2>Eén opdracht, vier mensen, nul keer overtypen.</h2><p>En daaromheen regelt Flow 8 de rest van je bedrijf.</p><a class="knop groot landing-knop" href="{{w}}product/">Bekijk alle functies <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a><span class="pijl-neer" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></span></div></div></div>
+  <section class="sectie volg" id="volg" aria-labelledby="volg-kop">
+    <div class="wrap">
+      <div class="volg-intro toon">
+        <h2 id="volg-kop">Volg één opdracht. <span>Van kantoor tot werkplaats.</span></h2>
+        <p>De servicebeurt bij Fam. de Wit, van de planning tot de gereviseerde pomp. Vier mensen werken aan dezelfde opdracht, en niemand typt iets over.</p>
+      </div>
+      <div class="volg-raster">
+        <svg class="volg-lijn" aria-hidden="true"><path class="vl-gloed" d=""/><path class="vl-lijn" d=""/><path class="vl-puls" d=""/></svg>
+        <a class="volg-kaart vk-breed toon" href="{{w}}product/#planning">
+          <div class="vk-scherm" data-soort="kantoor" aria-hidden="true"></div>
+          <div class="vk-kop"><span class="vk-ico"><svg class="ic" aria-hidden="true"><use href="#ic-planning"/></svg></span><span><span class="vk-naam">Kantoor</span><span class="vk-sub"><b>08:12</b> Ingepland en klaargezet</span></span><span class="vk-pijl" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
+          <p class="vk-tekst">De planner zet de servicebeurt bij Daan. De werkbon staat meteen klaar op zijn telefoon.</p>
+        </a>
+        <a class="volg-kaart toon" href="{{w}}product/#werkbonnen">
+          <div class="vk-scherm" data-soort="monteur" aria-hidden="true"></div>
+          <div class="vk-kop"><span class="vk-ico"><svg class="ic" aria-hidden="true"><use href="#ic-werkbon"/></svg></span><span><span class="vk-naam">Monteur</span><span class="vk-sub"><b>10:05</b> Werkbon</span></span><span class="vk-pijl" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
+          <p class="vk-tekst">Daan vinkt af, de klant tekent op de telefoon en de werkbon is verstuurd voordat hij wegrijdt.</p>
+        </a>
+        <a class="volg-kaart toon" href="{{w}}product/#klantmails">
+          <div class="vk-scherm" data-soort="klant" aria-hidden="true"></div>
+          <div class="vk-kop"><span class="vk-ico"><svg class="ic" aria-hidden="true"><use href="#ic-mail"/></svg></span><span><span class="vk-naam">Klant</span><span class="vk-sub"><b>10:06</b> Werkbon per mail</span></span><span class="vk-pijl" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
+          <p class="vk-tekst">Een minuut later heeft Fam. de Wit de werkbon in de mail, als pdf in jullie huisstijl.</p>
+        </a>
+        <a class="volg-kaart vk-breed toon" href="{{w}}product/#werkorders">
+          <div class="vk-scherm" data-soort="werkplaats" aria-hidden="true"></div>
+          <div class="vk-kop"><span class="vk-ico"><svg class="ic" aria-hidden="true"><use href="#ic-werkorder"/></svg></span><span><span class="vk-naam">Werkplaats</span><span class="vk-sub"><b>13:40</b> Werkorder</span></span><span class="vk-pijl" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span></div>
+          <p class="vk-tekst">De oude pomp gaat mee voor revisie. Werkorder REP-1043 loopt fase voor fase door de werkplaats.</p>
+        </a>
+      </div>
+    </div>
+  </section>
   <section class="sectie band-licht" id="voor-wie" aria-labelledby="vw-kop">
     <div class="wrap">
       <div class="sectie-kop toon">
@@ -229,18 +151,262 @@
       <div class="naar-product toon"><a class="knop groot" href="{{w}}product/">Bekijk alle functies <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
     </div>
   </section>
-  <section class="verder"><div class="wrap toon"><h2>Benieuwd hoe het werkt in jouw bedrijf?</h2><p>Bekijk alle functies, reken uit wat het kost of vraag een demo aan.</p><div class="acties"><a class="knop groot" href="{{w}}contact/">Demo aanvragen</a><a class="link-pijl" href="{{w}}prijzen/">Bekijk de prijzen <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div></div></section>
+  <section class="slot" aria-labelledby="slot-kop">
+    <div class="wrap slot-in toon"><h2 id="slot-kop">Eén opdracht, vier mensen, nul keer overtypen.</h2><p>En daaromheen regelt Flow 8 de rest van je bedrijf. Bekijk alle functies, reken uit wat het kost of vraag een demo aan.</p><div class="acties"><a class="knop groot" href="{{w}}contact/">Demo aanvragen</a><a class="link-pijl" href="{{w}}prijzen/">Bekijk de prijzen <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div></div>
+    <img class="slot-beeld" src="{{w}}beeld/reis/overzicht.webp" alt="De hele reis van bovenaf: kantoor, monteur, klant en werkplaats, verbonden door één lichtlijn." loading="lazy" width="1920" height="1080">
+  </section>
 </main>
 
 <!-- deel:voet -->
-<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-kop" hidden>
-  <div class="scherm-dim" data-sluit></div>
-  <div class="vel" tabindex="-1">
-    <button class="sluit" type="button" data-sluit aria-label="Sluiten"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    <div id="detail-inhoud"></div>
-  </div>
-</div>
-<script type="module" src="{{w}}wereld.js"></script>
+<template id="vk-t-kantoor"><link rel="stylesheet" href="{{w}}volg/volg.css"><div class="kaart breed" data-soort="kantoor" data-fase="0">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="laptop" aria-hidden="true">
+      <div class="deksel"><div class="lscherm">
+        <div class="app" data-zoom>
+          <aside class="zb">
+            <div class="zb-logo"><svg width="46" height="22" viewBox="0 0 46 22" fill="none" stroke="url(#lg-k)" stroke-width="3.2" stroke-linecap="round"><defs><linearGradient id="lg-k" x1="0" x2="1"><stop offset="0" stop-color="#35c4e3"/><stop offset="1" stop-color="#4f6ef5"/></linearGradient></defs><path d="M12 11c-4-6-10-6-10 0s6 6 10 0 6-6 10-6 10 6 10 6-6 6-10 6-6-6-10-6"/></svg><b>FLOW 8</b></div>
+            <div class="zb-sec">Overzicht</div>
+            <div class="zb-item"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</div>
+            <div class="zb-sec">Operationeel</div>
+            <div class="zb-item aan"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Planning</div>
+            <div class="zb-item"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 11l2 2 4-4"/></svg>Werkbonnen</div>
+            <div class="zb-item"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Klantmails</div>
+            <div class="zb-item"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Kaartoverzicht</div>
+            <div class="zb-item"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Werkorders</div>
+            <div class="zb-item"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>Materialen</div>
+            <div class="zb-sec">Klanten</div>
+            <div class="zb-item"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Debiteuren</div>
+            <div class="zb-item"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18"/></svg>Serviceklanten</div>
+            <div class="zb-sec">Team</div>
+            <div class="zb-item"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M21.5 20c0-2.8-1.6-4.8-4-5.6"/></svg>Medewerkers</div>
+            <div class="zb-item"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Verlof</div>
+          </aside>
+          <div class="hoofd">
+            <div class="tb"><b>Planning</b><span class="tb-r"><span class="tb-zoek"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Zoeken <i>⌘K</i></span><span class="tb-rond"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span></span></div>
+            <div class="pl">
+              <div class="pl-rij">
+                <span class="pl-zoek">Zoek klant, adres of nummer…</span>
+                <span class="pl-r"><span class="seg"><span>Dag</span><span class="aan">Week</span><span>Lijst</span></span><span class="knop2"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h6.5"/></svg>Route</span><span class="knop1">+ Opdracht</span></span>
+              </div>
+              <div class="pl-rij">
+                <span class="periode"><i>‹</i>Week 49 · 30 nov – 4 dec 2026<i>›</i></span><span class="knop2">Vandaag</span><span class="knop2">Alle monteurs ▾</span>
+              </div>
+              <div class="legenda"><b>Type</b><span><i style="--k:#4f6ef5"></i>Servicebeurt</span><span><i style="--k:#ef4444"></i>Storing</span><span><i style="--k:#10b981"></i>Installatie</span><span><i style="--k:#8b5cf6"></i>Werkopname</span><span><i style="--k:#f59e0b"></i>Reparatie</span><em></em><span><u></u>Stip = status</span><span><s></s>Rode rand = spoed</span><span>Licht = afgehandeld</span><span>Rechtsklik = snelle acties</span></div>
+              <div class="week" data-week></div>
+            </div>
+          </div>
+
+          <!-- snelmenu (rechtsklik), zoals .op-menu in de app -->
+          <div class="opm" data-opm>
+            <div class="opm-kop"><b>Fam. de Wit</b><small>30-11-2026 · 10:00–11:00</small></div>
+            <div class="opm-i"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Openen</div>
+            <div class="opm-i"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Bewerken</div>
+            <div class="opm-i"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 11l2 2 4-4"/></svg>Werkbon openen</div>
+            <div class="opm-groep">Status</div>
+            <div class="opm-i st aan"><i style="background:#4f6ef5"></i>Ingepland<svg class="vink" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="opm-i st" data-opm-klaar><i style="background:#6b7694"></i>Klaargezet</div>
+            <div class="opm-i st"><i style="background:#8b5cf6"></i>Gereserveerd</div>
+            <div class="opm-i st"><i style="background:#f59e0b"></i>Actie vereist…</div>
+            <div class="opm-i st"><i style="background:#10b981"></i>Afgehandeld</div>
+            <div class="opm-i st"><i style="background:#64748b"></i>Verwerkt</div>
+            <div class="opm-sep"></div>
+            <div class="opm-i"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Spoed</div>
+            <div class="opm-i"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Mail naar klant…</div>
+          </div>
+          <svg class="muis" data-muis width="22" height="22" viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.6-4.4 3 6.7 2.8-1.2-3-6.6H18z" fill="#fff" stroke="#0d0f14" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="ltoast" data-toast><svg width="15" height="15" fill="none" stroke="#34d99f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7"/></svg><span></span><em>Ongedaan maken</em></div>
+        <div class="rand"></div>
+      </div></div>
+      <div class="voet"></div>
+    </div>
+
+    </div></template>
+<template id="vk-t-monteur"><link rel="stylesheet" href="{{w}}volg/volg.css"><div class="kaart" data-fase="0">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="toestel" aria-hidden="true">
+      <div class="scherm">
+        <div class="status"><span>10:05</span>
+          <svg width="74" height="14" viewBox="0 0 74 14" fill="#f4f6fb"><rect x="0" y="9" width="3.2" height="5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7.5" rx="1"/><rect x="10" y="4" width="3.2" height="10" rx="1"/><rect x="15" y="1.5" width="3.2" height="12.5" rx="1"/><path d="M31 4.2a9 9 0 0 1 12 0l-1.5 1.6a6.8 6.8 0 0 0-9 0zM34 7.3a4.8 4.8 0 0 1 6 0L37 10.6z"/><rect x="49.5" y="1.5" width="21" height="11" rx="3.2" fill="none" stroke="#f4f6fb" stroke-opacity=".45"/><rect x="51.5" y="3.5" width="14" height="7" rx="1.6"/><rect x="71.5" y="5" width="1.6" height="4" rx=".8" fill-opacity=".45"/></svg>
+        </div>
+
+        <!-- scherm 1: de werkbon -->
+        <div class="pagina p1">
+          <div class="inhoud">
+            <div class="kop">
+              <span class="wbx-terug"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></span>
+              <div class="kop-t">Werkbon <span>WB-2026-0142</span></div>
+              <span class="stlbl">Opgehaald</span>
+            </div>
+            <div class="klnaam">Fam. de Wit</div>
+            <div class="klsub">Servicebeurt · 30-11-2026 · 10:00–11:00</div>
+            <div class="wbt"><div><span class="wbt-lbl"><i></i>Werktijd loopt</span><b data-klok>00:41:08</b></div>
+              <span class="wbt-knop"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>Stoppen</span></div>
+            <div class="wbx-sec"><div class="wbx-hdr"><span class="wbx-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span class="wbx-naam">Klantgegevens</span><span class="wbx-svc-badge">Serviceklant</span><span class="wbx-chev"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div></div>
+            <div class="wbx-sec"><div class="wbx-hdr"><span class="wbx-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span><span class="wbx-naam">Werk details</span><span class="wbx-chev"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div></div>
+            <div class="wbx-sec open"><div class="wbx-hdr"><span class="wbx-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span><span class="wbx-naam">Checklists</span><span class="wbx-cnt-badge">1</span><span class="wbx-chev"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div>
+              <div class="cl-rij"><span class="wbx-ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span><b>Onderhoud opvoerinstallatie (1 pomp)</b><span class="cl-voortgang" data-vg>18/22</span></div>
+            </div>
+            <div class="wbx-sec"><div class="wbx-hdr"><span class="wbx-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="wbx-naam">Uren</span><span class="wbx-chev"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div></div>
+            <div class="wbx-sec"><div class="wbx-hdr"><span class="wbx-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></span><span class="wbx-naam">Materialen</span><span class="wbx-cnt-badge">1</span><span class="wbx-chev"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div></div>
+            <div class="wbx-sec"><div class="wbx-hdr"><span class="wbx-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></span><span class="wbx-naam">Foto's</span><span class="wbx-cnt-badge">2</span><span class="wbx-chev"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div></div>
+          </div>
+          <div class="wbx-actiebar"><span class="btn btn-ghost">Opslaan</span><span class="btn btn-primary" data-knop="ondertekenen">Ondertekenen &amp; versturen</span></div>
+        </div>
+
+        <!-- scherm 2: Ondertekenen & versturen -->
+        <div class="pagina p2">
+          <div class="kop">
+            <span class="wbx-terug"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></span>
+            <div class="kop-t">Ondertekenen &amp; versturen</div>
+          </div>
+          <div class="inhoud">
+            <div class="lbl">Klant informatie</div>
+            <div class="wbx-kaart"><div class="wbx-row"><span><b style="font-weight:700">Fam. de Wit</b><br><span class="k" style="font-size:12px">Lindelaan 12, ZWOLLE</span></span></div></div>
+            <div class="lbl">Werk</div>
+            <div class="wbx-kaart"><div class="wbx-row"><span class="k">Omschrijving</span><span class="v">Jaarlijks onderhoud</span></div><div class="wbx-row"><span class="k">Bevindingen</span><span class="v">Pomp gereinigd,<br>vlotter afgesteld.</span></div></div>
+            <div class="lbl">Afronding — status werk</div>
+            <div class="pillen"><span class="pil sel">Gereed</span><span class="pil">Vervolgafspraak</span><span class="pil">Klant niet thuis</span><span class="pil">Niet uitvoerbaar</span><span class="pil">Offerte nodig</span></div>
+            <div class="lbl">Naam klant (ondertekenaar)</div>
+            <div class="veld">M. de Wit</div>
+            <div class="lbl">Handtekening klant</div>
+            <div class="signbox"><span class="voor">Nog niet ondertekend — gebruik de knop “Handtekening” onderaan.</span>
+              <span class="na"><span class="mini"><svg viewBox="0 0 220 78"><path d="M8 52c6-20 14-38 20-40 5-2-2 30-4 42 6-14 14-28 20-26 4 2-4 22 0 24 6 2 12-14 18-16 5-1 1 14 6 14 7 0 10-12 16-12 5 0 0 12 6 12 8 0 12-20 22-22 7-1 3 18 10 18 10 0 18-14 30-16 12-2 22 4 36 2"/></svg></span><span class="ok"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7"/></svg>Ondertekend</span></span></div>
+            <div class="kaal">Afronden zonder versturen</div>
+          </div>
+          <div class="wbx-actiebar"><span class="btn btn-ghost" data-knop="handtekening">Handtekening</span><span class="btn btn-primary" data-knop="versturen">Versturen</span></div>
+        </div>
+
+        <div class="dim"></div>
+        <div class="modal">
+          <div class="m-h4">Handtekening klant</div>
+          <div class="canvas"><svg viewBox="0 0 220 78" preserveAspectRatio="xMidYMid meet"><path pathLength="1" d="M8 52c6-20 14-38 20-40 5-2-2 30-4 42 6-14 14-28 20-26 4 2-4 22 0 24 6 2 12-14 18-16 5-1 1 14 6 14 7 0 10-12 16-12 5 0 0 12 6 12 8 0 12-20 22-22 7-1 3 18 10 18 10 0 18-14 30-16 12-2 22 4 36 2"/></svg></div>
+          <div class="mknoppen"><span class="btn">Wissen</span><span class="btn">Annuleren</span><span class="btn btn-primary" data-knop="opslaan">Opslaan</span></div>
+        </div>
+
+        <div class="toast" data-toast><svg width="16" height="16" fill="none" stroke="#34d99f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7"/></svg><span></span></div>
+        <div class="poel"></div>
+        <div class="rand"></div>
+        <div class="eiland"></div>
+        <div class="thuis"></div>
+      </div>
+    </div>
+
+    </div></template>
+<template id="vk-t-klant"><link rel="stylesheet" href="{{w}}volg/volg.css"><div class="kaart" data-soort="klant" data-fase="0">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="toestel" aria-hidden="true">
+      <div class="scherm k-scherm">
+        <div class="status"><span></span>
+          <svg width="74" height="14" viewBox="0 0 74 14" fill="#f4f6fb"><rect x="0" y="9" width="3.2" height="5" rx="1"/><rect x="5" y="6.5" width="3.2" height="7.5" rx="1"/><rect x="10" y="4" width="3.2" height="10" rx="1"/><rect x="15" y="1.5" width="3.2" height="12.5" rx="1"/><path d="M31 4.2a9 9 0 0 1 12 0l-1.5 1.6a6.8 6.8 0 0 0-9 0zM34 7.3a4.8 4.8 0 0 1 6 0L37 10.6z"/><rect x="49.5" y="1.5" width="21" height="11" rx="3.2" fill="none" stroke="#f4f6fb" stroke-opacity=".45"/><rect x="51.5" y="3.5" width="14" height="7" rx="1.6"/><rect x="71.5" y="5" width="1.6" height="4" rx=".8" fill-opacity=".45"/></svg>
+        </div>
+
+        <!-- vergrendelscherm van de klant -->
+        <div class="ls">
+          <div class="ls-datum">maandag 30 november</div>
+          <div class="ls-tijd">10:06</div>
+          <div class="ls-melding" data-knop="melding">
+            <span class="lm-ico"><svg width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>
+            <b class="lm-van">Installatiebedrijf Van Dijk</b><span class="lm-tijd">nu</span>
+            <span class="lm-ond">Werkbon WB-2026-0142 — Fam. de Wit</span>
+            <span class="lm-voor">Beste M. de Wit, Hierbij ontvangt u de werkbon van de uitgevoerde werkzaamheden.</span>
+          </div>
+          <span class="ls-knop" style="left:46px"><svg width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 2h6l-1 6h-4z"/><rect x="9" y="8" width="6" height="14" rx="2"/></svg></span>
+          <span class="ls-knop" style="right:46px"><svg width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+        </div>
+
+        <!-- de mail zoals de klant hem ziet (opmaak volgens bouwMailHtml) -->
+        <div class="ma">
+          <div class="ma-balk"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Inbox</div>
+          <div class="ma-scroll" data-scroll>
+            <div class="ma-kop">
+              <div class="ma-van"><span class="ma-av">VD</span><span><b>Installatiebedrijf Van Dijk</b><small>Aan: M. de Wit · 10:06</small></span></div>
+              <div class="ma-ond">Werkbon WB-2026-0142 — Fam. de Wit</div>
+            </div>
+            <div class="mail"><div class="m-kaart">
+              <div class="m-hdr">Installatiebedrijf Van Dijk</div>
+              <div class="m-body">
+                <div class="m-h1">Werkbon WB-2026-0142 — Fam. de Wit</div>
+                <p>Beste M. de Wit,</p>
+                <p>Hierbij ontvangt u de werkbon van de uitgevoerde werkzaamheden.</p>
+                <div class="m-blok">
+                  <i>Werkbon</i><b>WB-2026-0142</b><hr>
+                  <i>Datum</i><b>30-11-2026</b><hr>
+                  <i>Adres</i><b>Lindelaan 12, 8011 AB Zwolle</b><hr>
+                  <i>Uitgevoerd door</i><b>Daan Mulder</b>
+                </div>
+                <p>In de bijlage vindt u alle details.</p>
+                <p>Met vriendelijke groet,<br>Installatiebedrijf Van Dijk</p>
+              </div>
+              <div class="m-voet"><b>Installatiebedrijf Van Dijk</b><br>Industrieweg 8 · 3991 AA Houten<br>info@voorbeeld.nl</div>
+            </div>
+            <div class="m-namens">Deze e-mail is verstuurd via Flow8 namens Installatiebedrijf Van Dijk.</div></div>
+            <div class="ma-bijlage"><span class="pdf">PDF</span><span><b>Werkbon_WB-2026-0142.pdf</b><small>148 kB</small></span></div>
+          </div>
+        </div>
+
+        <div class="poel"></div>
+        <div class="rand"></div>
+        <div class="eiland"></div>
+        <div class="thuis"></div>
+      </div>
+    </div>
+
+    </div></template>
+<template id="vk-t-werkplaats"><link rel="stylesheet" href="{{w}}volg/volg.css"><div class="kaart breed" data-soort="werkplaats" data-fase="0">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="tablet" aria-hidden="true">
+      <div class="tscherm">
+        <div class="app wo" data-zoom>
+          <!-- navigatiekolom van de werkorder (master-detail, zoals in de app) -->
+          <aside class="wo-nav">
+            <div class="wo-titel"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Reparatie <span>REP-1043</span></div>
+            <div class="wo-sub">Fam. de Wit</div>
+            <div class="wo-status"><span><i>Status</i><b class="wo-pil" data-wo-pil>In reparatie</b></span><span class="wo-wijzig" data-knop="wijzigen">Wijzigen ›</span></div>
+            <div class="wo-ni"><span class="ni-ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></span>Werkdocumenten</div>
+            <div class="wo-ni"><span class="ni-ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17.94 17.94A10.94 10.94 0 0112 20c-7 0-11-8-11-8a21.8 21.8 0 015.06-6.06M9.9 4.24A10.94 10.94 0 0112 4c7 0 11 8 11 8a21.8 21.8 0 01-2.16 3.19M1 1l22 22"/></svg></span>Interne memo</div>
+            <div class="wo-ni"><span class="ni-ico klaar"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Binnenkomst<em class="wo-klaar">Klaar</em></div>
+            <div class="wo-ni"><span class="ni-ico klaar"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Diagnose<em class="wo-klaar">Klaar</em></div>
+            <div class="wo-ni aan" data-blok3><span class="ni-ico nr"><b>3</b><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Reparatie<em class="wo-klaar">Klaar</em></div>
+            <div class="wo-pdf"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>PDF van de werkorder</div>
+          </aside>
+          <div class="wo-main">
+            <div class="wo-boven">
+              <div class="wo-kaart"><div class="wo-lbl">Informatie</div>
+                <div class="wo-r"><span>Nummer</span><b>REP-1043</b></div>
+                <div class="wo-r"><span>Aangemaakt</span><b>30-11-2026 · L. Visser</b></div>
+                <div class="wo-r"><span>Deadline</span><b>04-12-2026</b></div>
+                <div class="wo-lbl" style="margin-top:12px">Details</div>
+                <div class="wo-veld">Dompelpomp DP-30 lekt bij de as. Meegenomen door de monteur.</div>
+              </div>
+              <div class="wo-kaart"><div class="wo-lbl">Klant</div>
+                <div class="wo-r"><span>Klant</span><b>Fam. de Wit</b></div>
+                <div class="wo-r"><span>Adres</span><b>Lindelaan 12, Zwolle</b></div>
+              </div>
+            </div>
+            <div class="wo-fase"><span class="fase-nr">3</span>Reparatie</div>
+            <div class="wo-lbl">Uitgevoerde reparatie</div>
+            <div class="wo-veld groot"><span data-typ="Keerring en asafdichting vervangen, waaier gereinigd."></span><i class="caret"></i></div>
+            <div class="wo-twee">
+              <div><div class="wo-lbl">Testdruk</div><div class="wo-veld"><span data-typ2="2,4"></span> <small>bar</small></div></div>
+              <div><div class="wo-lbl">Lektest</div><div class="wo-veld kies"><span data-kies>Kies</span> ›</div></div>
+            </div>
+            <div class="wo-afgerond" data-afgerond><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Blok afgerond op 30-11-2026</div>
+            <div class="wo-knoppen" data-knoppen><span class="btn btn-ghost">Handtekening</span><span class="btn btn-primary" data-knop="blok">Blok afronden</span></div>
+          </div>
+
+          <!-- 'Status wijzigen', zoals in de app -->
+          <div class="wo-dim" data-wo-dim></div>
+          <div class="wo-dialoog" data-wo-dlg><b>Status wijzigen</b><div class="wo-opt" data-opt>Getest</div></div>
+          <svg class="muis" data-muis width="22" height="22" viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.6-4.4 3 6.7 2.8-1.2-3-6.6H18z" fill="#fff" stroke="#0d0f14" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="ltoast" data-toast><svg width="15" height="15" fill="none" stroke="#34d99f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7"/></svg><span></span></div>
+        <div class="rand"></div>
+      </div>
+    </div>
+
+    </div></template>
 <script src="{{w}}site.js"></script>
+<script src="{{w}}volg/volg.js"></script>
 </body>
 </html>

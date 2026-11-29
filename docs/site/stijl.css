@@ -1403,3 +1403,76 @@ p,li,summary{text-wrap:pretty}
 @media (min-width:641px){.bento.vv-bento .bk{height:480px}.bento.vv-bento .bk-podium{inset:0 0 112px}}
 @media (max-width:640px){.bento.vv-bento .bk-podium{height:372px;padding:14px 14px 0}.vv-logo{display:none}.vv{width:100%}}
 @media (max-width:640px){.vv-oud{height:78px;gap:10px}.o-xls{width:104px}.o-mail{width:118px}}
+
+/* ── Ronde 1 (29-11-2026): hero met de camerarit, Volg één opdracht, slotbeeld ─────────────────────── */
+.held{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#07080d;color:#f4f6fb;isolation:isolate}
+.held-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.held-waas{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(7,8,13,.86) 0%,rgba(7,8,13,.5) 34%,rgba(7,8,13,0) 60%),linear-gradient(180deg,rgba(7,8,13,.55) 0%,rgba(7,8,13,0) 18%,rgba(7,8,13,0) 66%,var(--rust) 100%)}
+.held-in{width:100%;padding-top:128px;padding-bottom:36px;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(48px,12vh,120px)}   /* minmax: de scrollende tijdlijn mag de kolom niet oprekken */
+.held-kop{max-width:640px}
+.held h1{font-weight:400;font-size:clamp(42px,6vw,84px);line-height:.98;letter-spacing:-.04em;max-width:13ch;margin:0;text-wrap:balance}
+.held-kop p{margin-top:20px;font-size:18.5px;color:#c3c8d6;max-width:31em;text-wrap:pretty}
+.held .acties{margin-top:28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.held .knop{background:#f4f6fb;color:#0d0f14}
+.held .link-pijl{color:#f4f6fb}
+.held-onder{min-width:0;display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+.held-tijdlijn{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.held-tijdlijn button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:48px;min-width:108px;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(10,13,21,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#a8aec0;font:500 14px 'Instrument Sans',sans-serif;cursor:pointer;transition:color .3s ease,border-color .3s ease,background .3s ease}
+.held-tijdlijn button span{font:400 11px 'Space Mono',monospace;letter-spacing:.06em;color:#7fe0f5}
+.held-tijdlijn button::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:calc(var(--v,0) * 100%);background:linear-gradient(90deg,#7fe0f5,#4f6ef5)}
+.held-tijdlijn button:hover{color:#fff}
+.held-tijdlijn button.nu{color:#fff;border-color:rgba(127,224,245,.5);background:rgba(79,110,245,.22)}
+.held-tijdlijn button:focus-visible,.volg-kaart:focus-visible,.held .link-pijl:focus-visible{outline:2px solid #7fe0f5;outline-offset:3px}
+.held-feiten{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:14px;color:#a8aec0}
+.held-feiten span{display:inline-flex;align-items:center;gap:8px}
+.held-feiten svg{color:#7fe0f5}
+
+.volg{padding-top:96px}
+.volg-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-bottom:48px;flex-wrap:wrap}
+.volg-intro h2{max-width:15ch}
+.volg-intro h2 span{color:var(--zacht)}
+.volg-intro p{max-width:34em;color:var(--zacht);font-size:17.5px;text-wrap:pretty}
+.volg-raster{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.volg-lijn{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.volg-lijn path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vl-gloed{stroke:#4f6ef5;stroke-width:9;opacity:.35;filter:blur(5px)}
+.vl-lijn{stroke:#7fa0ff;stroke-width:2.8}
+.vl-puls{stroke:#eaf8ff;stroke-width:4.5;filter:drop-shadow(0 0 6px #7fe0f5)}
+.volg-kaart{position:relative;z-index:1;display:block;aspect-ratio:1200/1110;border-radius:28px;overflow:hidden;background:#0a0b10;color:#f4f6fb;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}   /* geen buitenschaduw: die viel over de lichtlijn in de tussenruimte */
+.vk-scherm{position:absolute;inset:0;z-index:0}   /* het app-scherm (shadow root, zie volg/volg.js) */
+.vk-kop{position:absolute;z-index:2;left:24px;top:24px;right:24px;display:flex;align-items:center;gap:14px}
+.vk-ico{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vk-ico .ic{width:28px;height:28px}
+.vk-naam{display:block;font:600 21px/1.15 'Instrument Sans',sans-serif;letter-spacing:-.01em}
+.vk-sub{display:block;margin-top:3px;font-size:15px;color:#a8aec0}
+.vk-sub b{font:400 12.5px 'Space Mono',monospace;letter-spacing:.04em;color:#7fe0f5;margin-right:4px}
+.vk-pijl{margin-left:auto;flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.09);transition:background .25s ease,color .25s ease}
+.volg-kaart:hover .vk-pijl{background:#f4f6fb;color:#0d0f14}
+.vk-tekst{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;max-width:34ch;font-size:16px;line-height:1.45;color:#d3d7e2;text-wrap:pretty}
+.volg-kaart:not(.vk-breed) .vk-tekst{right:auto;width:40%}   /* telefoon staat rechts, de tekst links ernaast */
+.vk-breed .vk-tekst{max-width:52ch}
+
+.slot{position:relative;z-index:6;padding-top:120px;overflow:hidden;text-align:center}
+.slot-in{display:grid;justify-items:center}
+.slot-beeld{display:block;width:min(1600px,100%);height:auto;aspect-ratio:16/9;object-fit:cover;margin:-1vw auto 0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%)}
+.slot h2{font-weight:400;font-size:clamp(36px,4.8vw,60px);line-height:1.03;letter-spacing:-.04em;max-width:18ch;text-wrap:balance}
+.slot p{margin-top:16px;font-size:18px;color:var(--zacht);max-width:34em;text-wrap:pretty}
+.slot .acties{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .held-waas{background:linear-gradient(180deg,rgba(7,8,13,.7) 0%,rgba(7,8,13,.15) 30%,rgba(7,8,13,.55) 62%,var(--rust) 100%)}
+  .held-in{padding-top:104px;padding-bottom:28px}
+  .held-tijdlijn{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}
+  .held-tijdlijn button{min-width:96px}
+  .held-feiten{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:13px}
+  .volg{padding-top:72px}
+  .volg-raster{grid-template-columns:minmax(0,1fr);gap:28px}
+  .vk-kop{left:18px;top:18px;right:18px}
+  .vk-tekst{left:18px;right:18px;bottom:18px;font-size:15px}
+  .slot{padding-top:80px}
+}
+@media (max-width:520px){
+  .volg-kaart{aspect-ratio:360/580}
+  .volg-kaart.vk-breed{aspect-ratio:360/520}
+  .volg-kaart:not(.vk-breed) .vk-tekst{right:18px;width:auto}
+}
