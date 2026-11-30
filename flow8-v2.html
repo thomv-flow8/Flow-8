@@ -570,6 +570,28 @@ label.lf-rij{cursor:pointer}
 .wo-opgeslagen:empty{display:none}
 .wo-status-knop{flex:none;display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px 0 14px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 13px 'Instrument Sans',sans-serif;cursor:pointer}
 .wo-status-knop svg{width:14px;height:14px}
+/* Statusbalk: de fasen van de statusflow, in de kleur van de huidige status. Breed bovenin het detail, compact in het statusvak op de telefoon. */
+.wo-sbalk{container-type:inline-size;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;max-width:760px;margin:0 0 18px;padding:14px 14px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.wo-sb-stap{min-width:0;display:flex;flex-direction:column;gap:7px}
+.wo-sb-streep{height:6px;border-radius:var(--radius-pill);background:var(--border)}
+.wo-sb-naam{font-size:10.5px;line-height:1.25;font-weight:500;color:var(--muted2)}
+.wo-sb-tijd{margin-top:-3px;font:400 10.5px 'Space Mono',monospace;color:var(--muted2)}
+.wo-sb-stap.klaar .wo-sb-streep,.wo-sb-mini i.klaar,.wo-sb-mini i.nu{background:var(--k)}
+.wo-sb-stap.klaar .wo-sb-naam{color:var(--muted)}
+.wo-sb-stap.nu .wo-sb-streep{background:var(--k);box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 28%,transparent)}
+.wo-sb-stap.nu .wo-sb-naam{color:var(--text);font-weight:700}
+.wo-sb-stap.over .wo-sb-streep{background:repeating-linear-gradient(135deg,var(--border) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1px var(--border)}
+.wo-sb-stap.over .wo-sb-naam{opacity:.7}
+/* Te smal voor alle namen: alleen de huidige stap houdt zijn naam (de rest staat in de tooltip). */
+@container (max-width:600px){.wo-sb-stap:not(.nu) :is(.wo-sb-naam,.wo-sb-tijd){visibility:hidden}.wo-sb-stap.nu .wo-sb-naam{white-space:nowrap}}
+.wo-status.met-balk{flex-wrap:wrap}
+.wo-status > .wo-sb-klein{display:block;flex:0 0 100%;margin-top:6px}   /* wint van .wo-status > div */
+.wo-sb-mini{display:flex;gap:3px}
+.wo-sb-mini i{flex:1;height:6px;border-radius:var(--radius-pill);background:var(--border)}
+.wo-sb-mini i.nu{box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 30%,transparent)}
+.wo-sb-mini i.over{flex:.45;background:none;box-shadow:inset 0 0 0 1px var(--border)}
+.wo-sb-tekst{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--muted)}
+.wo-sb-tekst b{font:400 11px 'Space Mono',monospace;color:var(--muted2)}
 .wo-beheer{margin-top:14px;padding-top:6px;border-top:1px solid var(--border)}
 .wo-beheer .wox-prio{border-top:0}
 .wo-beheer .wox-prio.hoog{color:var(--red-t)}
@@ -40254,6 +40276,36 @@ function _woOpenDetail(id) {
   }).catch(function(e){ toast('Openen mislukt: '+(e.message||e),'error'); });
 }
 
+// Statusbalk: elke status van het type in de opgeslagen volgorde. Klaar = doorlopen volgens statusHistorie,
+// overgeslagen = vóór de huidige maar nooit doorlopen (andere tak van een splitsing), nu, of nog niet.
+// Zonder geschiedenis (oude werkorders) telt alles vóór de huidige status als klaar. Alleen weergave.
+function _woStatusBalkHtml(wo, type, kleur, compact){
+  var lijst = type && Array.isArray(type.statussen) ? type.statussen : [];
+  var c = lijst.findIndex(function(s){ return s.key === wo.status; });
+  if(lijst.length < 2 || c < 0) return '';
+  var hist = Array.isArray(wo.statusHistorie) ? wo.statusHistorie : [];
+  var _ms = function(t){ return t && t.toDate ? t.toDate().getTime() : Number(t) || 0; };
+  var _p = function(n){ return (n < 10 ? '0' : '') + n; };
+  var rij = lijst.map(function(s, i){
+    var h = null; hist.forEach(function(x){ if(x && x.status === s.key) h = x; });
+    var stand = i === c ? 'nu' : i > c ? 'later' : (!hist.length || h ? 'klaar' : 'over');
+    var d = h && _ms(h.tijd) ? new Date(_ms(h.tijd)) : null;
+    var titel = s.naam + (stand === 'over' ? ' \u00b7 overgeslagen'
+      : d ? ' \u00b7 ' + _p(d.getDate())+'-'+_p(d.getMonth()+1)+'-'+d.getFullYear()+' '+_p(d.getHours())+':'+_p(d.getMinutes()) + (h.doorNaam ? ' \u00b7 ' + h.doorNaam : '') : '');
+    return { s:s, stand:stand, kort: stand === 'over' ? '' : d ? _p(d.getDate())+'-'+_p(d.getMonth()+1) : '', titel:titel };
+  });
+  if(compact){
+    var telt = rij.filter(function(r){ return r.stand !== 'over'; });
+    var hierna = rij[c+1];
+    return '<div class="wo-sb-klein" style="--k:'+kleur+'"><div class="wo-sb-mini" role="img" aria-label="Stap '+(telt.indexOf(rij[c])+1)+' van '+telt.length+'">'
+      + rij.map(function(r){ return '<i class="'+r.stand+'" title="'+esc(r.titel)+'"></i>'; }).join('')
+      + '</div><div class="wo-sb-tekst"><b>Stap '+(telt.indexOf(rij[c])+1)+' van '+telt.length+'</b><span>'+(hierna ? 'Hierna: '+esc(hierna.s.naam) : 'Afgerond')+'</span></div></div>';
+  }
+  return '<div class="wo-sbalk" style="--n:'+rij.length+';--k:'+kleur+'" aria-label="Voortgang van de status">'
+    + rij.map(function(r){ return '<div class="wo-sb-stap '+r.stand+'" title="'+esc(r.titel)+'"'+(r.stand==='nu'?' aria-current="step"':'')+'><span class="wo-sb-streep"></span><span class="wo-sb-naam">'+esc(r.s.naam)+'</span><span class="wo-sb-tijd">'+(r.kort ? esc(r.kort) : '&nbsp;')+'</span></div>'; }).join('')
+    + '</div>';
+}
+
 function _woRenderDetail(){
   var st = _woDetailState; if(!st) return;
   var wo = st.wo, type = st.type;
@@ -40315,11 +40367,13 @@ function _woRenderDetail(){
     }
   }
   h += '<div id="wb-timer-slot"><div class="wo-nav-klant">'+esc(_kopKlant||'')+'</div>';
-  h += '<div class="wo-status"><div><span class="wo-status-lbl">Status</span><span class="wo-tag" style="--k:'+_woStatusKleurC(statusKl)+'">'+esc(statusNaam)+'</span></div>'
+  var _sbKlein = gebruikFs ? '' : _woStatusBalkHtml(wo, type, _woStatusKleurC(statusKl), true);
+  h += '<div class="wo-status'+(_sbKlein?' met-balk':'')+'"><div><span class="wo-status-lbl">Status</span><span class="wo-tag" style="--k:'+_woStatusKleurC(statusKl)+'">'+esc(statusNaam)+'</span></div>'
      + '<span id="wox-save-status" class="wo-opgeslagen"></span>'
      + (_opties.length ? '<button type="button" class="wo-status-knop wox-status-wissel">Wijzigen '+_LF_CHEV+'</button><select class="lf-sel wox-status-sel" tabindex="-1" aria-hidden="true">'
        + _opties.map(function(x){ return '<option value="'+esc(x.key)+'">'+esc(x.naam)+'</option>'; }).join('')+'</select>' : '')
-     + '</div></div>';
+     + _sbKlein + '</div></div>';
+  if(gebruikFs) h += _woStatusBalkHtml(wo, type, _woStatusKleurC(statusKl), false);
 
   // Informatie en klant staan altijd in beeld: op een breed scherm boven de gekozen fase,
   // op een telefoon direct onder de status. Beheer (prioriteit, verwijderen) komt onderaan.
@@ -40440,6 +40494,7 @@ function _woRenderDetail(){
       if(_ovz) _db.insertBefore(_ovz, _db.firstChild);
       if(_tt) _db.insertBefore(_tt, _ovz ? _ovz.nextSibling : _db.firstChild);
       if(_bh) _db.appendChild(_bh);
+      var _sb = fs.querySelector('.wo-sbalk'); if(_sb) _db.insertBefore(_sb, _db.firstChild);
     }
   } else {
     // Eigen kop met terugknop staat al in h; de paneelkop erboven zou een tweede
