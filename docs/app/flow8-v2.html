@@ -3003,6 +3003,9 @@ label:has(> .wbx-chip-add:not(.wox-doc-drop)){pointer-events:none}
 .wbx-cl-blok .wbx-cl-lbl{margin-bottom:10px}
 .wbx-cl-lbl .lf-req{margin-left:3px}
 .wbx-cl-w{display:flex;align-items:center;gap:6px;flex-shrink:0;color:var(--muted);font-size:14px}
+/* Eenheid in een vaste kolom, zodat de invoervelden onder elkaar staan; valt weg als geen enkel veld in de lijst een eenheid heeft. */
+.wbx-cl-eenh{min-width:4.2em;text-align:left;white-space:nowrap}
+:is(.wo-velden,.wbx-cl-body):not(:has(.wbx-cl-eenh:not(:empty))) .wbx-cl-eenh{display:none}
 .wbx-cl-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;border-top:1px solid var(--border);font-size:15px;cursor:pointer}
 .wbx-cl-opt:first-of-type{border-top:0}
 .wbx-cl-opt input[type=radio]{width:22px;height:22px;accent-color:var(--accent-knop);flex-shrink:0;margin:0}
@@ -5815,7 +5818,7 @@ function _wbChecklistVeldenHtml(cl, ci, bewerkbaar){
     } else if(v.type==='tekst_lang'){
       h += '<textarea class="lf-notitie cl-ant" '+attrs+' rows="3"'+dis+'>'+esc(waarde||'')+'</textarea>';
     } else if(v.type==='numeriek'){
-      h += '<span class="wbx-cl-w"><input type="number" inputmode="decimal" class="lf-veld lf-kort cl-ant" '+attrs+' value="'+esc(waarde!=null?waarde:'')+'"'+dis+'>'+(v.eenheid?esc(v.eenheid):'')+'</span>';
+      h += '<span class="wbx-cl-w"><input type="number" inputmode="decimal" class="lf-veld lf-kort cl-ant" '+attrs+' value="'+esc(waarde!=null?waarde:'')+'"'+dis+'>'+'<span class="wbx-cl-eenh">'+(v.eenheid?esc(v.eenheid):'')+'</span></span>';
     } else if(v.type==='radio'){
       (v.opties||[]).forEach(function(o){
         h += '<label class="wbx-cl-opt"><span>'+esc(o)+'</span><input type="radio" name="cl-radio-'+ci+'-'+vi+'" class="cl-ant-radio" '+attrs+' value="'+esc(o)+'"'+(waarde===o?' checked':'')+dis+'></label>';
@@ -40603,7 +40606,7 @@ function _woVeldenInvulHtml(velden, antwoorden, scope){
     } else if(v.type==='tekst_lang'){
       h += '<div class="wbx-cl-veld wbx-cl-blok">'+lbl+'<textarea '+at('lf-notitie')+' rows="3"'+dis+'>'+esc(waarde||'')+'</textarea></div>';
     } else if(v.type==='numeriek'){
-      h += '<div class="wbx-cl-veld wbx-cl-rij">'+lbl+'<span class="wbx-cl-w"><input type="number" inputmode="decimal" '+at('lf-veld lf-kort')+' value="'+esc(waarde!=null?waarde:'')+'"'+dis+'>'+(v.eenheid?esc(v.eenheid):'')+'</span></div>';
+      h += '<div class="wbx-cl-veld wbx-cl-rij">'+lbl+'<span class="wbx-cl-w"><input type="number" inputmode="decimal" '+at('lf-veld lf-kort')+' value="'+esc(waarde!=null?waarde:'')+'"'+dis+'>'+'<span class="wbx-cl-eenh">'+(v.eenheid?esc(v.eenheid):'')+'</span></span></div>';
     } else if(v.type==='dropdown'){
       h += '<div class="wbx-cl-veld wbx-cl-rij lf-kies" role="button" tabindex="0" data-lf-titel="'+esc(v.label||'Kies')+'">'+lbl+'<span class="lf-w"><span class="lf-kw"></span>'+_LF_CHEV+'</span>'
         + '<select '+at('lf-sel')+' tabindex="-1" aria-hidden="true"'+dis+'><option value="">Kies</option>'
