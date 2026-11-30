@@ -1476,3 +1476,64 @@ p,li,summary{text-wrap:pretty}
   .volg-kaart.vk-breed{aspect-ratio:360/520}
   .volg-kaart:not(.vk-breed) .vk-tekst{right:18px;width:auto}
 }
+
+/* ── Home ronde 2 (SITEPLAN.md) ── */
+/* Volg en thema's mogen op grote schermen breder dan de gewone kolom */
+.wrap.breed{max-width:1400px}
+/* Rook achter de tekstblokken op home: zachte randen, zodat hij in de volgende sectie overloopt */
+/* Lichtrand in pixels: licht van het donkere blok erboven valt gerasterd het witte vlak in, en ademt langzaam */
+.band-licht > .gloed{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.band-licht > .gloed ~ .wrap{position:relative;z-index:1}
+.band-licht > .gloed::before{content:'';position:absolute;left:50%;top:-30vh;width:120vw;height:70vh;transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(79,110,245,.85),rgba(53,196,227,.55) 42%,rgba(124,92,255,.15) 62%,transparent 74%);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%273%27 height=%273%27%3E%3Crect width=%272%27 height=%272%27/%3E%3C/svg%3E");-webkit-mask-size:3px 3px;mask-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%273%27 height=%273%27%3E%3Crect width=%272%27 height=%272%27/%3E%3C/svg%3E");mask-size:3px 3px;animation:lichtAdem 14s ease-in-out infinite alternate}
+.band-licht > .gloed::after{content:'';position:absolute;left:50%;top:0;width:min(900px,80vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(79,110,245,.55),rgba(53,196,227,.55),transparent)}
+@keyframes lichtAdem{from{opacity:.65}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.band-licht > .gloed::before{animation:none}}
+.band-licht .hk-ico{background:#fff;box-shadow:0 1px 2px rgba(13,15,20,.06)}
+/* Herkenning: vier situaties, groot en typografisch */
+.hk-ico{display:inline-grid;place-items:center;width:36px;height:36px;margin-bottom:16px;border-radius:10px;background:var(--vlak);border:1px solid var(--lijn);color:var(--acc-t)}
+.hk-lijst{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.hk-lijst li{padding:28px 0;border-top:1px solid var(--lijn)}
+.hk-lijst q{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.2;letter-spacing:-.02em;font-weight:500;text-wrap:balance}
+.hk-lijst q::before{content:'\201C'}.hk-lijst q::after{content:'\201D'}
+.hk-lijst p{margin-top:12px;color:var(--zacht);font-size:16.5px;max-width:34em;text-wrap:pretty}
+/* Thema's: icoon + tekst, elk een link naar zijn verdieping */
+.thema-raster{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.thema{grid-column:span 2;position:relative;display:flex;flex-direction:column;gap:10px;padding:26px 26px 24px;border-radius:18px;background:var(--vlak);border:1px solid var(--lijn);transition:border-color .2s ease,transform .2s cubic-bezier(.2,.8,.2,1)}
+.thema:nth-child(-n+2){grid-column:span 3}
+.thema:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--lijn));transform:translateY(-2px)}
+.thema .ic{width:34px;height:34px;margin-bottom:6px}
+.thema h3{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.thema p{color:var(--zacht);font-size:15.5px;text-wrap:pretty}
+.thema ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.thema li{font:400 12px 'Space Mono',monospace;color:var(--zacht2);padding:4px 10px;border-radius:100px;border:1px solid var(--lijn)}
+.thema-pijl{position:absolute;top:24px;right:24px;color:var(--zacht2);transition:transform .2s ease,color .2s ease}
+.thema:hover .thema-pijl{color:var(--tekst);transform:translateX(3px)}
+#modules .naar-product{margin-top:28px}
+/* Waarom Flow 8 */
+.wa-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.wa-raster .sectie-kop{margin-bottom:0}
+.wa-punten{list-style:none;display:flex;flex-direction:column}
+.wa-punten li{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--lijn)}
+.wa-punten li:first-child{border-top:0;padding-top:4px}
+.wa-punten svg{margin-top:3px;color:var(--acc-t)}
+.wa-punten b{display:block;font-size:17px;font-weight:600}
+.wa-punten span{display:block;margin-top:4px;color:var(--zacht);font-size:15.5px}
+/* Prijs en overstap */
+.pr-raster{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pr-kaart{display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:18px;background:var(--vlak);border:1px solid var(--lijn);transition:border-color .2s ease}
+.pr-kaart:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--lijn))}
+.pr-lbl{font:400 12px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--zacht2)}
+.pr-groot{font-size:clamp(40px,5vw,60px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.pr-groot small{font-size:17px;font-weight:400;letter-spacing:0;color:var(--zacht);margin-left:6px}
+.pr-kaart p{color:var(--zacht);font-size:16px;max-width:34em}
+.pr-kaart p b{color:var(--tekst);font-weight:600}
+.pr-kaart .link-pijl{margin-top:auto}
+.pr-kaart:hover .link-pijl svg{transform:translateX(3px)}
+@media (max-width:900px){
+  .hk-lijst,.wa-raster,.pr-raster{grid-template-columns:1fr}
+  .wa-raster{gap:32px}
+  .thema-raster{grid-template-columns:1fr}
+  .thema,.thema:nth-child(-n+2){grid-column:auto}
+}
