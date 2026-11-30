@@ -4623,23 +4623,7 @@ function _renderWerkbonInvul(werkbonId, wb, uren, fotos, documenten, forceerComp
   // ── Sectie: Logboek (read-only audit-trail, nieuwste bovenaan) ──
   var ICO_LOG = '<path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/>';
   var logLijst = (wb.logboek||[]).slice().sort(function(a,b){ return (b.ts||'').localeCompare(a.ts||''); });
-  var logBody = '';
-  if(!logLijst.length){
-    logBody = '<div style="font-size:12px;color:var(--muted);padding:4px 0">Nog geen logboekregels.</div>';
-  } else {
-    logBody = '<div style="display:flex;flex-direction:column;gap:2px">';
-    logLijst.forEach(function(r){
-      var d = r.ts ? new Date(r.ts) : null;
-      var tijd = d ? (('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)) : '';
-      var kl = r.type==='mail' ? 'var(--accent)' : (r.type==='status' ? 'var(--green)' : 'var(--muted)');
-      logBody += '<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">';
-      logBody += '<span style="width:6px;height:6px;border-radius:50%;background:'+kl+';margin-top:6px;flex-shrink:0"></span>';
-      logBody += '<div style="flex:1;min-width:0"><div style="font-size:13px">'+esc(r.tekst||'')+'</div>';
-      logBody += '<div style="font-size:11px;color:var(--muted)">'+esc(tijd)+(r.door?(' \u00b7 '+esc(r.door)):'')+'</div></div>';
-      logBody += '</div>';
-    });
-    logBody += '</div>';
-  }
+  var logBody = _logboekHtml(logLijst);
   var logBadge = logLijst.length ? '<span class="wbx-cnt-badge">'+logLijst.length+'</span>' : '';
   h += _sec('logboek', ICO_LOG, 'Logboek', logBadge, logBody, false);
   h += '</div>';  // .wbx-secties
@@ -30614,9 +30598,12 @@ function _wbVolg(eigenId, verse, teken, fout){
   } catch(e){ fsWerkbonnenLijst(null, eigenId).then(function(b){ verwerk(b, false); }).catch(fout); }
 }
 // Eén regel over het versturen: verbinding, wachtende foto's en wijzigingen die nog onderweg zijn
+var _woBijgewerkt = null;   // moment waarop de werkorderlijst is opgehaald
 function _wbSyncTeken(){
-  var el = document.getElementById('wb-sync'); if(!el) return;
-  _fqLijst().then(function(items){
+  var doelen = [['wb-sync', _wbBijgewerkt, _wbWacht], ['wo-sync', _woBijgewerkt, false]]
+    .map(function(d){ return { el: document.getElementById(d[0]), tijd: d[1], wacht: d[2] }; }).filter(function(d){ return d.el; });
+  if(!doelen.length) return;
+  _fqLijst().then(function(items){ doelen.forEach(function(d){ var el = d.el, _wbBijgewerkt = d.tijd, _wbWacht = d.wacht;
     var n = items.length, vast = items.filter(function(i){ return (i.pogingen || 0) >= _FQ_MAX_POGINGEN; }).length;
     var fotos = function(x){ return x === 1 ? '1 foto' : x+' foto\'s'; };
     var kl, h;
@@ -30628,7 +30615,7 @@ function _wbSyncTeken(){
       kl = 'ok'; h = _IC_VINK+'<span>Alles verstuurd'+(t ? ' · bijgewerkt '+t : '')+'</span>';
     }
     el.className = 'wbl-sync '+kl; el.innerHTML = h;
-  }).catch(function(){});
+  }); }).catch(function(){});
 }
 function renderWerkbonnen() {
   var el = document.getElementById('content');
@@ -39110,6 +39097,7 @@ function renderWerkorders() {
   Promise.all([ laadWerkorderTypenCache(false), fsWerkorderLijst() ]).then(function(res){
     // Cache bijwerken zodat de dashboard-tegel niet achterloopt na een wijziging.
     APP.werkordersCache = res[1] || [];
+    _woBijgewerkt = new Date();
     _woRenderLijst(res[0], res[1], kanSchrijven);
   }).catch(function(e){
     var w = document.getElementById('wo-lijst-wrap');
@@ -39153,22 +39141,36 @@ function _woRenderLijst(typen, werkorders, kanSchrijven) {
     'archief':    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5" rx="1"/><line x1="10" y1="12" x2="14" y2="12"/></svg>'
   };
   // ── Toolbar: zoekveld, boven de statkaarten net als in de andere modules ──
+  var _icoArch = '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 002 2h12a2 2 0 002-2V9"/><line x1="10" y1="13" x2="14" y2="13"/></svg>';
+  if(inArchief){
+    h += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">'
+      + '<button type="button" id="wo-archief-terug" class="wbl-ikn" title="Terug" aria-label="Terug naar openstaande werkorders">'
+      + '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>'
+      + '<span style="font-weight:700;font-size:18px">Archief</span>'
+      + '<span style="font-size:12px;color:var(--muted);margin-left:auto">'+cAfgehandeld+' afgehandeld</span></div>';
+  }
   h += '<div class="werkbalk" style="display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap">';
   h += '<input class="input" id="wo-zoek" placeholder="Zoek op nummer, klant of details\u2026" value="'+esc(safeZoek(_woZoek))+'" style="max-width:260px">';
   h += '<div style="flex:1"></div>';
+  // Archief en + Werkorder: zelfde knoppen als bij Werkbonnen (telefoon: ronde iconen)
+  if(!inArchief) h += _hrMobiel()
+    ? '<button type="button" id="wo-archief" class="wbl-ikn" title="Archief (afgehandeld)" aria-label="Archief: afgehandelde werkorders">'+_icoArch+'</button>'
+    : '<button type="button" id="wo-archief" class="btn btn-ghost btn-sm" title="Afgehandelde werkorders">'+_icoArch+' Archief</button>';
   // Hoort bij de lijst (stond los boven de tabbladen).
-  if(kanBeheren) h += '<button type="button" class="btn btn-primary btn-sm" id="wo-nieuw-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Werkorder</button>';
+  if(kanBeheren && !inArchief) h += '<button type="button" class="btn btn-primary btn-sm" id="wo-nieuw-btn"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Werkorder</button>';
   h += '</div>';
 
-  h += '<div class="stats-grid" style="margin-bottom:16px">';
-  [['actief','Actief','#4f6ef5',cActief],
-   ['prioriteit','Hoge prioriteit','#ef4444',cHoog],
-   ['deadline','Deadline verstreken','#f59e0b',cDeadline],
-   ['archief','Afgehandeld','#10b981',cAfgehandeld]].forEach(function(s){
-    var act = (weergave===s[0]);
-    h += '<div class="wo-sc'+(act?' actief':'')+'" data-w="'+s[0]+'" style="border-radius:var(--radius-pill);cursor:pointer;color:'+s[2]+'">'+statCard(s[1],String(s[3]),s[2],_woStatIco[s[0]])+'</div>';
-  });
-  h += '</div>';
+  h += '<div id="wo-sync" class="wbl-sync" role="status" aria-live="polite"></div>';
+  if(!inArchief){
+    h += '<div class="stats-grid" style="margin-bottom:16px">';
+    [['actief','Actief','#4f6ef5',cActief],
+     ['prioriteit','Hoge prioriteit','#ef4444',cHoog],
+     ['deadline','Deadline verstreken','#f59e0b',cDeadline]].forEach(function(s){
+      var act = (weergave===s[0]);
+      h += '<div class="wo-sc'+(act?' actief':'')+'" data-w="'+s[0]+'" style="border-radius:var(--radius-pill);cursor:pointer;color:'+s[2]+'">'+statCard(s[1],String(s[3]),s[2],_woStatIco[s[0]])+'</div>';
+    });
+    h += '</div>';
+  }
 
 
   // ── Basislijst volgens de gekozen weergave ──
@@ -39323,6 +39325,13 @@ function _woRenderLijst(typen, werkorders, kanSchrijven) {
       _woRenderLijst(typen, werkorders, kanSchrijven);
     });
   });
+  // Archief openen en terug; opslagregel tekenen (Opnieuw proberen verstuurt de fotowachtrij)
+  var _woArch = wrap.querySelector('#wo-archief'), _woArchT = wrap.querySelector('#wo-archief-terug');
+  if(_woArch) _woArch.addEventListener('click', function(){ _woLijstFilter.weergave = 'archief'; _woRenderLijst(typen, werkorders, kanSchrijven); });
+  if(_woArchT) _woArchT.addEventListener('click', function(){ _woLijstFilter.weergave = 'actief'; _woRenderLijst(typen, werkorders, kanSchrijven); });
+  var _woSync = wrap.querySelector('#wo-sync');
+  if(_woSync) _woSync.addEventListener('click', function(e){ if(e.target.closest('[data-wb-sync]') && typeof flushFotoQueue === 'function') flushFotoQueue(true); });
+  _wbSyncTeken();
   // Rij-klik naar detail
   var _woNieuw = wrap.querySelector('#wo-nieuw-btn');
   if(_woNieuw) _woNieuw.addEventListener('click', _woKiesTypeEnMaak);
@@ -40376,6 +40385,44 @@ function _woStatusBalkHtml(wo, type, kleur, compact){
     + '</div>';
 }
 
+// Logboekregels ({ts, tekst, type, door}, nieuwste eerst) als lijst; gedeeld door werkbon en werkorder.
+function _logboekHtml(regels){
+  if(!regels.length) return '<div style="font-size:12px;color:var(--muted);padding:4px 0">Nog geen logboekregels.</div>';
+  var b = '<div style="display:flex;flex-direction:column;gap:2px">';
+  regels.forEach(function(r){
+    var d = r.ts ? new Date(r.ts) : null;
+    var tijd = d ? (('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)) : '';
+    var kl = r.type==='mail' ? 'var(--accent)' : (r.type==='status' ? 'var(--green)' : 'var(--muted)');
+    b += '<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">';
+    b += '<span style="width:6px;height:6px;border-radius:50%;background:'+kl+';margin-top:6px;flex-shrink:0"></span>';
+    b += '<div style="flex:1;min-width:0"><div style="font-size:13px">'+esc(r.tekst||'')+'</div>';
+    b += '<div style="font-size:11px;color:var(--muted)">'+esc(tijd)+(r.door?(' \u00b7 '+esc(r.door)):'')+'</div></div>';
+    b += '</div>';
+  });
+  return b + '</div>';
+}
+// Logboek van een werkorder, afgeleid uit wat al bewaard wordt: statusHistorie (aanmaken + elke
+// statuswissel) en het afronden van fasen of van de hele werkorder. Nieuwste bovenaan.
+function _woLogboekRegels(wo, type, blokken, antwoorden){
+  var lijst = type && Array.isArray(type.statussen) ? type.statussen : [];
+  var naamVan = function(k){ var x = lijst.find(function(s){ return s.key===k; }); return x ? x.naam : (k||''); };
+  var ms = function(t){ return t && t.toDate ? t.toDate().getTime() : Number(t) || 0; };
+  var medNaam = function(id){ if(!id) return ''; var m = (APP.medewerkers||[]).find(function(x){ return String(x.id)===String(id); });
+    return m ? ((m.voornaam||'')+' '+(m.achternaam||'')).trim() : (typeof medArchiefNaam==='function' ? medArchiefNaam(id) : ''); };
+  var r = [];
+  (Array.isArray(wo.statusHistorie) ? wo.statusHistorie : []).forEach(function(h, i){
+    if(!h) return;
+    r.push({ ts: ms(h.tijd), type:'status', door: h.doorNaam || medNaam(h.doorMedId),
+      tekst: i === 0 ? 'Aangemaakt \u00b7 '+naamVan(h.status) : 'Status: '+naamVan(h.status) });
+  });
+  (blokken||[]).forEach(function(bl){
+    var a = antwoorden && antwoorden['blok_'+bl.key];
+    if(a && a._afgerond && a._afgerondOp) r.push({ ts: ms(a._afgerondOp), type:'', door: medNaam(a._afgerondDoor), tekst: 'Fase afgerond: '+(bl.naam||'') });
+  });
+  if(antwoorden && antwoorden._afgerond && antwoorden._afgerondOp) r.push({ ts: ms(antwoorden._afgerondOp), type:'', door: medNaam(antwoorden._afgerondDoor), tekst: 'Werkorder afgerond' });
+  return r.filter(function(x){ return x.ts; }).sort(function(a, b){ return b.ts - a.ts; });
+}
+
 function _woRenderDetail(){
   var st = _woDetailState; if(!st) return;
   var wo = st.wo, type = st.type;
@@ -40534,6 +40581,9 @@ function _woRenderDetail(){
     }
     h += _sec('velden', I_VELDEN, 'Invullen', '', vb);
   }
+  // Logboek (alleen lezen), zelfde onderdeel als op de werkbon
+  var _logR = _woLogboekRegels(wo, type, st.blokken, st.antwoorden);
+  h += _sec('logboek', '<path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/>', 'Logboek', _logR.length ? '<span class="wbx-cnt-badge">'+_logR.length+'</span>' : '', _logboekHtml(_logR));
   h += '</div>';   // wbx-secties
   h += _beheerHtml;
 
