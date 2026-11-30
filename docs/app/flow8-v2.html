@@ -22906,6 +22906,22 @@ function _opMenuToets(e){
   else if(e.key === 'Home') n = 0; else if(e.key === 'End') n = knoppen.length - 1; else return;
   e.preventDefault(); e.stopPropagation(); knoppen[(n + knoppen.length) % knoppen.length].focus();
 }
+// Zet een menu (.op-menu) op x/y binnen het venster, met toetsenbord, klik-buiten en scroll-sluiten.
+function _opMenuToon(h, label, x, y, opener){
+  var m = document.createElement('div');
+  m.className = 'op-menu'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', label);
+  m.innerHTML = h; document.body.appendChild(m);
+  var b = m.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(x, window.innerWidth - b.width - 8))+'px';
+  m.style.top = Math.max(8, y + b.height > window.innerHeight - 8 ? window.innerHeight - b.height - 8 : y)+'px';
+  _opMenuEl = m; _opMenuTerug = opener || null; _opMenuTijd = Date.now();
+  document.addEventListener('mousedown', _opMenuBuiten, true);
+  document.addEventListener('keydown', _opMenuToets, true);
+  document.addEventListener('scroll', _opMenuScroll, true);
+  window.addEventListener('resize', _opMenuScroll);
+  var _eerste = m.querySelector('button'); if(_eerste) _eerste.focus({ preventScroll:true });
+  return m;
+}
 function _opMenuOpen(id, x, y, opener){
   _opMenuSluit();
   var o = APP.opdrachten.find(function(q){ return String(q.id) === String(id); }); if(!o) return;
@@ -22929,18 +22945,7 @@ function _opMenuOpen(id, x, y, opener){
     h += '<div class="op-menu-sep" role="separator"></div>';
     h += item('del', ICO.trash, 'Verwijderen…', 'op-menu-rood');
   }
-  var m = document.createElement('div');
-  m.className = 'op-menu'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', 'Acties voor '+(o.klantNaam || 'opdracht'));
-  m.innerHTML = h; document.body.appendChild(m);
-  var b = m.getBoundingClientRect();
-  m.style.left = Math.max(8, Math.min(x, window.innerWidth - b.width - 8))+'px';
-  m.style.top = Math.max(8, y + b.height > window.innerHeight - 8 ? window.innerHeight - b.height - 8 : y)+'px';
-  _opMenuEl = m; _opMenuTerug = opener || null; _opMenuTijd = Date.now();
-  document.addEventListener('mousedown', _opMenuBuiten, true);
-  document.addEventListener('keydown', _opMenuToets, true);
-  document.addEventListener('scroll', _opMenuScroll, true);
-  window.addEventListener('resize', _opMenuScroll);
-  var _eerste = m.querySelector('button'); if(_eerste) _eerste.focus({ preventScroll:true });
+  var m = _opMenuToon(h, 'Acties voor '+(o.klantNaam || 'opdracht'), x, y, opener);
   m.addEventListener('click', function(e){
     var k = e.target.closest('button'); if(!k) return;
     var act = k.dataset.act, st = k.dataset.st;
@@ -39124,6 +39129,7 @@ function _woRenderLijst(typen, werkorders, kanSchrijven) {
   }
 
   var alle = werkorders || [];
+  _woLijstData = { typen:typen, werkorders:alle, kanSchrijven:kanSchrijven };
   function _typeVan(w){ return (typen||[]).find(function(t){ return String(t.id)===String(w.typeId); }); }
 
   // ── Tellingen voor de stat-cards ──
@@ -39345,6 +39351,70 @@ function _woRenderLijst(typen, werkorders, kanSchrijven) {
     });
   });
 }
+
+// ── Rechtsklik op een werkorder in de lijst: zelfde menu als in Planning ──
+// Status: alleen de statussen die de statusflow vanaf de huidige status toestaat (zoals "Wijzigen" in het detail).
+var _woLijstData = null;
+function _woLijstVerversen(){ var d = _woLijstData; if(d && document.getElementById('wo-lijst-wrap')) _woRenderLijst(d.typen, d.werkorders, d.kanSchrijven); }
+function _woMenuOpen(id, x, y, opener){
+  _opMenuSluit();
+  var d = _woLijstData; if(!d) return;
+  var w = d.werkorders.find(function(q){ return String(q.id)===String(id); }); if(!w) return;
+  var type = (d.typen||[]).find(function(t){ return String(t.id)===String(w.typeId); }) || null;
+  var kanBeheren = isAdmin() || magBeheren('werkorders');
+  var kanStatus = kanBeheren && (isAdmin() || magSchrijven('werkorders')) && !_licAlleenLezen();
+  var lijst = type && Array.isArray(type.statussen) ? type.statussen : [];
+  var huidig = lijst.find(function(s){ return s.key===w.status; }) || null;
+  var opties = !kanStatus ? [] : (huidig && Array.isArray(huidig.naar) && huidig.naar.length)
+    ? huidig.naar.map(function(k){ return lijst.find(function(s){ return s.key===k; }); }).filter(Boolean)
+    : lijst.filter(function(s){ return s.key!==w.status; });
+  var item = function(act, ico, tekst){ return '<button type="button" role="menuitem" class="meer-item" data-act="'+act+'">'+ico+'<span>'+tekst+'</span></button>'; };
+  var stKnop = function(s, aan){ return '<button type="button" role="menuitemradio" aria-checked="'+aan+'" class="meer-item op-menu-st'+(aan?' aan':'')+'" data-st="'+esc(s.key)+'"><i style="background:'+_woStatusKleurC(s.kleur)+'"></i><span>'+esc(s.naam)+'</span>'+(aan ? ICO.check : '')+'</button>'; };
+  var klant = (typeof _woKlantKort==='function') ? _woKlantKort(w) : '';
+  var h = '<div class="op-menu-kop"><b>'+esc(_woNummerLabel(w))+'</b><small>'+esc([w.typeNaam, klant].filter(Boolean).join(' \u00b7 '))+'</small></div>';
+  h += item('open', ICO.info, 'Openen');
+  if(kanBeheren) h += item('bewerk', ICO.edit, 'Bewerken');
+  if(opties.length){
+    h += '<div class="op-menu-sep" role="separator"></div><div class="op-menu-groep" aria-hidden="true">Status</div>';
+    if(huidig) h += stKnop(huidig, true);
+    opties.forEach(function(s){ h += stKnop(s, false); });
+  }
+  if(kanBeheren){
+    var hoog = w.prioriteit==='hoog';
+    h += '<div class="op-menu-sep" role="separator"></div>'
+      + '<button type="button" role="menuitemcheckbox" aria-checked="'+hoog+'" class="meer-item'+(hoog?' aan':'')+'" data-act="prio">'+ICO.flag+'<span>Hoge prioriteit</span>'+(hoog ? ICO.check : '')+'</button>';
+  }
+  var m = _opMenuToon(h, 'Acties voor '+_woNummerLabel(w), x, y, opener);
+  m.addEventListener('click', function(e){
+    var k = e.target.closest('button'); if(!k) return;
+    var act = k.dataset.act, st = k.dataset.st;
+    _opMenuSluit();
+    if(st){
+      if(st === w.status) return;
+      var naam = (lijst.find(function(s){ return s.key===st; }) || {}).naam || st;
+      _woZetStatus(id, w, st).then(function(oud){
+        _woLijstVerversen();
+        toast('Status: '+naam, 'success', function(){
+          w.status = oud.status; w.statusHistorie = oud.statusHistorie;
+          fsWerkorderBijwerken(id, { status:oud.status, statusHistorie:_fsSchoon(oud.statusHistorie) }).then(_woLijstVerversen)
+            .catch(function(e2){ toast('Ongedaan maken mislukt: '+(e2.message||e2),'error'); });
+        });
+      }).catch(function(e2){ toast('Status wijzigen mislukt: '+(e2.message||e2),'error'); });
+      return;
+    }
+    if(act === 'open') _woOpenDetail(id);
+    else if(act === 'bewerk') _woBewerkModal(id, w);
+    else if(act === 'prio') _woWisselPrioriteit(id, w);
+  });
+}
+// Rechtsklik (of de menutoets / Shift+F10) op een werkorder in de lijst opent het menu
+document.addEventListener('contextmenu', function(e){
+  if(!e.target.closest) return;
+  var k = e.target.closest('#wo-lijst-wrap .wo-rij[data-id]'); if(!k) return;
+  e.preventDefault();
+  var r = k.getBoundingClientRect(), viaToets = !e.clientX && !e.clientY;
+  _woMenuOpen(k.dataset.id, viaToets ? r.left + 12 : e.clientX, viaToets ? r.bottom - 4 : e.clientY, k);
+});
 
 // Haalt een afgehandelde werkorder terug uit het archief: de status gaat terug naar
 // de vorige status uit de historie (of de startstatus), en de afrond-markering wordt
@@ -41657,19 +41727,26 @@ function _woFotosToevoegen(scope, files){
   });
 }
 
-function _woWijzigStatus(nieuweKey){
-  var st = _woDetailState; if(!st) return;
+// Zet de status van een werkorder en voegt een regel toe aan statusHistorie. Geeft de oude stand terug
+// (voor Ongedaan maken); bij een fout wordt het object teruggezet.
+function _woZetStatus(id, wo, nieuweKey){
   var mijnMed = (typeof getMijnMedId==='function') ? getMijnMedId() : null;
   var med = mijnMed ? (APP.medewerkers||[]).find(function(m){ return String(m.id)===String(mijnMed); }) : null;
   var doorNaam = med ? ((med.voornaam||'')+' '+(med.achternaam||'')).trim() : '';
-  var hist = Array.isArray(st.wo.statusHistorie) ? st.wo.statusHistorie.slice() : [];
+  var oud = { status: wo.status, statusHistorie: Array.isArray(wo.statusHistorie) ? wo.statusHistorie.slice() : [] };
+  var hist = oud.statusHistorie.slice();
   hist.push({ status:nieuweKey, tijd:Date.now(), doorMedId:mijnMed||null, doorNaam:doorNaam });
-  st.wo.status = nieuweKey;
-  st.wo.statusHistorie = hist;
-  fsWerkorderBijwerken(st.id, { status:nieuweKey, statusHistorie:_fsSchoon(hist) }).then(function(){
+  wo.status = nieuweKey;
+  wo.statusHistorie = hist;
+  return fsWerkorderBijwerken(id, { status:nieuweKey, statusHistorie:_fsSchoon(hist) }).then(function(){ return oud; })
+    .catch(function(e){ wo.status = oud.status; wo.statusHistorie = oud.statusHistorie; throw e; });
+}
+function _woWijzigStatus(nieuweKey){
+  var st = _woDetailState; if(!st) return;
+  _woZetStatus(st.id, st.wo, nieuweKey).then(function(){
     toast('Status bijgewerkt','success');
     _woRenderDetail();
-  }).catch(function(e){ toast('Status wijzigen mislukt: '+(e.message||e),'error'); });
+  }).catch(function(e){ toast('Status wijzigen mislukt: '+(e.message||e),'error'); _woRenderDetail(); });
 }
 
 // Handtekening zetten voor een blok (canvas, hergebruik werkbon-logica)
