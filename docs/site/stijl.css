@@ -1651,3 +1651,12 @@ p,li,summary{text-wrap:pretty}
 .band-licht .tegelraster.open .tegel{color:#0d0f14!important;--zacht:#565c6b}
 .band-licht .tegelraster.open .tegel h3{color:#0d0f14}
 .band-licht .tegelraster.open .tegel{border-top-color:#dde1e8!important}
+/* Overstappen: importschermen naast de uitleg */
+.ov-import{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center;margin-bottom:56px}
+.ov-import .sectie-kop{margin-bottom:0}
+.ov-import-beeld{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.ov-import-beeld .tp-scherm:last-child{margin-top:64px}
+@media (max-width:900px){.ov-import{grid-template-columns:1fr;gap:36px}.ov-import-beeld .tp-scherm:last-child{margin-top:32px}}
+.ov-import{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:56px}
+@media (max-width:600px){.ov-import-beeld{grid-template-columns:1fr}.ov-import-beeld .tp-scherm:last-child{display:none}.ov-import-beeld .tp-scherm{max-width:360px;margin:0 auto}}
+@media (max-width:900px){.ov-import{grid-template-columns:1fr;gap:32px}}
