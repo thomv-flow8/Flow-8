@@ -1641,3 +1641,13 @@ p,li,summary{text-wrap:pretty}
 .band-licht.wit .tegel,.band-licht.wit .stappen3 li{color:#0d0f14!important;--tekst:#0d0f14;--zacht:#565c6b;--zacht2:#6d7384}
 .band-licht.wit .tegel h3,.band-licht.wit .stappen3 h3{color:#0d0f14}
 .band-licht.wit .tegel .ico{background:color-mix(in srgb,var(--acc) 10%,#fff);color:#2f4bc8}
+/* Open tegels: geen kader, alleen een lijn erboven (rustiger dan een raster vol lege kaarten) */
+.tegelraster.open{gap:8px 48px}
+.tegelraster.open .tegel{background:none!important;border:0!important;border-top:1px solid var(--lijn)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:26px 0 18px}
+.tegelraster.open .tegel::before,.tegelraster.open .tegel::after{display:none!important}
+.tegelraster.open .tegel .ico{width:38px;height:38px;border-radius:10px}
+.tegelraster.open .tegel h3{font-size:19px}
+.tegelraster.open .tegel p{font-size:15.5px;max-width:30em}
+.band-licht .tegelraster.open .tegel{color:#0d0f14!important;--zacht:#565c6b}
+.band-licht .tegelraster.open .tegel h3{color:#0d0f14}
+.band-licht .tegelraster.open .tegel{border-top-color:#dde1e8!important}
