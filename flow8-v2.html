@@ -8274,6 +8274,9 @@ async function laadProfiel(uid) {
     var snap = await FB.ref('flow8/gebruikers/' + uid).once('value');
     if (snap.exists()) {
       APP.profiel   = snap.val();
+      // Met de hand aangemaakte profielen (platformbeheer) missen het veld uid; schrijfacties naar
+      // flow8/gebruikers/<uid> belandden dan in flow8/gebruikers/undefined.
+      APP.profiel.uid = uid;
       // Geen standaardbedrijf: zonder bedrijf of zonder activering niet verder (de app viel terug op
       // 'demo', het bedrijf van de testtenant). Alleen platformbeheer houdt de oude terugval.
       if(!APP.profiel.bedrijfId && !APP.profiel.platformBeheer){ _loginToonFout(_lm('geenBedrijf')); await AUTH.signOut(); return; }
@@ -9239,20 +9242,13 @@ function bouwAdminSwitcher() {
             'Wisselen naar "'+nieuwId+'"',
             'Je wisselt naar de administratie "'+nieuwId+'". De pagina wordt herladen met de nieuwe data.',
             async function(){
-              // Update bedrijfId in Firebase profiel
-              APP.bedrijfId = nieuwId;
-              APP.profiel.bedrijfId = nieuwId;
-              await FB.ref('flow8/gebruikers/'+APP.profiel.uid+'/bedrijfId').set(nieuwId);
+              // Alleen het profiel bijwerken en dan herladen. Wisselen in het geheugen liet instellingen,
+              // caches en de token-claim (Firestore/Storage) van de vorige administratie staan;
+              // laadProfiel zet na het herladen alles opnieuw voor het nieuwe bedrijf.
+              try { await FB.ref('flow8/gebruikers/'+APP.profiel.uid+'/bedrijfId').set(nieuwId); }
+              catch(e){ toast(_dbFoutTekst(e, 'wisselen'), 'error'); return; }
               toast('Wisselen naar '+nieuwId+'...','success');
-              // Herlaad data
-              setTimeout(async function(){
-                dbUnlistenAll();
-                APP.dataLoaded = false;
-                await laadData();
-                label.textContent = nieuwId;
-                navigateTo('dashboard');
-                toast('Administratie gewisseld naar '+nieuwId,'success');
-              }, 300);
+              location.reload();
             }
           );
         });
