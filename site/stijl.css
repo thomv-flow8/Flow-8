@@ -1660,3 +1660,13 @@ p,li,summary{text-wrap:pretty}
 .ov-import{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:56px}
 @media (max-width:600px){.ov-import-beeld{grid-template-columns:1fr}.ov-import-beeld .tp-scherm:last-child{display:none}.ov-import-beeld .tp-scherm{max-width:360px;margin:0 auto}}
 @media (max-width:900px){.ov-import{grid-template-columns:1fr;gap:32px}}
+/* Vragen: onderwerpen vast links, vragen in witte kaarten rechts */
+.vr-raster{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start}
+.vr-zij{position:sticky;top:110px}
+.vr-nav{flex-direction:column;align-items:flex-start;gap:4px;margin:0}
+.vr-nav a{border:0;padding:9px 14px;border-radius:10px;color:#565c6b;font-size:15px;width:100%}
+.vr-nav a:hover,.vr-nav a.actief{background:#fff;color:#0d0f14;box-shadow:0 0 0 1px #e2e5eb}
+.vr-lijst{max-width:860px}
+.vr-lijst .vraaggroep{scroll-margin-top:110px}
+.vr-lijst .vraaggroep h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:16px}
+@media (max-width:900px){.vr-raster{grid-template-columns:1fr;gap:28px}.vr-zij{position:static}.vr-nav{flex-direction:row;flex-wrap:wrap;gap:8px}.vr-nav a{width:auto;border:1px solid #e2e5eb;border-radius:100px;padding:8px 14px;background:#fff}}

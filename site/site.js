@@ -232,3 +232,13 @@
   addEventListener('resize', teken);
   if ('ResizeObserver' in window) new ResizeObserver(teken).observe(raster);
 })();
+
+// ── Vragen: het onderwerp waar je bent licht op in de lijst links ──
+(function () {
+  const nav = document.querySelector('.vr-nav'); if (!nav || !('IntersectionObserver' in window)) return;
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('actief', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  links.forEach(a => { const d = document.querySelector(a.getAttribute('href')); if (d) io.observe(d); });
+})();
