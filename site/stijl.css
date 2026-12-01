@@ -1670,3 +1670,22 @@ p,li,summary{text-wrap:pretty}
 .vr-lijst .vraaggroep{scroll-margin-top:110px}
 .vr-lijst .vraaggroep h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:16px}
 @media (max-width:900px){.vr-raster{grid-template-columns:1fr;gap:28px}.vr-zij{position:static}.vr-nav{flex-direction:row;flex-wrap:wrap;gap:8px}.vr-nav a{width:auto;border:1px solid #e2e5eb;border-radius:100px;padding:8px 14px;background:#fff}}
+/* Contact: uitleg links, wit formulier rechts */
+.ct-raster{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}
+.ct-kop{font:500 clamp(26px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-.03em;color:#0d0f14}
+.ct-stappen{list-style:none;margin-top:24px;display:flex;flex-direction:column}
+.ct-stappen li{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:18px 0;border-top:1px solid #dde1e8}
+.ct-stappen .nr{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;background:linear-gradient(135deg,#7fe0f5,#4f6ef5);color:#05060a;font:700 13px 'Space Mono',monospace}
+.ct-stappen b{font-size:17px;font-weight:600;color:#0d0f14}
+.ct-stappen li > span:last-child{margin-top:3px;color:#565c6b;font-size:15.5px}
+.ct-direct{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.ct-direct b{width:100%;font-size:15px;color:#0d0f14}
+.ct-direct a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:100px;background:#fff;border:1px solid #e2e5eb;color:#0d0f14;font-weight:500}
+.ct-direct a:hover{border-color:color-mix(in srgb,var(--acc) 55%,#e2e5eb)}
+.ct-direct svg{color:#2f4bc8}
+.band-licht.wit .formulier{background:#fff!important;border:1px solid #e2e5eb!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:34px;box-shadow:0 30px 70px -40px rgba(20,26,60,.3)}
+.band-licht.wit .formulier::before,.band-licht.wit .formulier::after{display:none}
+.band-licht.wit .veld input,.band-licht.wit .veld select,.band-licht.wit .veld textarea{background:#f4f5f8;border-color:#e2e5eb;color:#0d0f14}
+.band-licht.wit .formulier .knop{background:#0d0f14;color:#fff}
+@media (max-width:900px){.ct-raster{grid-template-columns:1fr;gap:40px}.band-licht.wit .formulier{padding:22px}}
+@media (max-width:900px){.ct-raster .formulier{order:-1}}
