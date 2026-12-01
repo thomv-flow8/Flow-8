@@ -1537,3 +1537,77 @@ p,li,summary{text-wrap:pretty}
   .thema-raster{grid-template-columns:1fr}
   .thema,.thema:nth-child(-n+2){grid-column:auto}
 }
+
+/* ── Themapagina's (SITEPLAN.md): kruimel, grote echte schermen, rijen tekst + scherm ── */
+.kruimel{display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--zacht2)}
+.kruimel a{color:var(--cyaan)}
+.kruimel a:hover{text-decoration:underline;text-underline-offset:3px}
+.thema-pag .pagina-kop h1{max-width:18ch}
+.tp-scherm{margin:0;position:relative}
+.tp-scherm img{display:block;width:100%;height:auto;border-radius:var(--tp-r,14px);background:#fff;box-shadow:0 0 0 1px rgba(13,15,20,.08),0 30px 70px -30px rgba(20,26,60,.35)}
+.tp-scherm figcaption{margin-top:12px;font:400 12px 'Space Mono',monospace;color:var(--zacht2)}
+/* Licht scherm op een donkere sectie: een lichte passe-partout (zie geheugen: schermen blijven licht). */
+.sectie:not(.band-licht) .tp-scherm{padding:10px;border-radius:22px;background:linear-gradient(180deg,#f4f6fb,#e6e9f0);box-shadow:0 40px 90px -40px rgba(0,0,0,.7)}
+.sectie:not(.band-licht) .tp-scherm img{--tp-r:12px;box-shadow:0 0 0 1px rgba(13,15,20,.06)}
+.tp-held{padding-top:72px}
+.tp-feiten{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
+.tp-feiten li{display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid var(--lijn)}
+.tp-feiten b{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.tp-feiten span{font-size:15px;color:var(--zacht);text-wrap:pretty}
+.tp-twee{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:64px;align-items:center}
+.tp-twee.omgekeerd{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr)}
+.tp-twee.omgekeerd .tekst{order:2}
+.tp-oog{display:block;margin-bottom:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyaan)}
+.band-licht .tp-oog{color:var(--acc-t)}
+.tp-volgende{padding:88px 0 24px}
+.tp-door{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;padding:30px 34px;border-radius:var(--radius-lg,18px);background:var(--vlak);border:1px solid var(--lijn);transition:border-color .2s ease,transform .2s ease}
+.tp-door:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--lijn));transform:translateY(-2px)}
+.tp-door .mono{grid-column:1;font:400 12px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--zacht2)}
+.tp-door-kop{grid-column:1;display:flex;align-items:center;gap:12px;font:500 clamp(26px,3vw,36px)/1.1 'Inter Tight',sans-serif;letter-spacing:-.03em}
+.tp-door-kop .ic{width:34px;height:34px}
+.tp-door-tekst{grid-column:1;color:var(--zacht);font-size:16px}
+.tp-door-pijl{grid-column:2;grid-row:1 / span 3;color:var(--zacht2);transition:transform .2s ease,color .2s ease}
+.tp-door:hover .tp-door-pijl{color:var(--tekst);transform:translateX(4px)}
+.tp-andere{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tp-andere a{font-size:14px;padding:8px 16px;border-radius:100px;border:1px solid var(--lijn);color:var(--zacht)}
+.tp-andere a:hover{color:var(--tekst);border-color:color-mix(in srgb,var(--acc) 55%,var(--lijn))}
+@media (max-width:900px){
+  .tp-twee,.tp-twee.omgekeerd{grid-template-columns:1fr;gap:36px}
+  .tp-twee.omgekeerd .tekst{order:0}
+  .tp-feiten{grid-template-columns:1fr 1fr;gap:22px}
+  .sectie:not(.band-licht) .tp-scherm{padding:6px;border-radius:16px}
+}
+@media (max-width:520px){.tp-feiten{grid-template-columns:1fr}.tp-door{padding:24px}}
+.tp-scherm picture{display:block}
+/* Telefoonschermen: echte opname in een eenvoudige telefoonrand (alleen CSS). */
+.tp-tel{margin:0;width:100%;max-width:340px;padding:9px;border-radius:46px;background:#0b0d13;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 44px 90px -36px rgba(10,14,40,.55)}
+.tp-tel img{display:block;width:100%;height:auto;border-radius:37px;background:#fff}
+.tp-tels{display:grid;grid-template-columns:minmax(0,340px) minmax(0,340px) minmax(0,1fr);gap:40px 48px;align-items:start}
+.tp-tel-laag{margin-top:72px}
+.tp-feiten-kol{grid-template-columns:1fr;margin-top:0;align-self:center;gap:22px}
+.tp-twee-tel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tp-twee-tel .tp-tel{justify-self:center}
+.tp-twee-doc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tp-doc{margin:0;justify-self:center;width:100%;max-width:520px;transform:rotate(-1.5deg)}
+.tp-doc img{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(13,15,20,.08),0 40px 80px -34px rgba(20,26,60,.45)}
+@media (max-width:1100px){.tp-tels{grid-template-columns:1fr 1fr}.tp-feiten-kol{grid-column:1 / -1;grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.tp-twee-tel,.tp-twee-doc{grid-template-columns:1fr}.tp-doc{max-width:420px}}
+@media (max-width:620px){.tp-tels{gap:18px}.tp-tel{padding:6px;border-radius:30px}.tp-tel img{border-radius:25px}.tp-tel-laag{margin-top:40px}.tp-feiten-kol{grid-template-columns:1fr}}
+/* Productoverzicht: vijf themategels met een echte opname */
+.hub-raster{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.hub-tegel{grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:20px;background:#fff;border:1px solid #e2e5eb;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.hub-tegel:nth-child(-n+2){grid-column:span 3}
+.hub-tegel:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 45%,#e2e5eb);box-shadow:0 30px 60px -34px rgba(20,26,60,.35)}
+.hub-beeld{display:block;aspect-ratio:16/10;overflow:hidden;background:#eef0f4;border-bottom:1px solid #e2e5eb}
+.hub-beeld img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.hub-tegel:hover .hub-beeld img{transform:scale(1.03)}
+.hub-tekst{display:flex;flex-direction:column;gap:10px;padding:24px 26px 26px}
+.hub-kop{display:flex;align-items:center;gap:12px;font:500 24px/1.1 'Inter Tight',sans-serif;letter-spacing:-.025em;color:#0d0f14}
+.hub-kop .ic{width:30px;height:30px}
+.hub-uitleg{color:#565c6b;font-size:15.5px;text-wrap:pretty}
+.hub-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.hub-chips i{font:normal 400 12px 'Space Mono',monospace;color:#6d7384;padding:4px 10px;border-radius:100px;border:1px solid #e2e5eb}
+.hub-pijl{position:absolute;right:20px;bottom:24px;color:#6d7384;transition:transform .2s ease,color .2s ease}
+.hub-tegel:hover .hub-pijl{color:#0d0f14;transform:translateX(3px)}
+@media (max-width:900px){.hub-raster{grid-template-columns:1fr 1fr}.hub-tegel,.hub-tegel:nth-child(-n+2){grid-column:span 1}.hub-tegel:first-child{grid-column:1 / -1}}
+@media (max-width:560px){.hub-raster{grid-template-columns:1fr}.hub-tegel:first-child{grid-column:auto}}

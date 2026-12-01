@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="nl" data-thema="donker" data-font="tight" data-accent="combi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../vroeg.js?v=fd2423d0b1"></script>
+<meta name="theme-color" content="#0a0b10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flow 8">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../stijl.css?v=5c77ce7a97">
+<title>Planning — per monteur plannen met route en reistijd | Flow 8</title>
+<meta name="description" content="Plan opdrachten per monteur in een lijst-, week- of dagweergave. Flow 8 rekent de route en reistijd uit en toont alle klanten en routes op één kaart.">
+<meta property="og:title" content="Planning — per monteur plannen met route en reistijd | Flow 8">
+<meta property="og:description" content="Plan opdrachten per monteur in een lijst-, week- of dagweergave. Flow 8 rekent de route en reistijd uit en toont alle klanten en routes op één kaart.">
+<meta property="og:url" content="https://flow-8.nl/product/planning/">
+<link rel="canonical" href="https://flow-8.nl/product/planning/">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ig-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe9ff"/><stop offset=".55" stop-color="#4f7cf7"/><stop offset="1" stop-color="#3b4fd8"/></linearGradient>
+    <linearGradient id="ig-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3550c8"/><stop offset="1" stop-color="#1e2a7a"/></linearGradient>
+    <linearGradient id="ig-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9eeaff"/></linearGradient>
+  </defs>
+  <symbol id="ic-planning" viewBox="0 0 32 32"><rect x="2" y="2" width="8" height="8" rx="2.2" fill="url(#ig-a)"/><rect x="12" y="2" width="8" height="8" rx="2.2" fill="url(#ig-a)"/><rect x="22" y="2" width="8" height="8" rx="2.2" fill="url(#ig-b)"/><rect x="2" y="12" width="8" height="8" rx="2.2" fill="url(#ig-a)"/><rect x="12" y="12" width="8" height="8" rx="2.2" fill="url(#ig-c)"/><rect x="22" y="12" width="8" height="8" rx="2.2" fill="url(#ig-b)"/><rect x="2" y="22" width="8" height="8" rx="2.2" fill="url(#ig-b)"/><rect x="12" y="22" width="8" height="8" rx="2.2" fill="url(#ig-b)" opacity=".7"/><rect x="22" y="22" width="8" height="8" rx="2.2" fill="url(#ig-b)" opacity=".4"/></symbol>
+  <symbol id="ic-werkbon" viewBox="0 0 32 32"><rect x="10" y="4" width="17" height="26" rx="4" fill="url(#ig-b)"/><rect x="5" y="2" width="17" height="26" rx="4" fill="url(#ig-a)"/><path d="m9.5 15.5 3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-werkorder" viewBox="0 0 32 32"><path d="M17 6 27 16 17 26 7 16z" fill="url(#ig-b)" opacity=".55" transform="translate(5 0)"/><path d="M17 6 27 16 17 26 7 16z" fill="url(#ig-b)" transform="translate(2 0)"/><path d="M13 6 23 16 13 26 3 16z" fill="url(#ig-a)"/><path d="M13 9.5 19.5 16 13 22.5 6.5 16z" fill="url(#ig-c)" opacity=".35"/></symbol>
+  <symbol id="ic-mail" viewBox="0 0 32 32"><rect x="7" y="9" width="23" height="18" rx="4" fill="url(#ig-b)"/><rect x="2" y="5" width="23" height="18" rx="4" fill="url(#ig-a)"/><path d="m5.5 9 8 6 8-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-kaart" viewBox="0 0 32 32"><ellipse cx="16" cy="27" rx="10" ry="3.2" fill="url(#ig-b)"/><path d="M16 3a9 9 0 0 1 9 9c0 6.4-9 14-9 14S7 18.4 7 12a9 9 0 0 1 9-9z" fill="url(#ig-a)"/><circle cx="16" cy="12" r="3.4" fill="#fff"/></symbol>
+  <symbol id="ic-storing" viewBox="0 0 32 32"><circle cx="18" cy="17" r="12" fill="url(#ig-b)" opacity=".75"/><path d="M17.5 2 6 18h8l-2 12L24 13h-8z" fill="url(#ig-a)"/><path d="M17.5 2 13 13h3z" fill="url(#ig-c)" opacity=".5"/></symbol>
+  <symbol id="ic-register" viewBox="0 0 32 32"><path d="M16 17 30 23 16 29 2 23z" fill="url(#ig-b)" opacity=".7"/><path d="M16 11 30 17 16 23 2 17z" fill="url(#ig-b)"/><path d="M16 4 30 10 16 16 2 10z" fill="url(#ig-a)"/><path d="M16 6.5 24 10 16 13.5 8 10z" fill="url(#ig-c)" opacity=".4"/></symbol>
+  <symbol id="ic-rapport" viewBox="0 0 32 32"><rect x="3" y="17" width="7" height="12" rx="2" fill="url(#ig-b)"/><rect x="12.5" y="10" width="7" height="19" rx="2" fill="url(#ig-a)"/><rect x="22" y="3" width="7" height="26" rx="2" fill="url(#ig-c)"/></symbol>
+<symbol id="ic-dashboard" viewBox="0 0 32 32"><rect x="2" y="2" width="12" height="16" rx="2.5" fill="url(#ig-a)"/><rect x="18" y="2" width="12" height="9" rx="2.5" fill="url(#ig-b)"/><rect x="18" y="14" width="12" height="16" rx="2.5" fill="url(#ig-a)"/><rect x="2" y="21" width="12" height="9" rx="2.5" fill="url(#ig-b)"/></symbol>
+  <symbol id="ic-klanten" viewBox="0 0 32 32"><circle cx="12" cy="10" r="5.5" fill="url(#ig-a)"/><path d="M2 28c0-5.5 4.5-9 10-9s10 3.5 10 9z" fill="url(#ig-a)"/><circle cx="23" cy="11" r="4" fill="url(#ig-b)"/><path d="M20 19.5c5.5-.5 10 2.5 10 8.5h-6c0-3.5-1.4-6.4-4-8.5z" fill="url(#ig-b)"/></symbol>
+  <symbol id="ic-team" viewBox="0 0 32 32"><circle cx="11" cy="9" r="5.5" fill="url(#ig-a)"/><path d="M1 27c0-5.5 4.5-9 10-9s10 3.5 10 9z" fill="url(#ig-a)"/><circle cx="24" cy="22" r="7" fill="url(#ig-b)"/><path d="m20.8 22 2.2 2.2 4.2-4.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<nav class="nav" aria-label="Hoofdmenu">
+  <a href="../../" aria-label="Flow 8">
+    <svg viewBox="0 0 168 64" fill="none" style="height:34px;width:auto" aria-hidden="true">
+      <defs><linearGradient id="fl" x1="0" y1="8" x2="82" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7fe0f5"/><stop offset="100%" stop-color="#6d8cff"/></linearGradient></defs>
+      <path d="M8 32 C8 20 15 13 24 13 C33 13 38 23 45 32 C52 41 57 51 66 51 C75 51 82 44 82 32" stroke="url(#fl)" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M8 32 C8 44 15 51 24 51 C33 51 38 41 45 32 C52 23 57 13 66 13 C75 13 82 20 82 32" stroke="url(#fl)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
+      <text x="98" y="24" font-family="'Syne',sans-serif" font-size="11" fill="currentColor" letter-spacing="3">FLOW</text>
+      <text x="95" y="53" font-family="'Syne',sans-serif" font-weight="800" font-size="32" fill="url(#fl)" letter-spacing="-2">8</text>
+    </svg>
+  </a>
+  <div class="links">
+    <div class="menu-sub"><button type="button" class="sub-knop" aria-expanded="false" aria-controls="sub-product">Product <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg></button>
+      <div class="sub" id="sub-product">
+        <a href="../../product/planning/"><svg class="ic" aria-hidden="true"><use href="#ic-planning"/></svg><span><b>Planning</b><small>Per monteur plannen met route, kaart en dashboard.</small></span></a>
+        <a href="../../product/werkbonnen/"><svg class="ic" aria-hidden="true"><use href="#ic-werkbon"/></svg><span><b>Werkbonnen</b><small>Op de telefoon, met checklist, handtekening en pdf.</small></span></a>
+        <a href="../../product/werkplaats/"><svg class="ic" aria-hidden="true"><use href="#ic-werkorder"/></svg><span><b>Werkplaats</b><small>Reparaties fase voor fase met werkorders.</small></span></a>
+        <a href="../../product/klanten/"><svg class="ic" aria-hidden="true"><use href="#ic-klanten"/></svg><span><b>Klanten en service</b><small>Contracten, onderhoud, register en klantmails.</small></span></a>
+        <a href="../../product/team/"><svg class="ic" aria-hidden="true"><use href="#ic-team"/></svg><span><b>Team</b><small>Verlof, overuren, onkosten, storingsdienst en rapportage.</small></span></a>
+        <a class="alles" href="../../product/">Alle functies bekijken <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a href="../../prijzen/">Prijzen</a><a href="../../overstappen/">Overstappen</a><a href="../../vragen/">Veelgestelde vragen</a><a href="../../contact/">Contact</a>
+  </div>
+  <div class="r"><a class="inl" href="https://app.flow-8.nl" target="_blank" rel="noopener">Inloggen</a><a class="knop" href="../../contact/">Demo aanvragen</a><button type="button" class="menu-knop" aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen"><span></span><span></span></button></div>
+</nav>
+<div class="mobiel-menu" id="mobiel-menu" hidden>
+  <nav class="mm-lijst" aria-label="Menu">
+    <button type="button" class="mm-sub-knop" aria-expanded="false" aria-controls="mm-product">Product <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 5.5 3.5 3.5 3.5-3.5"/></svg></button>
+    <div class="mm-sub" id="mm-product" hidden>
+      <a href="../../product/planning/"><svg class="ic" aria-hidden="true"><use href="#ic-planning"/></svg>Planning</a>
+      <a href="../../product/werkbonnen/"><svg class="ic" aria-hidden="true"><use href="#ic-werkbon"/></svg>Werkbonnen</a>
+      <a href="../../product/werkplaats/"><svg class="ic" aria-hidden="true"><use href="#ic-werkorder"/></svg>Werkplaats</a>
+      <a href="../../product/klanten/"><svg class="ic" aria-hidden="true"><use href="#ic-klanten"/></svg>Klanten en service</a>
+      <a href="../../product/team/"><svg class="ic" aria-hidden="true"><use href="#ic-team"/></svg>Team</a>
+      <a href="../../product/"><svg class="ic" aria-hidden="true"><use href="#ic-dashboard"/></svg>Alle onderdelen</a>
+    </div>
+    <a href="../../prijzen/">Prijzen</a><a href="../../overstappen/">Overstappen</a><a href="../../vragen/">Veelgestelde vragen</a><a href="../../contact/">Contact</a>
+  </nav>
+  <div class="mm-acties"><a class="mm-inl" href="https://app.flow-8.nl" target="_blank" rel="noopener">Inloggen</a><a class="mm-demo" href="../../contact/">Demo aanvragen</a></div>
+</div>
+<main class="rust thema-pag" id="meer">
+  <header class="pagina-kop">
+    <div class="rook" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap breed toon">
+      <nav class="kruimel mono" aria-label="Kruimelpad"><a href="../../product/">Product</a><span aria-hidden="true">/</span><span aria-current="page">Planning</span></nav>
+      <h1>Plannen zonder puzzelen.</h1>
+      <p>Zet opdrachten per monteur in de week, laat Flow 8 de route uitrekenen en zie op één kaart waar iedereen is. Wat je klaarzet, staat meteen op de telefoon van de monteur.</p>
+    </div>
+  </header>
+
+  <section class="sectie band-licht tp-held" aria-label="De weekplanning">
+    <div class="gloed" aria-hidden="true"></div>
+    <div class="wrap breed">
+      <figure class="tp-scherm toon">
+        <picture><source media="(max-width:700px)" srcset="../../beeld/thema/planning-week-m.webp"><img src="../../beeld/thema/planning-week.webp" width="2400" height="1500" alt="De weekplanning in Flow 8: per monteur een rij met de opdrachten van maandag tot en met vrijdag, elk met tijd, klant, soort werk en status." loading="eager"></picture>
+        <figcaption>De weekweergave · voorbeeldgegevens</figcaption>
+      </figure>
+      <ul class="tp-feiten toon">
+        <li><b>Lijst, week of dag</b><span>Per maand of kwartaal als lijst, of per week en dag per monteur.</span></li>
+        <li><b>Status in één oogopslag</b><span>Ingepland, klaargezet, afgehandeld: elke kaart toont waar de opdracht staat.</span></li>
+        <li><b>Spoed apart</b><span>Een rode rand voor spoed, los van de status, zodat niets ondersneeuwt.</span></li>
+        <li><b>Bezetting per monteur</b><span>Hoeveel uur er al gepland is, naast het rooster en het verlof.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sectie tp-rij" aria-labelledby="route-kop">
+    <div class="wrap breed tp-twee">
+      <div class="tekst toon">
+        <span class="mono tp-oog">Route en reistijd</span>
+        <h2 id="route-kop">De route rekent zichzelf uit.</h2>
+        <p>Kies een monteur en een dag. Flow 8 zet de adressen op volgorde, rekent per rit de reistijd en kilometers uit en laat zien hoe laat de monteur waar is, van vertrek tot terug bij de zaak.</p>
+        <ul class="vinkjes">
+          <li>Route optimaliseren met één klik</li>
+          <li>Reistijd, werktijd en kilometers per dag</li>
+          <li>Aankomsttijden overnemen in de planning</li>
+        </ul>
+      </div>
+      <figure class="tp-scherm toon">
+        <picture><source media="(max-width:700px)" srcset="../../beeld/thema/route-m.webp"><img src="../../beeld/thema/route.webp" width="2000" height="1376" alt="Het routevenster: vier opdrachten van één monteur op volgorde, met reistijd en kilometers per rit, en de route op de kaart." loading="lazy"></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sectie band-licht tp-rij" aria-labelledby="kaart-kop">
+    <div class="gloed" aria-hidden="true"></div>
+    <div class="wrap breed tp-twee omgekeerd">
+      <div class="tekst toon">
+        <span class="mono tp-oog">Kaartoverzicht</span>
+        <h2 id="kaart-kop">Iedereen op één kaart.</h2>
+        <p>De routes van vandaag per monteur, en elke klant op zijn eigen plek, gekleurd naar status. Zo zie je waar het werk ligt en wie er het dichtst bij zit als er een storing binnenkomt.</p>
+        <ul class="vinkjes">
+          <li>Routes per monteur in hun eigen kleur</li>
+          <li>Klanten gekleurd naar onderhoudsstatus</li>
+          <li>Afstand berekenen vanaf elk adres</li>
+        </ul>
+      </div>
+      <figure class="tp-scherm toon">
+        <picture><source media="(max-width:700px)" srcset="../../beeld/thema/kaart-m.webp"><img src="../../beeld/thema/kaart.webp" width="2400" height="1500" alt="Het kaartoverzicht: de routes van vier monteurs in eigen kleuren en de serviceklanten als spelden rond Utrecht en de Betuwe." loading="lazy"></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sectie tp-rij" aria-labelledby="dash-kop">
+    <div class="wrap breed tp-twee">
+      <div class="tekst toon">
+        <span class="mono tp-oog">Dashboard</span>
+        <h2 id="dash-kop">Begin de dag met overzicht.</h2>
+        <p>Wat staat er vandaag, wie is er afwezig, wie heeft storingsdienst en wat wacht er op jouw goedkeuring. Vanuit elk blok ben je met één klik waar je moet zijn.</p>
+        <ul class="vinkjes">
+          <li>Opdrachten van vandaag per monteur</li>
+          <li>Bezetting van de week</li>
+          <li>Aanvragen voor verlof, overuren en onkosten</li>
+        </ul>
+      </div>
+      <figure class="tp-scherm toon">
+        <picture><source media="(max-width:700px)" srcset="../../beeld/thema/dashboard-m.webp"><img src="../../beeld/thema/dashboard.webp" width="2400" height="1532" alt="Het dashboard: opdrachten van vandaag, de bezetting per monteur deze week, werkbonnen en de storingsdienst." loading="lazy"></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sectie tp-volgende" aria-label="Verder kijken">
+    <div class="wrap breed">
+      <a class="tp-door toon" href="../../product/werkbonnen/">
+        <span class="mono">Volgende</span>
+        <span class="tp-door-kop"><svg class="ic" aria-hidden="true"><use href="#ic-werkbon"/></svg>Werkbonnen</span>
+        <span class="tp-door-tekst">Wat je klaarzet, staat op de telefoon van de monteur. Zo werkt hij ermee.</span>
+        <svg class="tp-door-pijl" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <nav class="tp-andere toon" aria-label="Andere onderdelen">
+        <a href="../../product/werkplaats/">Werkplaats</a><a href="../../product/klanten/">Klanten en service</a><a href="../../product/team/">Team</a><a href="../../product/">Alle onderdelen</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="verder"><div class="wrap toon"><h2>Zien hoe het werkt?</h2><p>We laten het je zien met jouw eigen werkwijze.</p><div class="acties"><a class="knop groot" href="../../contact/">Demo aanvragen</a><a class="link-pijl" href="../../prijzen/">Bekijk de prijzen <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div></div></section>
+</main>
+<footer class="voet">
+  <div class="wrap">
+    <div class="voet-r">
+      <div><svg viewBox="0 0 168 64" fill="none" style="height:30px;width:auto" aria-hidden="true"><defs><linearGradient id="fl-v" x1="0" y1="8" x2="82" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7fe0f5"/><stop offset="100%" stop-color="#6d8cff"/></linearGradient></defs><path d="M8 32 C8 20 15 13 24 13 C33 13 38 23 45 32 C52 41 57 51 66 51 C75 51 82 44 82 32" stroke="url(#fl-v)" stroke-width="5.5" stroke-linecap="round"/><path d="M8 32 C8 44 15 51 24 51 C33 51 38 41 45 32 C52 23 57 13 66 13 C75 13 82 20 82 32" stroke="url(#fl-v)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/><text x="98" y="24" font-family="'Syne',sans-serif" font-size="11" fill="currentColor" letter-spacing="3">FLOW</text><text x="95" y="53" font-family="'Syne',sans-serif" font-weight="800" font-size="32" fill="url(#fl-v)" letter-spacing="-2">8</text></svg>
+        <p>Field service management voor de installatie- en servicebranche. De brug tussen planner en monteur.</p>
+        <p>Albert Verweystraat 1 · 4207 RD Gorinchem<br>KvK 80912532</p></div>
+      <nav aria-label="Product"><b>Product</b><a href="../../#waarom">Waarom Flow 8</a><a href="../../#volg">Zo werkt het</a><a href="../../product/" aria-current="page">Alle onderdelen</a><a href="../../prijzen/">Prijzen</a><a href="../../overstappen/">Overstappen</a><a href="../../vragen/">Veelgestelde vragen</a></nav>
+      <nav aria-label="Contact"><b>Contact</b><a href="../../contact/">Demo aanvragen</a><a href="mailto:info@flow-8.nl">info@flow-8.nl</a><a href="mailto:demo@flow-8.nl">demo@flow-8.nl</a><a href="tel:+31628702422">06 – 28 70 24 22</a><a href="https://app.flow-8.nl" target="_blank" rel="noopener">Inloggen</a></nav>
+    </div>
+    <div class="voet-o"><span>© 2026 Flow 8 · KvK 80912532</span><span><a href="../../privacy/">Privacyverklaring</a> · Algemene voorwaarden (in voorbereiding)</span></div>
+  </div>
+</footer>
+<script src="../../site.js?v=10244bcaf3"></script>
+</body>
+</html>
