@@ -184,7 +184,7 @@ button.lf-rij{border:0;border-bottom:1px solid var(--border);background:none;fon
 .lf-kw.leeg{color:var(--muted)}
 .lf-chev{color:var(--muted2);flex:none}
 .lf-sel{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
-.lf .lf-veld{font:500 14px 'Instrument Sans',sans-serif;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:7px 14px;min-height:38px;min-width:120px;-webkit-appearance:none;appearance:none;outline:none}
+.lf .lf-veld,.wbx-row .lf-veld{font:500 14px 'Instrument Sans',sans-serif;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:7px 14px;min-height:38px;min-width:120px;-webkit-appearance:none;appearance:none;outline:none}
 .lf .lf-veld.lf-kort{min-width:0;width:76px;text-align:center}
 .lf .lf-tekst{font:15px 'Instrument Sans',sans-serif;color:var(--text);background:none;border:0;text-align:right;width:100%;max-width:200px;padding:6px 0;outline:none}
 .lf .lf-tekst::placeholder{color:var(--muted2)}
@@ -196,7 +196,7 @@ button.lf-rij{border:0;border-bottom:1px solid var(--border);background:none;fon
 .lf-blok{grid-template-columns:36px minmax(0,1fr)}
 .lf-blok > :nth-child(n+3){grid-column:1/-1;margin-top:10px}
 .lf .lf-notitie{width:100%;font:15px/1.45 'Instrument Sans',sans-serif;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;resize:none;min-height:44px;overflow:hidden;outline:none}
-.lf :is(.lf-veld,.lf-notitie):focus{border-color:var(--accent)}
+.lf :is(.lf-veld,.lf-notitie):focus,.wbx-row .lf-veld:focus{border-color:var(--accent)}
 .lf-persoon{display:flex;align-items:center;gap:12px;padding:10px 0 14px;border-bottom:1px solid var(--border);position:relative}
 .lf-av{width:42px;height:42px;border-radius:50%;background:var(--accent-knop);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
 .lf-pt{flex:1;min-width:0;display:grid;gap:2px}
@@ -26414,6 +26414,18 @@ function genereerWerkbonPDF(werkbonId, uitvoer, naGeneratie, pdfActie) {
 
 // PDF-tekst is geen HTML: esc() zette '&' en '"' om in '&amp;' en '&quot;', die zo op de PDF kwamen.
 function _pdfTxt(s){ return s == null ? '' : String(s); }
+// Het standaardlettertype van jsPDF (WinAnsi) kent sommige tekens niet; Ω kwam eruit als ©.
+// Omzetten vóór meten en schrijven, zodat ook de regelafbreking klopt.
+var _PDF_TEKENS = { '\u03a9':'Ohm', '\u2126':'Ohm', '\u2264':'<=', '\u2265':'>=', '\u2212':'-' };
+function _pdfTeken(s){ return typeof s === 'string' ? s.replace(/[\u03a9\u2126\u2264\u2265\u2212]/g, function(c){ return _PDF_TEKENS[c]; }) : s; }
+function _pdfVeilig(doc){
+  var tekst = doc.text, splits = doc.splitTextToSize;
+  doc.text = function(t){ var a = [].slice.call(arguments); a[0] = Array.isArray(t) ? t.map(_pdfTeken) : _pdfTeken(t); return tekst.apply(doc, a); };
+  doc.splitTextToSize = function(t){ var a = [].slice.call(arguments); a[0] = _pdfTeken(t); return splits.apply(doc, a); };
+  return doc;
+}
+// Getalveld zoals op het scherm: komma als decimaalteken, eenheid erachter.
+function _pdfGetal(val, v){ return String(val).replace('.', ',') + (v && v.eenheid ? ' ' + v.eenheid : ''); }
 // Voettekst van een PDF: naam, adres en contact op regel 1, KvK en btw op regel 2 (alleen wat is ingevuld).
 function _pdfVoetRegels(bg, tpl){
   if(tpl && tpl.voettekst) return [tpl.voettekst];
@@ -26431,7 +26443,7 @@ function _bouwWerkbonPDF(wb, uren, fotos, werkbonId, uitvoer, naGeneratie, pdfAc
   if(!window.jspdf){ _laadLib('jspdf').then(function(){ _bouwWerkbonPDF(wb, uren, fotos, werkbonId, uitvoer, naGeneratie, pdfActie); }, _libFout); return; }
   try {
     var { jsPDF } = window.jspdf;
-    var doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4', compress:true });
+    var doc = _pdfVeilig(new jsPDF({ orientation:'portrait', unit:'mm', format:'a4', compress:true }));
     var bg = APP.bedrijfGegevens||{};
     var _tpl = (typeof getPdfTemplateWerkbon==='function') ? getPdfTemplateWerkbon()
              : {accent:'#4f6ef5',tekst:'#1e2130',label:'#6b7694',lijn:'#dce1eb',logoTonen:true,secties:[]};
@@ -26778,10 +26790,11 @@ function _bouwWerkbonPDF(wb, uren, fotos, werkbonId, uitvoer, naGeneratie, pdfAc
           var waarde='';
           if(v.type==='checkbox' && Array.isArray(ant)) waarde=ant.join(', ');
           else if(v.type==='tabel' && Array.isArray(ant)){ waarde=ant.map(function(r){return (v.kolommen||[]).map(function(k){return r[k]||'';}).join(' | ');}).join('  /  '); }
+          else if(v.type==='numeriek' && ant!=null && ant!=='') waarde = _pdfGetal(ant, v);
           else waarde = (ant!=null && ant!=='') ? String(ant) : '\u2014';
           // De eenheid die bij een getalveld is ingesteld hoort ook op de bon te staan;
-          // "550" zegt zonder "M Ohm" niets.
-          if(v.eenheid && waarde && waarde !== '\u2014') waarde += ' ' + v.eenheid;
+          // "550" zegt zonder "M Ohm" niets. (Bij numeriek zit hij er al in via _pdfGetal.)
+          if(v.type!=='numeriek' && v.eenheid && waarde && waarde !== '\u2014') waarde += ' ' + v.eenheid;
           y=_ruimte(y,9);
           doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(donker[0],donker[1],donker[2]);
           // Vraag vet, antwoord normaal — dat leest sneller dan één doorlopende regel.
@@ -27303,7 +27316,7 @@ function _prKolomWaarde(p, kol) {
   var w = registerVeldWaarde(p, v);
   if(v.type === 'janee') return w ? 'Ja' : 'Nee';
   if(w === '' || w == null) return '—';
-  return String(w) + (v.eenheid ? ' '+v.eenheid : '');
+  return registerGetalTekst(w, v) + (v.eenheid ? ' '+v.eenheid : '');
 }
 var _prPage       = 1;
 var _prPS         = 25;
@@ -29147,7 +29160,7 @@ function renderPompTechnisch(pomp, klantNm, kanSchrijven) {
       var toon;
       if(v.type === 'janee')      toon = w ? 'Ja' : 'Nee';
       else if(w === '' || w == null) toon = null;
-      else                        toon = String(w) + (v.eenheid ? ' '+v.eenheid : '');
+      else                        toon = registerGetalTekst(w, v) + (v.eenheid ? ' '+v.eenheid : '');
       h += '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">';
       h += '<span style="font-size:12px;color:var(--muted)">'+esc(v.label)+'</span>';
       h += '<span style="font-size:13px;font-weight:600">'+(toon?esc(toon):'<span style="color:var(--muted)">—</span>')+'</span></div>';
@@ -37172,7 +37185,7 @@ function registerSnelVeldTekst(p){
   var veld = (inst.velden||[]).find(function(v){ return v.key===key; });
   if(!veld) return '';
   var bron = veld.bron || veld.key;
-  var waarde = (p && p[bron] != null && p[bron] !== '') ? String(p[bron]) : '';
+  var waarde = (p && p[bron] != null && p[bron] !== '') ? registerGetalTekst(p[bron], veld) : '';
   if(!waarde) return '';
   // Serienummer krijgt het vertrouwde "SN:"-voorvoegsel; overige velden hun label.
   var pre = (key==='serienummer') ? 'SN: ' : (veld.label ? esc(veld.label)+': ' : '');
@@ -37202,6 +37215,8 @@ function migreerRegisterSerienummer() {
 
 // Waarde van een configureerbaar veld lezen. Velden met 'bron' komen uit de bestaande
 // kolom, de rest uit pomp.extra.
+// Getalveld zoals overal in de app: komma als decimaalteken ("6,5 A", niet "6.5 A").
+function registerGetalTekst(w, veld){ return (veld && veld.type === 'getal') ? String(w).replace('.', ',') : String(w); }
 function registerVeldWaarde(pomp, veld) {
   if(!pomp || !veld) return '';
   if(veld.bron) return pomp[veld.bron] != null ? pomp[veld.bron] : '';
@@ -39815,7 +39830,7 @@ function _genereerWoPDFsync(opties, _woFotoCache){
 
   try {
     var jsPDF = window.jspdf.jsPDF;
-    var doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4', compress:true });
+    var doc = _pdfVeilig(new jsPDF({ orientation:'portrait', unit:'mm', format:'a4', compress:true }));
     var bg = APP.bedrijfGegevens||{};
     var _tpl = (typeof getPdfTemplateWerkorder==='function') ? getPdfTemplateWerkorder()
              : {accent:'#4f6ef5',tekst:'#1e2130',label:'#6b7694',lijn:'#dce1eb',titel:'WERKORDER',logoTonen:true};
@@ -40096,6 +40111,7 @@ function _genereerWoPDFsync(opties, _woFotoCache){
           var val = antw[v.id];
           if(val==null||val==='') return;
           if(v.type==='checkbox') val = (val===true||val==='ja')?'Ja':'Nee';
+          else if(v.type==='numeriek') val = _pdfGetal(val, v);
           y=_kv(LM, y, (v.label||v.naam||''), String(val), 50, BREEDTE);
         }
         function _pdfUren(){
@@ -40214,6 +40230,7 @@ function _genereerWoPDFsync(opties, _woFotoCache){
         var val = _sAntw[v.id];
         if(val==null||val==='') return;
         if(v.type==='checkbox') val=(val===true||val==='ja')?'Ja':'Nee';
+        else if(v.type==='numeriek') val=_pdfGetal(val, v);
         y=_kv(LM, y, (v.label||v.naam||''), String(val), 50, BREEDTE);
       }
       function _sUren(){
