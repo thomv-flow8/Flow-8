@@ -1,6 +1,7 @@
 # Flow8 marketingsite — gegenereerd door tools/bouw-site.js, niet met de hand aanpassen.
 
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 # ── https afdwingen ──
 # Het controlepad van Let's Encrypt blijft bewust over http bereikbaar.

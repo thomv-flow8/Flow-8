@@ -848,3 +848,5 @@ p,li,summary{text-wrap:pretty}
 .ov-gegevens dd{color:#0d0f14;font-size:16px}
 .ov-gegevens a{color:#2f4bc8}
 @media (max-width:900px){.ov-bedrijf{grid-template-columns:1fr;gap:28px}.ov-gegevens{padding:6px 22px}}
+.nf-kop{min-height:70vh;display:flex;align-items:center}.nf-acties{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.nf-kop .wrap{width:100%}

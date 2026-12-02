@@ -45,6 +45,7 @@ function schrijf(rel, inhoud) {
 const HTACCESS = `# Flow8 marketingsite — gegenereerd door tools/bouw-site.js, niet met de hand aanpassen.
 
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 # ── https afdwingen ──
 # Het controlepad van Let's Encrypt blijft bewust over http bereikbaar.
@@ -113,7 +114,7 @@ try {
   const uitgevouwen = {};
   const html = rel => {
     if (uitgevouwen[rel] !== undefined) return uitgevouwen[rel];
-    const diepte = rel.split('/').length - 1, w = diepte ? '../'.repeat(diepte) : './';
+    const diepte = rel.split('/').length - 1, w = rel === '404.html' ? '/' : diepte ? '../'.repeat(diepte) : './';
     const pagina = diepte ? rel.split('/')[0] : 'home';
     const h = fs.readFileSync(path.join(BRON, rel), 'utf8')
       .replace(/<!-- deel:([a-z]+) -->/g, (m, naam) => deel(naam))
