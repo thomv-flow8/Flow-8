@@ -786,6 +786,39 @@ button.lf-rij.wo-pompdoc{width:100%;border:0;border-bottom:1px solid var(--borde
 .obj-pagina .lf-kaart .lf-ic:empty{background:none}
 .obj-pagina .lf-notitie.obj-notitie{background:var(--surface)}
 @media(max-width:768px){.obj-twee > .zp-klap + .zp-klap{margin-top:8px}}
+/* ── Register in lijststijl: pompdetail en objectdetail (r31) ──
+   Een paar is twee kolommen van gelijke hoogte; elke kolom is een groepskop plus een kaart
+   die de rest vult. Op de telefoon (≤720px) staat alles onder elkaar. */
+.rg-paar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:stretch}
+.rg-kol{display:flex;flex-direction:column;min-width:0}
+.rg-kol > .lf-kaart,.rg-kol > .zp-klap:last-child,.rg-kol > .obj-notitie{flex:1 0 auto}
+.rg-kol > .lf-groep + .zp-klap,.rg-kol > .obj-notitie{margin-top:12px}
+.rg-groep{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:30px}
+.rg-groep .rg-r{margin-left:auto;display:flex;align-items:center;gap:6px;font-family:'Instrument Sans',sans-serif;letter-spacing:0;text-transform:none}
+.rg-tel{display:inline-block;font:600 11px 'Instrument Sans',sans-serif;letter-spacing:0;text-transform:none;padding:2px 8px;border-radius:var(--radius-pill);background:var(--surface2);color:var(--muted)}
+.rg-tel:empty{display:none}
+.rg-tabs{margin:18px 0 4px}
+.rg-tab-n{margin-left:6px;font:700 10.5px 'Space Mono',monospace;padding:1px 6px;border-radius:var(--radius-pill);background:var(--surface2);color:var(--muted)}
+.obj-kop .rg-wis{width:38px;height:38px;padding:0;border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center}
+.lf-rij.rg-zonder{grid-template-columns:minmax(0,1fr) auto;min-height:50px}
+.lf-rij.rg-zonder > .lf-ic{display:none}
+.rg-kenm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
+.rg-kenm > .lf-rij:nth-last-child(2){border-bottom:0}
+.lf-l small.rg-mono{font-family:'Space Mono',monospace}
+.rg-doc{font:700 11px 'Space Mono',monospace;color:var(--accent-t);margin-left:8px}
+.lf-ic.rg-pos{font:700 10.5px 'Space Mono',monospace;letter-spacing:-.03em;color:var(--accent-t);overflow:hidden}
+.rg-aantal{white-space:nowrap}
+.lf-kaart > .lf-rij:has(+ .rg-coord-blok[hidden]:last-child){border-bottom:0}
+.rg-kaartvak{display:flex;flex-direction:column;padding:12px}
+.rg-kaartvak > .obj-kaart-wrap{flex:1 1 auto;min-height:280px;border-radius:var(--radius);overflow:hidden;background:var(--surface2)}
+.lf-kaart.rg-pad,.lf-kaart.rg-docs{padding:12px}
+.rg-doc-upload{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--border)}
+.rg-doc-kop{font-weight:600;font-size:14px;margin-bottom:10px}
+.rg-clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:160px;max-width:280px}
+@media(max-width:720px){
+  .rg-paar,.rg-kenm{grid-template-columns:minmax(0,1fr)}
+  .rg-kenm > .lf-rij:nth-last-child(2){border-bottom:1px solid var(--border)}
+}
 /* Checklists in de werkbon */
 .cl-kaart + .cl-kaart{margin-top:8px}
 /* Witte kaart met rand, zodat de lichte invulvelden erin opvallen (zoals op de objectpagina) */
@@ -27323,7 +27356,6 @@ var _prPS         = 25;
 var _prDetPompId  = null;        // actief open pomp-id
 var _prDetTab     = 'overzicht';
 var _prVanuitObjId = null; // object-id als pomp geopend vanuit object
-var _prAccordion  = { technisch:true, documenten:false };
 
 // ── Render hoofd ─────────────────────────────────────────────
 // ══════════════════════════════════════════════════════════════
@@ -28055,10 +28087,10 @@ function renderPompObjecten() {
       h += '<tr class="pr-obj-rij" data-id="'+esc(obj.id)+'" style="cursor:pointer">';
       h += '<td style="font-size:13px">'+esc(klantNaam)+'</td>';
       h += '<td><span style="font-weight:600;font-size:13px">'+esc(obj.naam||'—')+'</span></td>';
-      h += '<td class="hide-mobile" style="font-size:12px;color:var(--muted);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(obj.omschrijving||'—')+'</td>';
+      h += '<td class="hide-mobile" style="font-size:12px;color:var(--muted)"><span class="rg-clamp2">'+esc(obj.omschrijving||'—')+'</span></td>';
       h += '<td class="hide-mobile" style="font-size:12px;color:var(--muted)">'+esc(locTekst)+'</td>';
       h += '<td class="hide-mobile" style="font-size:12px;color:var(--muted)">'+esc(obj.besturing||'—')+'</td>';
-      h += '<td><span class="tag" style="background:rgba(79,110,245,.13);color:var(--accent-t)">'+esc(registerAantal(pompen.length))+'</span></td>';
+      h += '<td><span class="tag" style="background:rgba(79,110,245,.13);color:var(--accent-t);white-space:nowrap">'+esc(registerAantal(pompen.length))+'</span></td>';
       h += '<td style="white-space:nowrap">';
       h += '<button class="btn btn-ghost btn-sm pr-obj-edit btn-icoon" data-id="'+esc(obj.id)+'" title="Bewerken" aria-label="Bewerken">'+ICO.edit+'</button>';
       h += '</td>';
@@ -28110,39 +28142,20 @@ function renderPompObjectDetail(objId) {
     deb ? (_debNr ? '<span class="zp-nr">'+esc(_debNr)+'</span> · ' : '')+esc(deb.naam||deb.bedrijfsnaam||'') : '',
     _inCt ? '<span class="zp-tag zp-tag-groen">'+_ZP_VINK+_inCt+' '+(_inCt===1 ? registerItemEnkel(false) : registerItemMeervoud(false))+' in contract</span>' : '');
 
-  // Grid: links klant, object en pompen; rechts locatie, coördinaten en notitie (1 kolom op mobiel)
+  // Paren van gelijke hoogte (onder elkaar op mobiel): klant en locatie, object en notitie,
+  // pompen en historie. Daaronder de foto's en de kaart over de volle breedte.
   var geoLat = obj.geoLat||''; var geoLng = obj.geoLng||'';
   var locaties = [];
   if(deb && deb.locaties) locaties = Object.values(deb.locaties);
   if(!locaties.length && deb && deb.adres) locaties = [{naam:'Hoofdadres', adres:deb.adres, postcode:deb.postcode||'', plaats:deb.plaats||''}];
   var actieveLoc = obj.locatieId ? locaties.find(function(l){return String(l.id||l.naam)===String(obj.locatieId);}) : locaties[0];
-  h += '<div class="obj-twee obj-info-grid"><div>';
-  if(deb){
-    h += _zpGroep('Klant') + _zpKaart(
-      _lfNavRij('pr-objdet-deb', ICO.gebouw, esc(deb.naam||deb.bedrijfsnaam||'—'), _debNr, '')
+  var klant = deb
+    ? _lfNavRij('pr-objdet-deb', ICO.gebouw, esc(deb.naam||deb.bedrijfsnaam||'—'), _debNr, '')
       + _zpRij(ICO.locatie, 'Adres', _zpAdres(deb.adres, deb.postcode, deb.plaats))
-      + (deb.telefoon ? _zpRij(_LF_TEL, 'Telefoon', _zpLink(deb.telefoon, _klTel(deb.telefoon))) : ''));
-  }
-  if(obj.omschrijving || obj.besturing){
-    h += _zpGroep('Object') + _zpKaart(
-      (obj.omschrijving ? _zpTekst(_ZP_TEKST, 'Omschrijving', obj.omschrijving) : '')
-      + (obj.besturing ? _zpRij(ICO.settings, 'Besturing', esc(obj.besturing)) : ''));
-  }
-  h += _zpGroep(esc(registerItemMeervoud(true))+' in dit object · '+pompen.length);
-  if(pompen.length){
-    var _pr = '';
-    pompen.forEach(function(p){
-      _pr += '<button type="button" class="lf-rij lf-kies pr-objdet-pomp" data-pid="'+esc(p.id)+'">'+_lfIco(_ZP_POMP)
-        + '<span class="lf-l">'+esc(p.type||'—')+'<small>SN '+esc(p.serienummer||'—')+'</small></span>'
-        + '<span class="lf-w">'+(_ctIds.indexOf(String(p.id))>=0 ? _zpTagContract() : '')+_LF_CHEV+'</span></button>';
-    });
-    h += _zpKaart(_pr);
-  } else {
-    h += _zpKaart('<p class="lf-leeg">Geen '+esc(registerItemMeervoud(false))+' gekoppeld.</p>');
-  }
-  h += '</div><div>';
+      + (deb.telefoon ? _zpRij(_LF_TEL, 'Telefoon', _zpLink(deb.telefoon, _klTel(deb.telefoon))) : '')
+    : '<p class="lf-leeg">Geen klant gekoppeld.</p>';
 
-  // Locatie: kiezen slaat direct op
+  // Locatie: kiezen slaat direct op. Coördinaten gaan voor op het adres.
   var loc = '';
   if(locaties.length > 1 && kanSchrijven){
     var _ls = '<select class="input" id="obj-loc-sel">'+locaties.map(function(l){
@@ -28154,47 +28167,38 @@ function renderPompObjectDetail(objId) {
     loc += _zpRij(ICO.locatie, 'Locatie', actieveLoc ? esc(actieveLoc.naam||'—') : '<span class="zp-sub">Geen locatie gekoppeld</span>');
   }
   if(actieveLoc) loc += _zpRij('', 'Adres', _zpAdres(actieveLoc.adres, actieveLoc.postcode, actieveLoc.plaats));
-  h += _zpGroep('Locatie installatie') + _zpKaart(loc);
-
-  // Coördinaten hebben voorrang boven het locatieadres
-  var geo;
-  if(kanSchrijven){
-    geo = _zpRij(_ZP_DOEL, 'Breedtegraad', '<input class="lf-veld obj-geo" type="number" id="obj-geo-lat" value="'+esc(geoLat)+'" step="0.000001" placeholder="bijv. 51.9" aria-label="Breedtegraad">')
+  var geoBlok = kanSchrijven
+    ? _zpRij('', 'Breedtegraad', '<input class="lf-veld obj-geo" type="number" id="obj-geo-lat" value="'+esc(geoLat)+'" step="0.000001" placeholder="bijv. 51.9" aria-label="Breedtegraad">')
       + _zpRij('', 'Lengtegraad', '<input class="lf-veld obj-geo" type="number" id="obj-geo-lng" value="'+esc(geoLng)+'" step="0.000001" placeholder="bijv. 4.3" aria-label="Lengtegraad">')
       + '<p class="lf-uitleg obj-uitleg">Gaan voor op het adres. Klik of tik op de kaart om een punt te prikken.</p>'
       + '<div class="obj-knoppen"><button type="button" class="btn btn-primary btn-sm" id="pr-objdet-geo-save">Opslaan en kaart bijwerken</button>'
-      + (geoLat&&geoLng ? '<button type="button" class="btn btn-ghost btn-sm" id="pr-objdet-geo-wis" style="color:var(--red-t)">Wissen</button>' : '')+'</div>';
-  } else {
-    geo = _zpRij(_ZP_DOEL, 'Breedtegraad', esc(geoLat)) + _zpRij('', 'Lengtegraad', esc(geoLng));
-  }
-  h += _zpGroep('Coördinaten') + _zpKaart(geo);
+      + (geoLat&&geoLng ? '<button type="button" class="btn btn-ghost btn-sm" id="pr-objdet-geo-wis" style="color:var(--red-t)">Wissen</button>' : '')+'</div>'
+    : '';
+  loc += _rgCoordRij(geoLat, geoLng, 'obj-geo-blok', geoBlok);
+  h += _rgPaar(_rgKol(_rgGroep('Klant'), _zpKaart(klant)), _rgKol(_rgGroep('Locatie installatie'), _zpKaart(loc)));
 
-  // Notitie (vrij tekstveld per object): slaat vanzelf op
-  h += _zpGroep('Notitie');
-  if(kanSchrijven){
-    h += '<textarea class="lf-notitie obj-notitie" id="pr-obj-memo" rows="2" placeholder="Bijv. bereikbaarheid, sleutelkastje, bijzonderheden op locatie…">'+esc(obj.memo||'')+'</textarea>'
-      + '<div class="wbx-save-status" id="pr-obj-memo-status"></div>';
-  } else {
-    h += obj.memo ? _zpKaart('<p class="zp-tekst obj-memo-lees">'+esc(obj.memo)+'</p>') : '<p class="lf-leeg">Geen notitie.</p>';
-  }
-  h += '</div></div>';
+  // Object en notitie (de notitie slaat vanzelf op)
+  var objRijen = (obj.omschrijving ? _zpTekst(_ZP_TEKST, 'Omschrijving', obj.omschrijving) : '')
+    + (obj.besturing ? _zpRij(ICO.settings, 'Besturing', esc(obj.besturing)) : '');
+  var notitie = kanSchrijven
+    ? '<textarea class="lf-notitie obj-notitie" id="pr-obj-memo" rows="2" placeholder="Bijv. bereikbaarheid, sleutelkastje, bijzonderheden op locatie…">'+esc(obj.memo||'')+'</textarea>'
+      + '<div class="wbx-save-status" id="pr-obj-memo-status"></div>'
+    : _zpKaart(obj.memo ? '<p class="zp-tekst obj-memo-lees">'+esc(obj.memo)+'</p>' : '<p class="lf-leeg">Geen notitie.</p>');
+  h += _rgPaar(_rgKol(_rgGroep('Object'), _zpKaart(objRijen || '<p class="lf-leeg">Geen omschrijving of besturing.</p>')), _rgKol(_rgGroep('Notitie'), notitie));
 
-  // Historie: werkbonnen en checklists naast elkaar (onder elkaar op mobiel)
-  h += _zpGroep('Historie');
-  h += '<div class="obj-twee obj-info-grid">';
-  h += '<div id="pr-obj-werkbonnen" class="zp-klap"><p class="lf-leeg">Werkbonnen laden…</p></div>';
-  h += '<div id="pr-obj-checklists" class="zp-klap"><p class="lf-leeg">Checklists laden…</p></div>';
-  h += '</div>';
+  // Pompen in dit object en de historie (werkbonnen en checklists)
+  var _pr = '';
+  pompen.forEach(function(p){
+    _pr += '<button type="button" class="lf-rij lf-kies pr-objdet-pomp" data-pid="'+esc(p.id)+'">'+_lfIco(_ZP_POMP)
+      + '<span class="lf-l">'+esc(p.type||'—')+'<small>SN '+esc(p.serienummer||'—')+'</small></span>'
+      + '<span class="lf-w">'+(_ctIds.indexOf(String(p.id))>=0 ? _zpTagContract() : '')+_LF_CHEV+'</span></button>';
+  });
+  h += _rgPaar(
+    _rgKol(_rgGroep(esc(registerItemMeervoud(true))+' in dit object', _rgTel(pompen.length)), _zpKaart(_pr || '<p class="lf-leeg">Geen '+esc(registerItemMeervoud(false))+' gekoppeld.</p>')),
+    _rgKol(_rgGroep('Historie'), '<div id="pr-obj-werkbonnen" class="zp-klap"><p class="lf-leeg">Werkbonnen laden…</p></div><div id="pr-obj-checklists" class="zp-klap"><p class="lf-leeg">Checklists laden…</p></div>'));
 
-  // Foto's: tik om te bekijken; toevoegen en verwijderen via het bestaande venster
-  var fotos = obj.fotoUrls||[];
-  h += '<div class="lf-groep lf-groep-knop"><span>Foto\'s · '+fotos.length+'</span>'
-    + (kanSchrijven ? '<button type="button" class="lf-link cb-add" data-cbid="pr-obj-foto">+ Foto toevoegen</button>' : '')+'</div>';
-  h += fotos.length
-    ? '<div class="zp-bonnen">'+fotos.map(function(url, i){
-        return '<button type="button" class="zp-bon cb-objfoto-thumb" data-idx="'+i+'" aria-label="Foto '+(i+1)+' bekijken"><img src="'+esc(url)+'" alt="" loading="lazy"></button>';
-      }).join('')+'</div>'
-    : '<p class="lf-leeg">Nog geen foto\'s.</p>';
+  // Foto's: tik om te bekijken; toevoegen en verwijderen via het venster
+  h += _rgFotoHtml('pr-obj-foto', 'Foto\'s', obj.fotoUrls, kanSchrijven);
 
   // Kaart (volle breedte), onder de foto's
   h += _zpGroep('Kaart');
@@ -28217,6 +28221,7 @@ function renderPompObjectDetail(objId) {
   el.querySelector('#pr-objdet-terug').addEventListener('click', function(){ _prObjDetId=null; renderPompObjecten(); });
   var debRij = el.querySelector('#pr-objdet-deb'); if(debRij && deb) debRij.addEventListener('click', function(){ openDebPanel(deb.id); });
   _lfBindKies(el);
+  _rgBindAanpassen(el);
   if(kanSchrijven && el.querySelector('#pr-objdet-edit')) {
     el.querySelector('#pr-objdet-edit').addEventListener('click', function(){ openPompObjectModal(objId); });
   }
@@ -28260,72 +28265,9 @@ function renderPompObjectDetail(objId) {
     });
   }
 
-  // Foto verwijderen
-  // Foto's — compacte sectie: thumbnails openen viewer, '+' opent upload-modal
-  el.querySelectorAll('.cb-objfoto-thumb').forEach(function(thumb){
-    thumb.addEventListener('click', function(){ openFotoViewer(obj.fotoUrls||[], parseInt(thumb.dataset.idx)||0); });
-  });
-  _cbHandlers['pr-obj-foto'] = function(autoKiezer){
-    var ofotos = obj.fotoUrls||[];
-    var body = '';
-    if(ofotos.length){
-      body += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">';
-      ofotos.forEach(function(url, i){
-        body += '<div style="position:relative">'
-          + '<img class="ofm-thumb" data-idx="'+i+'" src="'+esc(url)+'" alt="Foto '+(i+1)+'" style="width:76px;height:76px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer" title="Bekijken">';
-        if(kanSchrijven) body += '<button class="ofm-del" data-idx="'+i+'" title="Verwijderen" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:2px solid var(--surface);background:var(--red-knop);color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0">×</button>';
-        body += '</div>';
-      });
-      body += '</div>';
-    }
-    if(kanSchrijven){
-      body += '<div id="pr-obj-foto-drop" style="border:2px dashed var(--border);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;background:var(--surface2)" '
-        + 'ondragover="event.preventDefault();this.style.borderColor=\'var(--accent)\';this.style.background=\'rgba(79,110,245,.08)\'" '
-        + 'ondragleave="this.style.borderColor=\'var(--border)\';this.style.background=\'var(--surface2)\'" '
-        + 'ondrop="event.preventDefault();this.style.borderColor=\'var(--border)\';this.style.background=\'var(--surface2)\';_prObjFotoUpload(event.dataTransfer.files)">'
-        + '<div style="color:var(--muted);font-size:13px">'+ICO.foto+'<br><label for="pr-obj-foto-inp" style="color:var(--accent-t);cursor:pointer;text-decoration:underline">Foto kiezen</label> of sleep hierheen</div>'
-        + '<input type="file" id="pr-obj-foto-inp" accept="image/*" multiple style="display:none"></div>';
-    }
-    openModal('Foto\'s', body, '<button class="btn btn-ghost" id="cb-modal-sluit">Sluiten</button>');
-    var sluit = document.getElementById('cb-modal-sluit'); if(sluit) sluit.addEventListener('click', closeModal);
-    // Thumbnails in modal → viewer
-    document.querySelectorAll('.ofm-thumb').forEach(function(t){
-      t.addEventListener('click', function(){ openFotoViewer(obj.fotoUrls||[], parseInt(t.dataset.idx)||0); });
-    });
-    // Verwijderen met bevestiging
-    document.querySelectorAll('.ofm-del').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var i = parseInt(btn.dataset.idx);
-        bevestigActie('Foto verwijderen', 'Weet je zeker dat je deze foto wilt verwijderen? Dit kan niet ongedaan worden gemaakt.', function(){
-          obj.fotoUrls = (obj.fotoUrls||[]).filter(function(_,j){ return j!==i; });
-          dbSaveItem('pr_objecten', obj.id, obj);
-          toast('Foto verwijderd','success');
-          closeModal(); renderPompObjectDetail(objId);
-        }, 'warn');
-      });
-    });
-    // Upload via change
-    var fotoInp = document.getElementById('pr-obj-foto-inp');
-    if(fotoInp) fotoInp.addEventListener('change', function(){ _prObjFotoUpload(fotoInp.files); });
-    if(autoKiezer && fotoInp) setTimeout(function(){ fotoInp.click(); }, 150);
-  };
-  // Centrale upload voor object-foto's (herbruikt door dropzone + kiezer)
-  window._prObjFotoUpload = async function(files){
-    if(!files || !files.length) return;
-    var arr = Array.from(files);
-    try {
-      var nieuweUrls = [];
-      for(var fi=0; fi<arr.length; fi++){
-        var url = await storageUpload('pr_objecten/'+obj.id+'/'+Date.now()+'_'+arr[fi].name, arr[fi]);
-        nieuweUrls.push(url);
-      }
-      if(!obj.fotoUrls) obj.fotoUrls=[];
-      obj.fotoUrls = obj.fotoUrls.concat(nieuweUrls);
-      dbSaveItem('pr_objecten', obj.id, obj);
-      toast(nieuweUrls.length+' foto'+(nieuweUrls.length>1?'\'s':'')+' geüpload','success');
-      closeModal(); renderPompObjectDetail(objId);
-    } catch(e){ toast(_uploadFoutTekst(e),'error'); }
-  };
+  _rgFotoBind(el, {cbid:'pr-obj-foto', urls:function(){ return obj.fotoUrls; }, kanSchrijven:kanSchrijven, pad:'pr_objecten/'+obj.id+'/',
+    opslaan:function(urls){ obj.fotoUrls = urls; return dbSaveItem('pr_objecten', obj.id, obj); },
+    herteken:function(){ renderPompObjectDetail(objId); }});
   bindCompacteBestanden(el);
 
   // Notitie: slaat vanzelf op (eigen vertraging), zoals de interne memo
@@ -28379,11 +28321,13 @@ function renderPompObjectDetail(objId) {
           var latEl=document.getElementById('obj-geo-lat'), lngEl=document.getElementById('obj-geo-lng');
           if(latEl) latEl.value = e.latLng.lat().toFixed(6);
           if(lngEl) lngEl.value = e.latLng.lng().toFixed(6);
+          _rgCoordToon('obj-geo-blok', true);
         });
         google.maps.event.addListener(marker,'dragend',function(e){
           var latEl=document.getElementById('obj-geo-lat'), lngEl=document.getElementById('obj-geo-lng');
           if(latEl) latEl.value = e.latLng.lat().toFixed(6);
           if(lngEl) lngEl.value = e.latLng.lng().toFixed(6);
+          _rgCoordToon('obj-geo-blok', true);
         });
       }
     } else if(actieveLoc && actieveLoc.adres) {
@@ -28400,6 +28344,7 @@ function renderPompObjectDetail(objId) {
               var latEl=document.getElementById('obj-geo-lat'), lngEl=document.getElementById('obj-geo-lng');
               if(latEl) latEl.value = e.latLng.lat().toFixed(6);
               if(lngEl) lngEl.value = e.latLng.lng().toFixed(6);
+          _rgCoordToon('obj-geo-blok', true);
             });
           }
         }
@@ -28826,41 +28771,140 @@ function renderPompLijst() {
 }
 
 // ── Pomp detail ──────────────────────────────────────────────
-// ── Pompregister: Overzicht accordion (Technisch + Documenten) ──
-function _renderPompOverzichtAccordion(pomp, klantNm, kanSchrijven, kanDocUpload) {
-  // Zorg dat kanDocUpload altijd gedefinieerd is
-  if(kanDocUpload === undefined) kanDocUpload = isAdmin() || magSchrijven('pompregister');
-  var h = '';
-
-  function prAccSectie(key, titel, badge, inhoud) {
-    var open = _prAccordion[key];
-    h += '<div style="border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;overflow:hidden">';
-    h += '<div class="pr-acc-hdr wb-acc-hdr" data-sectie="'+key+'" style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;background:var(--surface);user-select:none">';
-    h += '<div style="flex:1"><div style="display:flex;align-items:center;gap:8px"><span style="font-weight:700;font-size:14px">'+titel+'</span>';
-    if(badge) h += badge;
-    h += '</div></div>';
-    h += '<svg class="pr-acc-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" style="flex-shrink:0;transition:transform .2s;transform:'+(open?'rotate(180deg)':'rotate(0deg)')+'"><polyline points="6 9 12 15 18 9"/></svg>';
-    h += '</div>';
-    h += '<div id="pr-acc-body-'+key+'" style="display:'+(open?'block':'none')+';padding:16px">';
-    h += inhoud;
-    h += '</div></div>';
+// ── Register: bouwstenen voor de lijststijl (pompdetail en objectdetail) ──
+// Een paar is twee kolommen van gelijke hoogte: groepskop plus een kaart die de rest vult.
+// Foto's in het register (object en pomp): miniaturen openen de fotoviewer,
+// "+ Foto toevoegen" opent het venster om te uploaden en te verwijderen.
+function _rgFotoHtml(cbid, titel, urls, kanSchrijven, rechts){
+  urls = urls||[];
+  var h = '<div class="lf-groep lf-groep-knop"><span>'+titel+' · '+urls.length+'</span>'
+    + (rechts || (kanSchrijven ? '<button type="button" class="lf-link cb-add" data-cbid="'+cbid+'">+ Foto toevoegen</button>' : ''))+'</div>';
+  return h + (urls.length
+    ? '<div class="zp-bonnen">'+urls.map(function(url, i){
+        return '<button type="button" class="zp-bon rg-foto-thumb" data-cb="'+cbid+'" data-idx="'+i+'" aria-label="Foto '+(i+1)+' bekijken"><img src="'+esc(url)+'" alt="" loading="lazy"></button>';
+      }).join('')+'</div>'
+    : '<p class="lf-leeg">Nog geen foto\'s.</p>');
+}
+// o: {cbid, urls(), kanSchrijven, pad (opslagmap), opslaan(urls) (async), herteken()}
+function _rgFotoBind(el, o){
+  el.querySelectorAll('.rg-foto-thumb[data-cb="'+o.cbid+'"]').forEach(function(t){
+    t.addEventListener('click', function(){ openFotoViewer(o.urls()||[], parseInt(t.dataset.idx)||0); });
+  });
+  if(!o.kanSchrijven) return;
+  async function upload(files){
+    if(!files || !files.length) return;
+    var arr = Array.from(files);
+    try {
+      var nieuw = [];
+      for(var fi=0; fi<arr.length; fi++) nieuw.push(await storageUpload(o.pad+Date.now()+'_'+arr[fi].name, arr[fi]));
+      await o.opslaan((o.urls()||[]).concat(nieuw));
+      toast(nieuw.length+' foto'+(nieuw.length>1?'\'s':'')+' geüpload','success');
+      closeModal(); o.herteken();
+    } catch(e){ toast(_uploadFoutTekst(e),'error'); }
   }
+  _cbHandlers[o.cbid] = function(autoKiezer){
+    var fotos = o.urls()||[];
+    var body = '';
+    if(fotos.length){
+      body += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">';
+      fotos.forEach(function(url, i){
+        body += '<div style="position:relative">'
+          + '<img class="ofm-thumb" data-idx="'+i+'" src="'+esc(url)+'" alt="Foto '+(i+1)+'" style="width:76px;height:76px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer" title="Bekijken">'
+          + '<button class="ofm-del" data-idx="'+i+'" title="Verwijderen" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:2px solid var(--surface);background:var(--red-knop);color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0">×</button>'
+          + '</div>';
+      });
+      body += '</div>';
+    }
+    body += '<div id="rg-foto-drop" style="border:2px dashed var(--border);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;background:var(--surface2)">'
+      + '<div style="color:var(--muted);font-size:13px">'+ICO.foto+'<br><label for="rg-foto-inp" style="color:var(--accent-t);cursor:pointer;text-decoration:underline">Foto kiezen</label> of sleep hierheen</div>'
+      + '<input type="file" id="rg-foto-inp" accept="image/*" multiple style="display:none"></div>';
+    openModal('Foto\'s', body, '<button class="btn btn-ghost" id="cb-modal-sluit">Sluiten</button>');
+    var sluit = document.getElementById('cb-modal-sluit'); if(sluit) sluit.addEventListener('click', closeModal);
+    document.querySelectorAll('.ofm-thumb').forEach(function(t){
+      t.addEventListener('click', function(){ openFotoViewer(o.urls()||[], parseInt(t.dataset.idx)||0); });
+    });
+    document.querySelectorAll('.ofm-del').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var i = parseInt(btn.dataset.idx);
+        bevestigActie('Foto verwijderen', 'Weet je zeker dat je deze foto wilt verwijderen? Dit kan niet ongedaan worden gemaakt.', async function(){
+          try {
+            await o.opslaan((o.urls()||[]).filter(function(_,j){ return j!==i; }));
+            toast('Foto verwijderd','success');
+            closeModal(); o.herteken();
+          } catch(e){ toast('Verwijderen mislukt: '+e.message,'error'); }
+        }, 'warn');
+      });
+    });
+    var drop = document.getElementById('rg-foto-drop');
+    var inp = document.getElementById('rg-foto-inp');
+    if(drop){
+      drop.addEventListener('dragover', function(e){ e.preventDefault(); drop.style.borderColor='var(--accent)'; drop.style.background='rgba(79,110,245,.08)'; });
+      drop.addEventListener('dragleave', function(){ drop.style.borderColor='var(--border)'; drop.style.background='var(--surface2)'; });
+      drop.addEventListener('drop', function(e){ e.preventDefault(); drop.style.borderColor='var(--border)'; drop.style.background='var(--surface2)'; upload(e.dataTransfer.files); });
+    }
+    if(inp) inp.addEventListener('change', function(){ upload(inp.files); });
+    if(autoKiezer && inp) setTimeout(function(){ inp.click(); }, 150);
+  };
+  bindCompacteBestanden(el);
+}
+function _rgGroep(titel, rechts){ return '<div class="lf-groep rg-groep"><span>'+titel+'</span>'+(rechts ? '<span class="rg-r">'+rechts+'</span>' : '')+'</div>'; }
+function _rgKol(groep, inhoud){ return '<div class="rg-kol">'+groep+inhoud+'</div>'; }
+function _rgPaar(a, b){ return '<div class="rg-paar">'+a+b+'</div>'; }
+function _rgTel(n){ return '<span class="rg-tel">'+esc(String(n))+'</span>'; }
+function _rgLeeg(t){ return '<span class="zp-sub">'+esc(t)+'</span>'; }
+// Coördinaten als één rij; de invulvelden (blokHtml) klappen open met "Aanpassen".
+// Zonder blokHtml (alleen lezen) staat er alleen de waarde.
+function _rgCoordRij(lat, lng, blokId, blokHtml){
+  var heeft = lat !== '' && lat != null && lng !== '' && lng != null;
+  var sub = heeft ? '<small class="rg-mono">'+esc(String(lat).replace('.', ','))+' · '+esc(String(lng).replace('.', ','))+'</small>' : '<small>Niet ingesteld</small>';
+  return '<div class="lf-rij">'+_lfIco(_ZP_DOEL)+'<span class="lf-l">Coördinaten'+sub+'</span><span class="lf-w">'
+    +(blokHtml ? '<button type="button" class="btn btn-ghost btn-sm rg-aanpassen" aria-expanded="false" aria-controls="'+blokId+'">Aanpassen</button>' : '')+'</span></div>'
+    +(blokHtml ? '<div class="rg-coord-blok" id="'+blokId+'" hidden>'+blokHtml+'</div>' : '');
+}
+function _rgCoordToon(blokId, open){
+  var blok = document.getElementById(blokId); if(!blok) return;
+  blok.hidden = !open;
+  var knop = document.querySelector('[aria-controls="'+blokId+'"]'); if(knop) knop.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function _rgBindAanpassen(root){
+  root.querySelectorAll('.rg-aanpassen').forEach(function(k){
+    k.addEventListener('click', function(){ var id = k.getAttribute('aria-controls'), b = document.getElementById(id); _rgCoordToon(id, !!(b && b.hidden)); });
+  });
+}
+// Installatieadres van een pomp: de gekoppelde locatie van de debiteur, anders diens
+// standaardlocatie (zoals tab Installatie en de kaart). null = het hoofdadres.
+function _prPompLoc(pomp, deb){
+  if(!deb || !deb.locaties) return null;
+  if(pomp.locatieId) return deb.locaties[pomp.locatieId] || null;
+  var ls = Object.values(deb.locaties);
+  return ls.find(function(l){ return l.isStandaard; }) || ls[0] || null;
+}
+// Monteursnamen van een opdracht of werkbon (verwijderde medewerkers via het archief).
+function _prMonteurs(r){
+  var ids = (r && Array.isArray(r.monteurIds) && r.monteurIds.length) ? r.monteurIds : (r && r.monteurId ? [r.monteurId] : []);
+  return ids.map(function(id){ return _wbMedInfo(id).naam; }).filter(Boolean).join(', ');
+}
+// Opdrachten van een pomp: direct gekoppeld of via een serviceklant (contract) met deze
+// pomp, gesplitst in wat nog moet gebeuren en wat is afgerond.
+function _prPompOpdrachten(pomp){
+  var pid = String(pomp.id);
+  var direct = (APP.opdrachten||[]).filter(function(o){ return o.pompIds && o.pompIds.map(String).indexOf(pid) >= 0; });
+  var skIds = (APP.serviceklanten||[]).filter(function(sk){ return sk.pompIds && sk.pompIds.map(String).indexOf(pid) >= 0; })
+    .map(function(sk){ return String(sk.id); });
+  var viaSk = (APP.opdrachten||[]).filter(function(o){ return o.skId && skIds.indexOf(String(o.skId)) >= 0 && direct.indexOf(o) < 0; });
+  var alle = direct.concat(viaSk), AFGEROND = ['afgehandeld','verwerkt'];
+  return { direct:direct, skIds:skIds,
+    gepland:  alle.filter(function(o){ return AFGEROND.indexOf(o.status) < 0; }),
+    afgerond: alle.filter(function(o){ return AFGEROND.indexOf(o.status) >= 0; }) };
+}
 
-  // Technisch
-  var techInhoud = renderPompTechnisch(pomp, klantNm, kanSchrijven);
-  var heeftTech = !!(pomp.fabrikant||pomp.bouwjaar||pomp.iNom||pomp.waaierD);
-  var techBadge = heeftTech ? '<span class="tag" style="background:rgba(16,185,129,.15);color:var(--green-t);font-size:12px">Gevuld</span>' : '';
-  prAccSectie('technisch', 'Technische gegevens', techBadge, techInhoud);
-
-  // Documenten
-  var docs = pomp.documenten ? Object.values(pomp.documenten) : [];
-  var docInhoud = renderPompDocumenten(pomp, kanDocUpload);
-  var docBadge = docs.length ? '<span class="tag" style="background:rgba(79,110,245,.15);color:var(--accent-t);font-size:11px">'+docs.length+' document'+(docs.length>1?'en':'')+'</span>' : '';
-  // Open als documenten aanwezig
-  if(docs.length && !_prAccordion.documenten) _prAccordion.documenten = true;
-  prAccSectie('documenten', 'Documenten', docBadge, docInhoud);
-
-  return h;
+// ── Pompregister: tab Overzicht ──
+// Paren van gelijke hoogte (stamgegevens en klant, kenmerken, registratie en meer) en
+// daaronder de documenten over de volle breedte.
+function _renderPompOverzichtAccordion(pomp, klantNm, kanSchrijven, kanDocUpload) {
+  if(kanDocUpload === undefined) kanDocUpload = isAdmin() || magSchrijven('pompregister');
+  return renderPompTechnisch(pomp, klantNm, kanSchrijven)
+    + _rgGroep('Documenten') + '<div class="lf-kaart rg-docs">'+renderPompDocumenten(pomp, kanDocUpload)+'</div>';
 }
 
 function renderPompDetail() {
@@ -28874,44 +28918,45 @@ function renderPompDetail() {
   var kanSchrijven = isAdmin() || magSchrijven('pompregister');
   var kanDocUpload = isAdmin() || magSchrijven('pompregister');
 
-  // Klant naam
-  var klantNm = '';
-  if(pomp.debId) { var deb=APP.debiteuren.find(function(d){return String(d.id)===String(pomp.debId);}); if(deb) klantNm=debNaam(deb); }
+  // Klant
+  var deb = pomp.debId ? (APP.debiteuren||[]).find(function(d){ return String(d.id)===String(pomp.debId); }) : null;
+  var klantNm = deb ? debNaam(deb) : '';
   if(!klantNm) klantNm = pomp.klantnaam || '';
 
-  var h = '';
+  var h = '<div class="lf obj-pagina">';
 
-  // ── Terugknop + header ──
-  h += '<div style="margin-bottom:16px">';
-  // Rij 1: terugknop + actieknoppen
-  h += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">';
-  // Conditionele terugknop: naar object als geopend vanuit object
-  if(_prVanuitObjId) {
-    var vanuitObj = (APP.pr_objecten||[]).find(function(o){ return o.id===_prVanuitObjId; });
-    var vanuitNaam = vanuitObj ? vanuitObj.naam : 'Object';
-    h += '<button type="button" class="obj-terug" id="pr-terug" style="flex-shrink:0">'+_IC_TERUG+esc(vanuitNaam)+'</button>';
-  } else {
-    h += '<button type="button" class="obj-terug" id="pr-terug" style="flex-shrink:0">'+_IC_TERUG+'Register</button>';
+  // ── Kop zoals het objectdetail: terug (naar het object als je daarvandaan kwam), bewerken ──
+  var vanuitObj = _prVanuitObjId ? (APP.pr_objecten||[]).find(function(o){ return o.id===_prVanuitObjId; }) : null;
+  h += '<div class="obj-kop"><button type="button" class="obj-terug" id="pr-terug">'+_IC_TERUG+esc(_prVanuitObjId ? ((vanuitObj && vanuitObj.naam) || 'Object') : 'Register')+'</button>';
+  if(kanSchrijven){
+    h += '<button type="button" class="btn btn-ghost obj-bew" id="pr-edit-detail">'+ICO.edit+' Bewerken</button>';
+    h += '<button type="button" class="btn btn-ghost btn-wis rg-wis" id="pr-del-detail" title="Verwijderen" aria-label="Verwijderen">'+ICO.trash+'</button>';
   }
-  h += '<div style="flex:1"></div>';
-  if(kanSchrijven) h += '<button class="btn btn-ghost btn-sm" id="pr-edit-detail" style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0">'+ICO.edit+' Bewerken</button>';
-  if(kanSchrijven) h += '<button class="btn btn-ghost btn-sm btn-wis" id="pr-del-detail" style="flex-shrink:0" title="Verwijderen" aria-label="Verwijderen">'+ICO.trash+'</button>';
   h += '</div>';
-  // Rij 2: pompnaam + SN (volle breedte, niet afgekapt)
-  h += '<div style="font-family:\'Instrument Sans\',sans-serif;font-weight:700;font-size:20px;line-height:1.2">'+esc(pomp.type||'Onbekend type')+'</div>';
-  h += '<div style="font-size:12px;color:var(--muted);font-family:\'Space Mono\',monospace;margin-top:2px">SN: '+esc(pomp.serienummer||'—')+(klantNm?' · '+esc(klantNm):'')+'</div>';
-  h += '</div>';
+  // Contract: de serviceklant met deze pomp in zijn lijst, anders die van de debiteur
+  var _sks = APP.serviceklanten||[];
+  var _sk = _sks.find(function(k){ return Array.isArray(k.pompIds) && k.pompIds.map(String).indexOf(String(pomp.id))>=0; })
+    || (pomp.debId ? _sks.find(function(k){ return String(k.debId)===String(pomp.debId); }) : null);
+  var _ctId = _sk ? (_sk.contractType||_sk.contractId||'') : '';
+  var _ct = _ctId ? getContract(_ctId) : null;
+  var _debNr = deb ? (deb.nr||deb.nummer||deb.debNr||'') : '';
+  var _sub = [];
+  if(klantNm) _sub.push((_debNr ? '<span class="zp-nr">'+esc(_debNr)+'</span> · ' : '')+esc(klantNm));
+  if(pomp.serienummer) _sub.push('SN '+esc(pomp.serienummer));
+  h += _zpKop(_zpKopIc(_ZP_POMP, '#4f6ef5'), pomp.type||'Onbekend type', _sub.join(' · '),
+    _ctId ? '<span class="zp-tag zp-tag-groen">'+_ZP_VINK+'In contract '+esc((_ct && _ct.code) || contractLabel(_ctId))+'</span>' : '');
 
-  // ── Tabs ──
+  // ── Tabs, met het aantal onderdelen en klussen ──
+  var _ops = _prPompOpdrachten(pomp);
   var TABS = [
     { k:'overzicht',    l:'Overzicht' },
-    { k:'onderdelen',   l:'Onderdelen' },
-    { k:'werkhistorie', l:'Werkhistorie' },
+    { k:'onderdelen',   l:'Onderdelen',   n:(pomp.onderdelen ? Object.keys(pomp.onderdelen).length : 0) },
+    { k:'werkhistorie', l:'Werkhistorie', n:_ops.gepland.length + _ops.afgerond.length },
     { k:'installatie',  l:'Installatie' },
   ];
-  h += '<div class="tabs" style="margin-bottom:20px">';
+  h += '<div class="tabs rg-tabs">';
   TABS.forEach(function(t){
-    h += '<div class="tab'+(_prDetTab===t.k||(_prDetTab==='technisch'&&t.k==='overzicht')||(_prDetTab==='documenten'&&t.k==='overzicht')?' active':'')+' pr-det-tab" data-tab="'+t.k+'">'+t.l+'</div>';
+    h += '<div class="tab'+(_prDetTab===t.k||(_prDetTab==='technisch'&&t.k==='overzicht')||(_prDetTab==='documenten'&&t.k==='overzicht')?' active':'')+' pr-det-tab" data-tab="'+t.k+'">'+t.l+(t.n ? '<span class="rg-tab-n">'+t.n+'</span>' : '')+'</div>';
   });
   h += '</div>';
 
@@ -28925,8 +28970,11 @@ function renderPompDetail() {
   } else if(_prDetTab==='installatie') {
     h += _renderPompInstallatieTab(pomp, klantNm, kanSchrijven);
   }
+  h += '</div>';
 
   el.innerHTML = h;
+  _lfBindKies(el);
+  _rgBindAanpassen(el);
 
   var terugBtn = el.querySelector('#pr-terug');
   if(terugBtn) terugBtn.addEventListener('click', function(){
@@ -28953,7 +29001,7 @@ function renderPompDetail() {
   });
   // Installatie tab events
   if(_prDetTab==='installatie') {
-    // Locatie dropdown change -> adres bijwerken
+    // Locatie kiezen -> adres bijwerken en de knop Opslaan tonen
     var locKeuze = el.querySelector('#pr-loc-keuze');
     var locOpslaanBtn = el.querySelector('#pr-loc-opslaan');
     if(locKeuze) {
@@ -28961,11 +29009,10 @@ function renderPompDetail() {
         var adresToon = el.querySelector('#pr-loc-adres-toon');
         var deb2 = pomp.debId ? APP.debiteuren.find(function(d){return String(d.id)===String(pomp.debId);}) : null;
         if(adresToon && deb2) {
-          var gekLoc = locKeuze.value && deb2.locaties ? deb2.locaties[locKeuze.value] : null;
-          adresToon.textContent = gekLoc
-            ? [gekLoc.adres,gekLoc.postcode,gekLoc.plaats].filter(Boolean).join(', ')
-            : [deb2.adres,deb2.postcode,deb2.plaats].filter(Boolean).join(', ');
+          var gekLoc = (locKeuze.value && deb2.locaties ? deb2.locaties[locKeuze.value] : null) || deb2;
+          adresToon.innerHTML = _zpAdres(gekLoc.adres, gekLoc.postcode, gekLoc.plaats);
         }
+        if(locOpslaanBtn) locOpslaanBtn.parentNode.style.display = '';
       });
     }
     if(locOpslaanBtn) locOpslaanBtn.addEventListener('click', async function(){
@@ -29009,12 +29056,14 @@ function renderPompDetail() {
             var latEl = el.querySelector('#pr-install-lat'); var lngEl = el.querySelector('#pr-install-lng');
             if(latEl) latEl.value = pos.lat().toFixed(7);
             if(lngEl) lngEl.value = pos.lng().toFixed(7);
+            _rgCoordToon('pr-install-coord-blok', true);
           });
           google.maps.event.addListener(map, 'click', function(e){
             marker.setPosition(e.latLng);
             var latEl = el.querySelector('#pr-install-lat'); var lngEl = el.querySelector('#pr-install-lng');
             if(latEl) latEl.value = e.latLng.lat().toFixed(7);
             if(lngEl) lngEl.value = e.latLng.lng().toFixed(7);
+            _rgCoordToon('pr-install-coord-blok', true);
           });
         }
       }
@@ -29045,36 +29094,17 @@ function renderPompDetail() {
       pomp.geoLat=null; pomp.geoLng=null;
       toast('Coördinaten gewist','success'); _prDetTab='installatie'; renderPompDetail();
     });
-    // Foto upload
-    var fotoEl2 = el.querySelector('#pr-install-foto');
-    var fotoLbl2 = el.querySelector('#pr-install-foto-lbl');
-    var fotoUpBtn = el.querySelector('#pr-install-foto-upload');
-    if(fotoEl2) fotoEl2.addEventListener('change', function(){
-      var files = _getDropFiles('pr-install-foto');
-      if(files&&files.length){ if(fotoLbl2) fotoLbl2.textContent=files.length+' bestand'+(files.length>1?'en':''); if(fotoUpBtn) fotoUpBtn.style.display='inline-flex'; }
-    });
-    if(fotoUpBtn) fotoUpBtn.addEventListener('click', async function(){
-      var files = _getDropFiles('pr-install-foto');
-      if(!files||!files.length) return;
-      fotoUpBtn.disabled=true; fotoUpBtn.textContent='Uploaden...';
-      try {
-        var urls = [];
-        for(var fi=0;fi<files.length;fi++){
-          var url = await storageUpload('pompen/'+pomp.id+'/installatie/'+Date.now()+'_'+files[fi].name, files[fi]);
-          urls.push(url);
-        }
-        pomp.installatieUrls = (pomp.installatieUrls||[]).concat(urls);
-        await FB.ref(dbPath('wp_pompen',pomp.id,'installatieUrls')).set(pomp.installatieUrls);
-        _clearDropCache('pr-install-foto');
-        toast(urls.length+' foto\'s geüpload','success'); _prDetTab='installatie'; renderPompDetail();
-      } catch(e){ toast('Upload mislukt: '+e.message,'error'); fotoUpBtn.disabled=false; fotoUpBtn.textContent='Uploaden'; }
-    });
+    // Foto's van de installatie en (alleen bekijken) van het object
+    _rgFotoBind(el, {cbid:'pr-install-foto', urls:function(){ return pomp.installatieUrls; }, kanSchrijven:kanSchrijven, pad:'pompen/'+pomp.id+'/installatie/',
+      opslaan:function(urls){ pomp.installatieUrls = urls; return FB.ref(dbPath('wp_pompen',pomp.id,'installatieUrls')).set(urls.length ? urls : null); },
+      herteken:function(){ _prDetTab='installatie'; renderPompDetail(); }});
+    var instObj = (APP.pr_objecten||[]).find(function(o){ return o.pompIds && o.pompIds.map(String).indexOf(String(pomp.id)) >= 0; });
+    if(instObj) _rgFotoBind(el, {cbid:'pr-inst-objfoto', urls:function(){ return instObj.fotoUrls; }, kanSchrijven:false});
   }
   var editBtn=el.querySelector('#pr-edit-detail'); if(editBtn) editBtn.addEventListener('click',function(){ openPompModal(_prDetPompId); });
 
-  // Object banner klik → naar object detail
-  var objLink = el.querySelector('#pr-inst-obj-link');
-  if(objLink) objLink.addEventListener('click', function(){
+  // Object-rij klik → naar object detail
+  el.querySelectorAll('#pr-inst-obj-link, #pr-inst-objfoto-link').forEach(function(objLink){ objLink.addEventListener('click', function(){
     var pompObj = (APP.pr_objecten||[]).find(function(o){
       return o.pompIds && o.pompIds.map(String).indexOf(String(pomp.id)) >= 0;
     });
@@ -29084,7 +29114,7 @@ function renderPompDetail() {
       _prTab = 'objecten';
       renderPompObjectDetail(pompObj.id);
     }
-  });
+  }); });
   var delBtn=el.querySelector('#pr-del-detail');
   if(delBtn) delBtn.addEventListener('click',function(){
     bevestigActie(registerItemEnkel(true)+' verwijderen','Weet je zeker dat je "'+esc(pomp.type)+'" wilt verwijderen? Dit verwijdert ook alle documenten en onderdelen.',async function(){
@@ -29097,105 +29127,70 @@ function renderPompDetail() {
 
   // Tab-specifieke events
   if(_prDetTab==='overzicht'||_prDetTab==='technisch'||_prDetTab==='documenten') {
-    // Accordion toggle
-    el.querySelectorAll('.pr-acc-hdr').forEach(function(hdr){
-      hdr.addEventListener('click',function(){
-        var sectie=hdr.dataset.sectie;
-        _prAccordion[sectie]=!_prAccordion[sectie];
-        var body=el.querySelector('#pr-acc-body-'+sectie);
-        var chevron=hdr.querySelector('.pr-acc-chevron');
-        body.style.display=_prAccordion[sectie]?'block':'none';
-        if(chevron) chevron.style.transform=_prAccordion[sectie]?'rotate(180deg)':'rotate(0deg)';
-      });
+    // Klant opent de debiteur; Onderdelen en Werkhistorie wisselen van tab
+    var debRij = el.querySelector('#pr-det-deb'); if(debRij && deb) debRij.addEventListener('click', function(){ openDebPanel(deb.id); });
+    [['pr-naar-ond','onderdelen'],['pr-naar-hist','werkhistorie']].forEach(function(p){
+      var k = el.querySelector('#'+p[0]); if(k) k.addEventListener('click', function(){ _prDetTab=p[1]; renderPompDetail(); });
     });
-    _bindTechnischEvents(el, pomp, kanSchrijven);
     _bindDocumentenEvents(el, pomp, kanDocUpload);
   }
   if(_prDetTab==='onderdelen') _bindOnderdelenEvents(el, pomp, kanSchrijven);
+  if(_prDetTab==='werkhistorie') _pompHistBind(el);
 }
 
-// ── Tab: Technisch ───────────────────────────────────────────
-function _bindTechnischEvents(el, pomp, kanSchrijven) {
-  // Technisch heeft geen directe inline events — bewerken gaat via openPompModal
-}
+// ── Tab Overzicht: gegevens ─────────────────────────────────
 function renderPompTechnisch(pomp, klantNm, kanSchrijven) {
-  var h = '<div class="pr-tech-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">';
+  var inst = getRegisterInst();
+  var deb = pomp.debId ? (APP.debiteuren||[]).find(function(d){ return String(d.id)===String(pomp.debId); }) : null;
 
-  // Stamgegevens kaart
-  h += '<div class="card">';
-  h += '<div style="font-weight:600;font-size:16px;margin-bottom:16px">'+esc(registerItemEnkel(true))+'gegevens</div>';
-  // Gekoppeld artikel: code + omschrijving uit de artikelencache. De cache wordt in
-  // renderPompDetail eenmalig geladen; tot die tijd tonen we 'laden...'.
-  var _artLabel = '';
+  // Vaste velden. Het gekoppelde artikel komt uit de artikelencache; die wordt in
+  // renderPompDetail eenmalig geladen, tot die tijd staat er 'laden...'.
+  var art;
   if(pomp.artikelId){
     var _art = (APP.artikelenCache||[]).find(function(x){ return String(x.id)===String(pomp.artikelId); });
-    if(_art) _artLabel = (_art.code||'') + (_art.omschrijving ? ' \u2014 '+_art.omschrijving : '');
-    else if(!APP.artikelenCache) _artLabel = 'laden\u2026';
-    else _artLabel = 'koppeling verbroken';
-  }
-  var velden = [
-    [getRegisterInst().veld1Label, pomp.type],
-    ['Serienummer', pomp.serienummer],
-    ['Artikelnummer', _artLabel],
-    ['Fabrikant',   pomp.fabrikant],
-    ['Bouwjaar',    pomp.bouwjaar],
-    [getRegisterInst().veld2Label, pomp.besturing],
-  ];
-  velden.forEach(function(v){
-    h += '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">';
-    h += '<span style="font-size:12px;color:var(--muted)">'+v[0]+'</span>';
-    h += '<span style="font-size:13px;font-weight:600">'+esc(v[1]||'—')+'</span></div>';
-  });
-  h += '</div>';
+    if(_art) art = esc((_art.code||'') + (_art.omschrijving ? ' — '+_art.omschrijving : ''));
+    else art = _rgLeeg(APP.artikelenCache ? 'Koppeling verbroken' : 'laden…');
+  } else art = _rgLeeg('Niet gekoppeld');
+  var vast = _zpRij(_LF_PAKKET, inst.veld1Label, pomp.type ? esc(pomp.type) : _rgLeeg('Niet ingevuld'))
+    + _zpRij(ICO.settings, inst.veld2Label, pomp.besturing ? esc(pomp.besturing) : _rgLeeg('Niet ingevuld'))
+    + _zpRij(ICO.clipboard, 'Artikel', art);
 
-  // Gegevenskaart: de velden zoals ingesteld bij Instellingen → Register, in dezelfde
-  // volgorde als in het formulier. Is er niets ingesteld, dan vervalt de kaart.
-  // Velden die al in Pompgegevens staan niet nog eens tonen
-  var _rgDet = getRegisterVelden().filter(function(v){ return ['type','serienummer','fabrikant','bouwjaar','besturing'].indexOf(v.bron) < 0; });
-  if(_rgDet.length) {
-    h += '<div class="card">';
-    h += '<div style="font-weight:700;font-size:15px;margin-bottom:16px">Gegevens</div>';
-    _rgDet.forEach(function(v){
-      var w = registerVeldWaarde(pomp, v);
-      var toon;
-      if(v.type === 'janee')      toon = w ? 'Ja' : 'Nee';
-      else if(w === '' || w == null) toon = null;
-      else                        toon = registerGetalTekst(w, v) + (v.eenheid ? ' '+v.eenheid : '');
-      h += '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">';
-      h += '<span style="font-size:12px;color:var(--muted)">'+esc(v.label)+'</span>';
-      h += '<span style="font-size:13px;font-weight:600">'+(toon?esc(toon):'<span style="color:var(--muted)">—</span>')+'</span></div>';
+  // Klant: tik opent de debiteur. Locatie = het installatieadres (locatie of hoofdadres).
+  var klant;
+  if(deb){
+    var loc = _prPompLoc(pomp, deb) || deb;
+    klant = _lfNavRij('pr-det-deb', ICO.gebouw, esc(klantNm||'—'), deb.nr||deb.nummer||deb.debNr||'', '')
+      + _zpRij(ICO.locatie, 'Locatie', _zpAdres(loc.adres, loc.postcode, loc.plaats))
+      + (deb.telefoon ? _zpRij(_LF_TEL, 'Telefoon', _zpLink(deb.telefoon, _klTel(deb.telefoon))) : '');
+  } else if(klantNm){
+    klant = _zpRij(ICO.gebouw, 'Klant', esc(klantNm), 'Niet gekoppeld aan een debiteur');
+  } else {
+    klant = '<p class="lf-leeg">Geen klant gekoppeld.</p>';
+  }
+  var h = _rgPaar(_rgKol(_rgGroep(esc(registerItemEnkel(true))), _zpKaart(vast)), _rgKol(_rgGroep('Klant'), _zpKaart(klant)));
+
+  // Kenmerken: precies de velden uit Instellingen → Register (volgorde, label, eenheid).
+  // Type en besturing staan al hierboven.
+  var velden = getRegisterVelden().filter(function(v){ return v.bron !== 'type' && v.bron !== 'besturing'; });
+  if(velden.length){
+    var gevuld = 0, kenm = '';
+    velden.forEach(function(v){
+      var w = registerVeldWaarde(pomp, v), toon = null;
+      if(v.type === 'janee'){ toon = w ? 'Ja' : 'Nee'; gevuld++; }
+      else if(w !== '' && w != null){ toon = registerGetalTekst(w, v) + (v.eenheid ? ' '+v.eenheid : ''); gevuld++; }
+      kenm += lfRij('', esc(v.label), toon == null ? _rgLeeg('Niet ingevuld') : esc(toon), {cls:'rg-zonder'});
     });
-    h += '</div>';
+    h += _rgGroep('Kenmerken', '<span class="rg-tel">'+gevuld+' van '+velden.length+' ingevuld</span>') + '<div class="lf-kaart rg-kenm">'+kenm+'</div>';
   }
 
-  // Klant kaart
-  h += '<div class="card">';
-  h += '<div style="font-weight:700;font-size:15px;margin-bottom:16px">Klant</div>';
-  h += '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">';
-  h += '<span style="font-size:12px;color:var(--muted)">Klantnaam</span>';
-  h += '<span style="font-size:13px;font-weight:600">'+esc(klantNm||'—')+'</span></div>';
-  if(pomp.debId) {
-    var deb=APP.debiteuren.find(function(d){return String(d.id)===String(pomp.debId);});
-    if(deb) {
-      h += '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">';
-      h += '<span style="font-size:12px;color:var(--muted)">Debiteur nr.</span>';
-      h += '<span style="font-size:13px;font-weight:600">'+esc(deb.nr||deb.debNr||'—')+'</span></div>';
-    }
-  }
-  h += '</div>';
-
-  // Meta kaart
-  h += '<div class="card">';
-  h += '<div style="font-weight:700;font-size:15px;margin-bottom:16px">Registratie</div>';
-  h += '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">';
-  h += '<span style="font-size:12px;color:var(--muted)">Geregistreerd op</span>';
-  h += '<span style="font-size:13px">'+fmtD(pomp.aangemaaktOp||'')+'</span></div>';
-  h += '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">';
-  h += '<span style="font-size:12px;color:var(--muted)">Geregistreerd door</span>';
-  h += '<span style="font-size:13px">'+esc(pomp.aangemaaktDoor||'—')+'</span></div>';
-  h += '</div>';
-
-  h += '</div>'; // grid
+  // Registratie | Meer (snel naar de andere tabbladen)
+  var reg = lfRij('', 'Geregistreerd op', pomp.aangemaaktOp ? esc(fmtD(pomp.aangemaaktOp)) : _rgLeeg('Onbekend'), {cls:'rg-zonder'})
+    + lfRij('', 'Door', pomp.aangemaaktDoor ? esc(pomp.aangemaaktDoor) : _rgLeeg('Onbekend'), {cls:'rg-zonder'});
+  var nOnd = pomp.onderdelen ? Object.keys(pomp.onderdelen).length : 0;
+  var ops = _prPompOpdrachten(pomp), nHist = ops.gepland.length + ops.afgerond.length;
+  var meer = _lfNavRij('pr-naar-ond', _LF_PAKKET, 'Onderdelen', nOnd ? '' : 'Nog geen onderdelen', nOnd ? String(nOnd) : '')
+    + _lfNavRij('pr-naar-hist', ICO.clipboard, 'Werkhistorie', ops.gepland.length ? ops.gepland.length+' gepland' : '', nHist ? String(nHist) : '');
+  h += _rgPaar(_rgKol(_rgGroep('Registratie'), _zpKaart(reg)), _rgKol(_rgGroep('Meer'), _zpKaart(meer)));
   return h;
 }
 
@@ -29208,8 +29203,8 @@ function renderPompDocumenten(pomp, kanUpload) {
   var h = '';
 
   if(kanUpload) {
-    h += '<div class="card" style="margin-bottom:16px">';
-    h += '<div style="font-weight:700;font-size:15px;margin-bottom:12px">Document uploaden</div>';
+    h += '<div class="rg-doc-upload">';
+    h += '<div class="rg-doc-kop">Document uploaden</div>';
     h += '<div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">';
     h += fg('Naam', finp('pr-doc-naam','text','','Bijv. Handleiding NM 65-200'));
     h += fg('Type', fsel('pr-doc-type',[
@@ -29280,12 +29275,8 @@ function renderPompDocumenten(pomp, kanUpload) {
   }
 
   if(docs.length === 0 && !artDocHtml) {
-    h += legeStaat(
-      '<svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
-      'Nog geen documenten',
-      'Upload handleidingen, explosietekeningen of certificaten, of koppel een artikel.',
-      kanUpload ? '+ Document uploaden' : null, kanUpload ? 'pr-doc-upload-empty' : null
-    );
+    // Eén melding; uploaden gaat via het vak hierboven
+    h += '<p class="lf-leeg">Nog geen documenten. Upload handleidingen, explosietekeningen of certificaten, of koppel een artikel.</p>';
   } else {
     h += artDocHtml;
     if(docs.length){
@@ -29342,9 +29333,6 @@ function _bindDocumentenEvents(el, pomp, kanUpload) {
   if(!kanUpload) return;
   var uploadBtn = el.querySelector('#pr-doc-upload-btn');
   var fileEl = el.querySelector('#pr-doc-file');
-  // Lege staat knop koppelen aan file input
-  var emptyUploadBtn = el.querySelector('#pr-doc-upload-empty');
-  if(emptyUploadBtn && fileEl) emptyUploadBtn.addEventListener('click', function(){ fileEl.click(); });
   if(fileEl) fileEl.addEventListener('change', function(){
     var files = _getDropFiles('pr-doc-file');
     if(files && files[0]) {
@@ -29409,45 +29397,26 @@ function _bindDocumentenEvents(el, pomp, kanUpload) {
 // ── Tab: Onderdelen ──────────────────────────────────────────
 function renderPompOnderdelen(pomp, kanSchrijven) {
   var onderdelen = pomp.onderdelen ? Object.values(pomp.onderdelen).sort(function(a,b){ return String(a.positie||'').localeCompare(String(b.positie||''),undefined,{numeric:true}); }) : [];
-  var h = '';
-
-  if(kanSchrijven) {
-    h += '<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">';
-    h += '<button class="btn btn-primary btn-sm" id="pr-ond-add-btn">'+_LF_PLUS+'Onderdeel toevoegen</button>';
-    h += '<button class="btn btn-ghost btn-sm" id="pr-ond-pdf-btn">'+ICO.pdf+' Importeren uit PDF</button>';
-    h += '</div>';
+  // Eén plek voor de acties: rechts naast de groepskop (ook als de lijst nog leeg is)
+  var acties = kanSchrijven
+    ? '<button type="button" class="btn btn-ghost btn-sm" id="pr-ond-pdf-btn">'+ICO.pdf+' Importeren uit pdf</button>'
+      + '<button type="button" class="btn btn-primary btn-sm" id="pr-ond-add-btn">'+_LF_PLUS+'Onderdeel</button>'
+    : '';
+  var h = _rgGroep('Onderdelen'+(onderdelen.length ? ' '+_rgTel(onderdelen.length) : ''), acties);
+  if(!onderdelen.length) {
+    return h + _zpKaart('<p class="lf-leeg">Nog geen onderdelenlijst.'+(kanSchrijven ? ' Voeg onderdelen toe of importeer ze uit een pdf.' : '')+'</p>');
   }
-
-  if(onderdelen.length === 0) {
-    h += legeStaat(
-      '<svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
-      'Nog geen onderdelenlijst',
-      'Voeg onderdelen handmatig toe of importeer ze uit een PDF.',
-      kanSchrijven ? '+ Onderdeel toevoegen' : null, kanSchrijven ? 'pr-ond-add-empty' : null
-    );
-  } else {
-    h += '<div class="card" style="padding:0"><div class="table-wrap"><table><thead><tr>';
-    h += '<th style="width:8%">Pos.</th>';
-    h += '<th style="width:15%">Art.-Nr.</th>';
-    h += '<th>Omschrijving</th>';
-    h += '<th style="text-align:right;width:8%">Aantal</th>';
-    h += '<th style="width:8%">Eenheid</th>';
-    if(kanSchrijven) h += '<th style="width:5%"></th>';
-    h += '</tr></thead><tbody>';
-    onderdelen.forEach(function(o, idx){
-      h += '<tr>';
-      h += '<td style="font-family:\'Space Mono\',monospace;font-size:12px;color:var(--accent-t)">'+esc(o.positie||'')+'</td>';
-      h += '<td style="font-family:\'Space Mono\',monospace;font-size:12px">'+esc(o.artikelnr||'—')+'</td>';
-      h += '<td><div style="font-weight:500">'+esc(o.omschrijving||'—')+'</div>'+(o.specificatie?'<div style="font-size:11px;color:var(--muted)">'+esc(o.specificatie)+'</div>':'')+'</td>';
-      h += '<td style="text-align:right;font-weight:600">'+esc(String(o.standaardAantal||o.aantal||''))+'</td>';
-      h += '<td style="color:var(--muted)">'+esc(o.eenheid||'ST')+'</td>';
-      if(kanSchrijven) h += '<td style="text-align:right"><button class="btn btn-ghost btn-sm pr-ond-del btn-wis" data-id="'+esc(o.id)+'" aria-label="Verwijderen" title="Verwijderen">'+ICO.trash+'</button></td>';
-      h += '</tr>';
-    });
-    h += '</tbody></table></div></div>';
-    h += '<div style="font-size:11px;color:var(--muted);margin-top:6px;text-align:right">'+onderdelen.length+' onderdelen</div>';
-  }
-  return h;
+  // Positie in het icoonvak, artikelnummer onder de omschrijving, aantal rechts. Tik = bewerken.
+  var r = '';
+  onderdelen.forEach(function(o){
+    var ic = o.positie ? '<span class="lf-ic rg-pos" aria-hidden="true">'+esc(o.positie)+'</span>' : _lfIco(_LF_PAKKET);
+    var sub = [o.artikelnr, o.specificatie].filter(Boolean).map(esc).join(' · ');
+    var w = '<span class="rg-aantal">'+esc(String(o.standaardAantal||o.aantal||''))+' '+esc(o.eenheid||'ST')+'</span>'
+      + (kanSchrijven ? '<button type="button" class="btn btn-ghost btn-sm pr-ond-del btn-wis" data-id="'+esc(o.id)+'" aria-label="Verwijderen" title="Verwijderen">'+ICO.trash+'</button>' : '');
+    r += '<div class="lf-rij'+(kanSchrijven ? ' lf-kies pr-ond-rij" role="button" tabindex="0" data-id="'+esc(o.id)+'"' : '"')+'>'
+      + ic + '<span class="lf-l">'+esc(o.omschrijving||'—')+(sub ? '<small>'+sub+'</small>' : '')+'</span><span class="lf-w">'+w+'</span></div>';
+  });
+  return h + _zpKaart(r);
 }
 
 function _bindOnderdelenEvents(el, pomp, kanSchrijven) {
@@ -29455,12 +29424,15 @@ function _bindOnderdelenEvents(el, pomp, kanSchrijven) {
 
   var addBtn = el.querySelector('#pr-ond-add-btn');
   if(addBtn) addBtn.addEventListener('click',function(){ openOnderdeelModal(pomp.id, null); });
-  // Lege staat knop koppelen
-  var emptyAddBtn = el.querySelector('#pr-ond-add-empty');
-  if(emptyAddBtn) emptyAddBtn.addEventListener('click',function(){ openOnderdeelModal(pomp.id, null); });
 
   var pdfBtn = el.querySelector('#pr-ond-pdf-btn');
   if(pdfBtn) pdfBtn.addEventListener('click',function(){ openPdfImportModal(pomp.id); });
+
+  // Tik op een regel: onderdeel bewerken (de prullenbak heeft een eigen handler)
+  el.querySelectorAll('.pr-ond-rij').forEach(function(rij){
+    rij.addEventListener('click', function(e){ if(e.target.closest('.pr-ond-del')) return; openOnderdeelModal(pomp.id, rij.dataset.id); });
+    rij.addEventListener('keydown', function(e){ if(e.target===rij && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); openOnderdeelModal(pomp.id, rij.dataset.id); } });
+  });
 
   el.querySelectorAll('.pr-ond-del').forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -29476,27 +29448,17 @@ function _bindOnderdelenEvents(el, pomp, kanSchrijven) {
 
 // ── Tab: Werkhistorie ────────────────────────────────────────
 // ── Installatie tab pompdetail ────────────────────────────────
+// Locatie en kaart naast elkaar (even hoog), daaronder de foto's over de volle breedte.
 function _renderPompInstallatieTab(pomp, klantNm, kanSchrijven) {
-  var h = '';
-  var deb = pomp.debId ? APP.debiteuren.find(function(d){return String(d.id)===String(pomp.debId);}) : null;
+  var deb = pomp.debId ? (APP.debiteuren||[]).find(function(d){return String(d.id)===String(pomp.debId);}) : null;
   var debLocaties = deb && deb.locaties ? Object.values(deb.locaties) : [];
   var standaardLoc = debLocaties.find(function(l){return l.isStandaard;}) || debLocaties[0] || null;
-  var loc = (deb && deb.locaties && pomp.locatieId) ? deb.locaties[pomp.locatieId] : (standaardLoc || null);
-
-  // ── Object banner (als pomp in een object zit) ──
+  var loc = _prPompLoc(pomp, deb);
   var pompObject = (APP.pr_objecten||[]).find(function(o){
     return o.pompIds && o.pompIds.map(String).indexOf(String(pomp.id)) >= 0;
   });
-  if(pompObject) {
-    h += '<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(79,110,245,.08);border:1px solid rgba(79,110,245,.25);border-radius:var(--radius);margin-bottom:16px;cursor:pointer" id="pr-inst-obj-link">';
-    h += '<svg width="16" height="16" fill="none" stroke="var(--accent)" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
-    h += '<div style="flex:1"><div style="font-size:12px;color:var(--accent-t);font-weight:600">Onderdeel van object</div>';
-    h += '<div style="font-size:13px;font-weight:700">'+esc(pompObject.naam||'—')+'</div></div>';
-    h += '<svg width="14" height="14" fill="none" stroke="var(--accent)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>';
-    h += '</div>';
-  }
 
-  // Kaart adres bepalen
+  // Kaart: handmatige coördinaten gaan voor, anders het locatie- of hoofdadres
   var mapCoords = (pomp.geoLat && pomp.geoLng) ? {lat: parseFloat(pomp.geoLat), lng: parseFloat(pomp.geoLng)} : null;
   var mapAdres = '';
   if(!mapCoords) {
@@ -29504,90 +29466,56 @@ function _renderPompInstallatieTab(pomp, klantNm, kanSchrijven) {
     else if(deb) mapAdres = [deb.adres,deb.postcode,deb.plaats].filter(Boolean).join(' ');
   }
 
-  // ── Rij 1: 2 kolommen — Locatie | Coördinaten (op mobiel onder elkaar) ──
-  h += '<div class="obj-info-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch">';
-
-  // Kolom 1: Locatie
-  h += '<div class="card">';
-  h += '<div style="font-weight:700;font-size:14px;margin-bottom:10px">Locatie installatie</div>';
+  // ── Locatie: object, locatiekeuze, adres en coördinaten ──
+  var r = '';
+  if(pompObject) r += _lfNavRij('pr-inst-obj-link', _ZP_OBJECT, esc(pompObject.naam||'—'), 'Onderdeel van object', '');
   if(!deb) {
-    h += '<div style="font-size:13px;color:var(--muted)">Geen klant gekoppeld — koppel via "Bewerken".</div>';
+    r += _zpRij(ICO.locatie, 'Locatie', _rgLeeg('Geen klant gekoppeld'), 'Koppel een klant via Bewerken');
   } else {
-    // Altijd dropdown tonen als er locaties zijn (1 of meer)
-    h += '<select class="input" id="pr-loc-keuze" style="margin-bottom:8px">';
-    h += '<option value=""'+((!pomp.locatieId&&!standaardLoc)?' selected':'')+'>— Hoofdadres ('+esc(deb.naam)+') —</option>';
-    debLocaties.forEach(function(l){
-      var isGekoppeld = pomp.locatieId ? pomp.locatieId===l.id : (standaardLoc&&standaardLoc.id===l.id);
-      h += '<option value="'+esc(l.id)+'"'+(isGekoppeld?' selected':'')+'>'+esc(l.naam+(l.isStandaard?' (standaard)':''))+'</option>';
-    });
-    h += '</select>';
-    var toonAdres = loc ? [loc.adres,loc.postcode,loc.plaats].filter(Boolean).join(', ') : [deb.adres,deb.postcode,deb.plaats].filter(Boolean).join(', ');
-    h += '<div style="font-size:12px;color:var(--muted)" id="pr-loc-adres-toon">'+esc(toonAdres)+'</div>';
-    if(loc&&loc.contactpersoon) h += '<div style="font-size:12px;color:var(--muted);margin-top:2px">'+esc(loc.contactpersoon)+(loc.telefoon?' · '+esc(loc.telefoon):'')+'</div>';
-    if(mapCoords) h += '<div style="font-size:11px;color:var(--accent-t);margin-top:6px">'+ICO.locatie+' Kaart gebruikt handmatige coördinaten</div>';
-    if(kanSchrijven) h += '<button class="btn btn-primary btn-sm" id="pr-loc-opslaan" style="margin-top:10px">Opslaan</button>';
+    if(kanSchrijven) {
+      var opts = '<option value=""'+((!pomp.locatieId&&!standaardLoc)?' selected':'')+'>Hoofdadres ('+esc(deb.naam||'')+')</option>';
+      debLocaties.forEach(function(l){
+        var isGekoppeld = pomp.locatieId ? pomp.locatieId===l.id : (standaardLoc&&standaardLoc.id===l.id);
+        opts += '<option value="'+esc(l.id)+'"'+(isGekoppeld?' selected':'')+'>'+esc(l.naam+(l.isStandaard?' (standaard)':''))+'</option>';
+      });
+      r += lfKies(ICO.locatie, 'Locatie', '<select class="input" id="pr-loc-keuze">'+opts+'</select>', {titel:'Locatie installatie'});
+    } else {
+      r += _zpRij(ICO.locatie, 'Locatie', esc(loc ? (loc.naam||'—') : 'Hoofdadres'));
+    }
+    var a = loc || deb;
+    r += _zpRij('', 'Adres', '<span id="pr-loc-adres-toon">'+_zpAdres(a.adres, a.postcode, a.plaats)+'</span>');
+    if(loc && loc.contactpersoon) r += _zpRij(ICO.user, 'Contact', '<span class="zp-adres">'+esc(loc.contactpersoon)+(loc.telefoon ? '<br>'+_zpLink(loc.telefoon, _klTel(loc.telefoon)) : '')+'</span>');
+    // Verschijnt pas als er een andere locatie is gekozen
+    if(kanSchrijven) r += '<div class="obj-knoppen" style="display:none"><button type="button" class="btn btn-primary btn-sm" id="pr-loc-opslaan">Locatie opslaan</button></div>';
   }
-  h += '</div>';
+  var blok = kanSchrijven
+    ? _zpRij('', 'Breedtegraad', '<input class="lf-veld obj-geo" id="pr-install-lat" type="number" step="any" placeholder="bijv. 51.9851034" value="'+esc(String(pomp.geoLat||''))+'" aria-label="Breedtegraad">')
+      + _zpRij('', 'Lengtegraad', '<input class="lf-veld obj-geo" id="pr-install-lng" type="number" step="any" placeholder="bijv. 4.3941650" value="'+esc(String(pomp.geoLng||''))+'" aria-label="Lengtegraad">')
+      + '<p class="lf-uitleg obj-uitleg">Coördinaten gaan voor op het locatieadres. Klik of tik op de kaart om een punt te prikken.</p>'
+      + '<div class="obj-knoppen"><button type="button" class="btn btn-primary btn-sm" id="pr-install-coord-save">Opslaan en kaart bijwerken</button>'
+      + '<button type="button" class="btn btn-ghost btn-sm" id="pr-install-coord-clear" style="color:var(--muted)">Wissen</button></div>'
+    : '';
+  r += _rgCoordRij(pomp.geoLat, pomp.geoLng, 'pr-install-coord-blok', blok);
 
-  // Kolom 2: Coördinaten
-  h += '<div class="card">';
-  h += '<div style="font-weight:700;font-size:14px;margin-bottom:8px">Coördinaten</div>';
-  h += '<p style="font-size:12px;color:var(--muted);margin-bottom:10px">Coördinaten hebben voorrang boven locatieadres. Klik op de kaart om een punt te prikken.</p>';
-  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">';
-  h += fg('Breedtegraad (lat)', '<input class="input" id="pr-install-lat" type="number" step="any" placeholder="bijv. 51.9851034" value="'+esc(String(pomp.geoLat||''))+'">');
-  h += fg('Lengtegraad (lng)', '<input class="input" id="pr-install-lng" type="number" step="any" placeholder="bijv. 4.3941650" value="'+esc(String(pomp.geoLng||''))+'">');
-  h += '</div>';
-  if(kanSchrijven) {
-    h += '<div style="display:flex;gap:8px">';
-    h += '<button class="btn btn-primary btn-sm" id="pr-install-coord-save">Opslaan &amp; kaart bijwerken</button>';
-    h += '<button class="btn btn-ghost btn-sm" id="pr-install-coord-clear" style="color:var(--muted)">Wissen</button>';
-    h += '</div>';
-  }
-  h += '</div>';
-  h += '</div>'; // einde rij 1
-
-  // ── Rij 2: Foto\'s (volle breedte) ──
-  h += '<div class="card" style="margin-bottom:16px">';
-  h += '<div style="font-weight:700;font-size:14px;margin-bottom:12px">Foto\'s installatie</div>';
-  var fotos = pomp.installatieUrls || [];
-  if(fotos.length) {
-    h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">';
-    fotos.forEach(function(url,idx){
-      h += '<a href="'+esc(url)+'" target="_blank" style="display:block;flex-shrink:0">';
-      h += '<img src="'+esc(url)+'" alt="Foto '+(idx+1)+'" style="width:140px;height:140px;object-fit:cover;border-radius:var(--radius);border:2px solid var(--border);transition:border-color .15s;cursor:pointer" onmouseover="this.style.borderColor=\'var(--accent)\'" onmouseout="this.style.borderColor=\'var(--border)\'">';
-      h += '</a>';
-    });
-    h += '</div>';
-    h += '<div style="font-size:11px;color:var(--muted)">'+fotos.length+' foto'+(fotos.length===1?'':'s')+' — klik om te openen</div>';
-  } else {
-    h += '<div style="font-size:13px;color:var(--muted);margin-bottom:10px">Nog geen foto\'s</div>';
-  }
-  if(kanSchrijven) {
-    h += '<div id="pr-install-foto-zone" style="border:2px dashed var(--border);border-radius:var(--radius);padding:16px;text-align:center;cursor:pointer;background:var(--surface2);margin-top:'+(fotos.length?'12px':'0')+'" ';
-    h += 'ondragover="event.preventDefault();this.style.borderColor=\'var(--accent)\';this.style.background=\'rgba(79,110,245,.08)\'" ';
-    h += 'ondragleave="this.style.borderColor=\'var(--border)\';this.style.background=\'var(--surface2)\'" ';
-    h += 'ondrop="event.preventDefault();this.style.borderColor=\'var(--border)\';this.style.background=\'var(--surface2)\';_handleDrop(\'pr-install-foto\',event)">';
-    h += '<input type="file" id="pr-install-foto" accept="image/*" multiple style="display:none">';
-    h += '<div style="color:var(--muted);font-size:12px">'+ICO.foto+' <label for="pr-install-foto" style="color:var(--accent-t);cursor:pointer;text-decoration:underline">Foto kiezen</label> of sleep hierheen</div>';
-    h += '<div id="pr-install-foto-lbl" style="font-size:11px;color:var(--accent-t);margin-top:4px"></div>';
-    h += '</div>';
-    h += '<button class="btn btn-primary btn-sm" id="pr-install-foto-upload" style="margin-top:8px;display:none">Uploaden</button>';
-  }
-  h += '</div>';
-
-
-  // ── Rij 3: Kaart (volle breedte) ──
+  // ── Kaart ──
+  var kaart;
   if(mapCoords || mapAdres) {
-    h += '<div id="pr-install-map-placeholder" style="display:none" '
+    kaart = '<div class="lf-kaart rg-kaartvak"><div id="pr-install-map-placeholder" style="display:none" '
       +'data-adres="'+esc(mapAdres)+'" '
       +'data-lat="'+esc(String(mapCoords?mapCoords.lat:''))+'" '
-      +'data-lng="'+esc(String(mapCoords?mapCoords.lng:''))+'"></div>';
-    h += '<div id="pr-install-map-wrap" class="obj-kaart-wrap" style="border-radius:var(--radius);overflow:hidden;height:520px;background:var(--surface2);margin-bottom:16px">';
-    h += '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px">Kaart laden...</div>';
-    h += '</div>';
+      +'data-lng="'+esc(String(mapCoords?mapCoords.lng:''))+'"></div>'
+      +'<div id="pr-install-map-wrap" class="obj-kaart-wrap"><p class="lf-leeg">Kaart laden…</p></div></div>';
   } else {
-    h += '<div class="card" style="margin-bottom:16px"><div style="font-size:13px;color:var(--muted)">Voer coördinaten in of koppel een locatie om de kaart te zien.</div></div>';
+    kaart = _zpKaart('<p class="lf-leeg">Voer coördinaten in of koppel een locatie om de kaart te zien.</p>');
   }
+  var h = _rgPaar(_rgKol(_rgGroep('Locatie'), _zpKaart(r)), _rgKol(_rgGroep('Kaart'), kaart));
+
+  // ── Foto's (volle breedte) ──
+  h += _rgFotoHtml('pr-install-foto', 'Foto\'s', pomp.installatieUrls, kanSchrijven);
+  // Foto's van het object waar deze installatie onder valt: alleen bekijken
+  if(pompObject && (pompObject.fotoUrls||[]).length)
+    h += _rgFotoHtml('pr-inst-objfoto', 'Foto\'s van '+esc(pompObject.naam||'object'), pompObject.fotoUrls, false,
+      '<button type="button" class="lf-link" id="pr-inst-objfoto-link">Naar object</button>');
   return h;
 }
 // Kijkt of een werkorder (in velden of in een blok) aan deze pomp is gekoppeld.
@@ -29603,166 +29531,96 @@ function _woHeeftPomp(wo, pompId){
   return gevonden;
 }
 
-// Vult de werkhistorie van een pomp aan met werkorders (asynchroon, Firestore).
+// Werkhistorie: één regel per klus. Stip in de typekleur, soort werk met het bon- of
+// werkordernummer, datum en monteur eronder en de status rechts.
+function _pompHistRij(attr, kleur, label, doc, sub, status){
+  return '<div class="lf-rij lf-kies pomp-hist-rij" '+attr+' role="button" tabindex="0">'
+    +'<span class="lf-ic" aria-hidden="true"><span class="lf-stip" style="background:'+kleur+'"></span></span>'
+    +'<span class="lf-l">'+esc(label)+(doc ? '<span class="rg-doc">'+esc(doc)+'</span>' : '')+(sub ? '<small>'+sub+'</small>' : '')+'</span>'
+    +'<span class="lf-w">'+status+_LF_CHEV+'</span></div>';
+}
+function _rgStatusPil(kl, lbl){ return '<span class="zp-tag" style="background:'+_kleurTint(kl,'22')+';color:'+_klTekst(kl)+'">'+esc(lbl)+'</span>'; }
+// Opdracht uit de planning: gepland, of afgerond zonder werkbon.
+function _pompOpdrachtRij(o, ops, zonderBon){
+  var st = STATUS_DEF[o.status==='actie_vereist' ? 'actie' : o.status] || { lbl:statusNaam(o.status), kl:'#6b7694' };
+  var viaContract = ops.skIds.indexOf(String(o.skId))>=0 && ops.direct.indexOf(o)<0;
+  var sub = [fmtD(o.datum||''), _prMonteurs(o), zonderBon ? 'zonder werkbon' : '', (viaContract && !zonderBon) ? 'via contract' : ''].filter(Boolean).map(esc).join(' · ');
+  return _pompHistRij('data-opd="'+esc(o.id)+'"', _otVanType(o.type).kleur, opdrachtTypeLabel(o.type) || 'Opdracht', '', sub,
+    (_isSpoed(o) ? '<span class="tag tag-red">'+ICO.zap+'</span>' : '')+_rgStatusPil(st.kl, st.lbl));
+}
+// Klik: werkbon → pdf, werkorder → werkorderscherm, opdracht → opdrachtpaneel.
+function _pompHistBind(root){
+  root.querySelectorAll('.pomp-hist-rij').forEach(function(r){
+    var open = function(){
+      if(r.dataset.wb) _wbOpenPdf(r.dataset.wb, null);
+      else if(r.dataset.wo){ navigateTo('werkorders'); setTimeout(function(){ if(typeof _woOpenDetail==='function') _woOpenDetail(r.dataset.wo); }, 350); }
+      else if(r.dataset.opd && typeof openOpdrachtPanel==='function') openOpdrachtPanel(r.dataset.opd);
+    };
+    r.addEventListener('click', open);
+    r.addEventListener('keydown', function(e){ if(e.target===r && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); open(); } });
+  });
+}
+
+// Werkorders van een pomp (Firestore), als regels voor de lijst Uitgevoerd.
 function _pompWoHistorieVul(pompId){
-  var wrap = document.getElementById('pomp-wo-hist');
-  if(!wrap) return;
-  Promise.all([ laadWerkorderTypenCache(false), laadWerkordersCache(false) ]).then(function(res){
-    var wrap2 = document.getElementById('pomp-wo-hist');
-    if(!wrap2) return;
+  return Promise.all([ laadWerkorderTypenCache(false), laadWerkordersCache(false) ]).then(function(res){
     var typen = res[0]||[];
-    var wos = (res[1]||[]).filter(function(w){ return _woHeeftPomp(w, pompId); });
-    if(!wos.length) return;
-    // Er zijn werkorders: de "nog geen historie"-melding klopt dan niet meer.
-    var leeg = document.getElementById('pomp-hist-leeg');
-    if(leeg) leeg.remove();
-    // Nieuwste bovenaan (op nummer binnen type is niet zinvol over types heen; aanmaakdatum wel).
-    wos.sort(function(a,b){
-      var at = a.aangemaaktOp && a.aangemaaktOp.seconds ? a.aangemaaktOp.seconds : 0;
-      var bt = b.aangemaaktOp && b.aangemaaktOp.seconds ? b.aangemaaktOp.seconds : 0;
-      return bt - at;
-    });
-    var h = '<div style="font-weight:700;font-size:13px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px">';
-    h += '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
-    h += 'Werkorders ('+wos.length+')</div>';
-    h += '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">';
-    wos.forEach(function(w){
+    return (res[1]||[]).filter(function(w){ return _woHeeftPomp(w, pompId); }).map(function(w){
       var type = typen.find(function(t){ return String(t.id)===String(w.typeId); });
       var statusObj = type && Array.isArray(type.statussen) ? type.statussen.find(function(s){ return s.key===w.status; }) : null;
-      var statusNaam = statusObj ? statusObj.naam : (w.status||'\u2014');
-      var afg = _woIsAfgehandeld(w, type);
-      var kl = afg ? '#10b981' : '#4f6ef5';
+      var kl = _woIsAfgehandeld(w, type) ? '#10b981' : '#4f6ef5';
       var datum = '';
-      if(w.aangemaaktOp && w.aangemaaktOp.toDate){ try { datum = fmtD(w.aangemaaktOp.toDate().toISOString().slice(0,10)); } catch(e){} }
-      h += '<div class="card pomp-wo-rij" data-id="'+esc(w.id)+'" style="padding:10px 14px;display:flex;align-items:center;gap:12px;cursor:pointer">';
-      h += '<div style="width:10px;height:10px;border-radius:50%;background:'+kl+';flex-shrink:0"></div>';
-      h += '<div style="flex:1">';
-      h += '<div style="font-weight:600;font-size:13px">'+esc(_woNummerLabel(w))+'<span style="font-weight:400;color:var(--muted);font-size:12px;margin-left:8px">'+esc(w.typeNaam||(type&&type.naam)||'\u2014')+'</span></div>';
-      h += '<div style="font-size:11px;color:var(--muted);margin-top:2px">'+esc(datum||'\u2014')+(w.details?(' \u00b7 '+esc(String(w.details).slice(0,60))):'')+'</div>';
-      h += '</div>';
-      h += '<span class="tag" style="background:'+_kleurTint(kl,'22')+';color:'+_klTekst(kl)+';font-size:11px">'+esc(statusNaam)+'</span>';
-      h += '</div>';
+      if(w.aangemaaktOp && w.aangemaaktOp.toDate){ try { datum = w.aangemaaktOp.toDate().toISOString().slice(0,10); } catch(e){} }
+      var sub = [datum ? fmtD(datum) : '', w.details ? String(w.details).slice(0,60) : ''].filter(Boolean).map(esc).join(' · ');
+      return { datum:datum, html:_pompHistRij('data-wo="'+esc(w.id)+'"', (type && type.kleur) || kl, w.typeNaam || (type && type.naam) || 'Werkorder',
+        _woNummerLabel(w), sub, _rgStatusPil(kl, statusObj ? statusObj.naam : (w.status||'—'))) };
     });
-    h += '</div>';
-    wrap2.innerHTML = h;
-    wrap2.querySelectorAll('.pomp-wo-rij').forEach(function(r){
-      r.addEventListener('click', function(){
-        navigateTo('werkorders');
-        setTimeout(function(){ if(typeof _woOpenDetail==='function') _woOpenDetail(r.dataset.id); }, 350);
-      });
-    });
-  }).catch(function(){});
+  }).catch(function(){ return []; });
 }
 
 function renderPompWerkhistorie(pomp) {
-  // Werkorders en werkbonnen komen uit Firestore en worden asynchroon in hun
-  // placeholder gevuld. Opdrachten uit de planning staan al in het geheugen.
-  setTimeout(function(){ _pompWoHistorieVul(pomp.id); }, 0);
-
-  // Opdrachten die direct aan deze pomp hangen
-  var opdrachtenDirect = (APP.opdrachten||[]).filter(function(o){
-    return o.pompIds && o.pompIds.map(String).indexOf(String(pomp.id)) >= 0;
-  });
-  // Opdrachten via een serviceklant die deze pomp heeft
-  var skMetPomp = (APP.serviceklanten||[]).filter(function(sk){
-    return sk.pompIds && sk.pompIds.map(String).indexOf(String(pomp.id)) >= 0;
-  });
-  var skIds = skMetPomp.map(function(sk){ return String(sk.id); });
-  var opdrachtenViaSk = (APP.opdrachten||[]).filter(function(o){
-    return o.skId && skIds.indexOf(String(o.skId)) >= 0 && opdrachtenDirect.indexOf(o) < 0;
-  });
-  var alleOpdrachten = opdrachtenDirect.concat(opdrachtenViaSk);
-
-  // Splitsen: wat nog moet gebeuren is géén historie. Afgehandelde opdrachten gaan
-  // naar de async-vulling, die ze weglaat zodra er een werkbon voor bestaat (anders
-  // staat dezelfde klus twee keer in de lijst).
-  var AFGEROND = ['afgehandeld','verwerkt'];
-  var gepland    = alleOpdrachten.filter(function(o){ return AFGEROND.indexOf(o.status)<0; });
-  var afgerondOp = alleOpdrachten.filter(function(o){ return AFGEROND.indexOf(o.status)>=0; });
-  setTimeout(function(){ _pompWbHistorieVul(pomp, afgerondOp, skIds); }, 0);
-
+  // Gepland staat al in het geheugen. Uitgevoerd (werkbonnen, werkorders en afgeronde
+  // opdrachten zonder werkbon) wordt asynchroon gevuld, als één lijst, nieuwste eerst.
+  var ops = _prPompOpdrachten(pomp);
+  setTimeout(function(){ _pompWbHistorieVul(pomp, ops.afgerond, ops); }, 0);
   var h = '';
-
-  // ── Gepland (vooruitblik, alleen als er iets openstaat) ──
-  if(gepland.length){
-    gepland.sort(function(a,b){ return (a.datum||'') > (b.datum||'') ? 1 : -1; });
-    var statusKlOp  = {klaargezet:'#6b7694',gereserveerd:'#8b5cf6',ingepland:'#4f6ef5',actie:'#f59e0b',actie_vereist:'#f59e0b'};
-    var statusLblOp = Object.assign(_statusNamen(), { actie_vereist:'Actie vereist' });
-    h += '<div style="border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:18px;background:var(--surface2)">';
-    h += '<div style="font-weight:700;font-size:12px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.5px">';
-    h += '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
-    h += 'Gepland ('+gepland.length+')</div>';
-    h += '<div style="display:flex;flex-direction:column;gap:5px">';
-    gepland.forEach(function(o){
-      var kl  = statusKlOp[o.status]||'#6b7694';
-      var lbl = statusLblOp[o.status]||o.status||'\u2014';
-      var viaTag = (skIds.indexOf(String(o.skId))>=0 && opdrachtenDirect.indexOf(o)<0)
-        ? '<span style="font-size:11px;color:var(--muted);margin-left:4px">via contract</span>' : '';
-      h += '<div style="display:flex;align-items:center;gap:10px;padding:7px 10px;background:var(--surface);border-radius:var(--radius-sm)">';
-      h += '<div style="width:8px;height:8px;border-radius:50%;background:'+(_isSpoed(o)?'#ef4444':kl)+';flex-shrink:0"></div>';
-      h += '<div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:600">'+fmtD(o.datum||'')+'<span style="font-weight:400;color:var(--muted);margin-left:8px">'+esc(o.klantNaam||'\u2014')+'</span>'+viaTag+'</div>';
-      h += '<div style="font-size:11px;color:var(--muted)">'+esc(o.type||'\u2014')+(o.monteurNaam?' \u00b7 '+esc(o.monteurNaam):'')+'</div></div>';
-      h += (_isSpoed(o)?'<span class="tag tag-red" style="font-size:11px;font-weight:700">'+ICO.zap+'</span>':'');
-      h += '<span class="tag" style="background:'+_kleurTint(kl,'22')+';color:'+_klTekst(kl)+';font-size:11px">'+lbl+'</span>';
-      h += '</div>';
-    });
-    h += '</div></div>';
+  if(ops.gepland.length){
+    var gepland = ops.gepland.slice().sort(function(a,b){ return (a.datum||'') > (b.datum||'') ? 1 : -1; });
+    h += _rgGroep('Gepland', _rgTel(gepland.length)) + _zpKaart(gepland.map(function(o){ return _pompOpdrachtRij(o, ops, false); }).join(''));
   }
-
-  // ── Historie: werkorders + werkbonnen (+ afgeronde opdrachten zonder bon) ──
-  h += '<div id="pomp-wo-hist"></div><div id="pomp-wb-hist"></div>';
-  if(!gepland.length && !afgerondOp.length){
-    h += '<div id="pomp-hist-leeg">' + legeStaat(
-      '<svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h5M7 16.5h8"/></svg>',
-      'Nog geen werkhistorie',
-      'Werkbonnen, werkorders en opdrachten die hieraan zijn gekoppeld verschijnen hier automatisch.',
-      null, null
-    ) + '</div>';
-  }
+  h += _rgGroep('Uitgevoerd', '<span class="rg-tel" id="pomp-hist-tel"></span>');
+  h += '<div class="lf-kaart" id="pomp-hist-uitg"><p class="lf-leeg">Werkhistorie laden…</p></div>';
   return h;
 }
 
-// Vult het historie-blok met afgehandelde werkbonnen. Afgeronde opdrachten waarvoor
-// al een werkbon bestaat worden weggelaten \u2014 de werkbon is de afhandeling van die
-// opdracht, dus beide tonen zou dezelfde klus dubbel tellen.
-function _pompWbHistorieVul(pomp, afgerondeOpdrachten, skIds){
-  var wrap = document.getElementById('pomp-wb-hist');
-  if(!wrap) return;
-  fsWerkbonnenVanPomp(pomp.id).then(function(bonnen){
-    var wrap2 = document.getElementById('pomp-wb-hist');
-    if(!wrap2) return;
-    var metBon = {};
-    (bonnen||[]).forEach(function(b){ if(b.planningId) metBon[String(b.planningId)] = 1; });
-    var zonderBon = (afgerondeOpdrachten||[]).filter(function(o){ return !metBon[String(o.id)]; });
-
-    if(!bonnen.length && !zonderBon.length) return;
-    var leeg = document.getElementById('pomp-hist-leeg');
-    if(leeg) leeg.remove();
-
-    var h = '';
-    if(zonderBon.length){
-      zonderBon.sort(function(a,b){ return (b.datum||'') > (a.datum||'') ? 1 : -1; });
-      h += '<div style="font-weight:700;font-size:13px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px">';
-      h += '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
-      h += 'Afgehandelde opdrachten zonder werkbon ('+zonderBon.length+')</div>';
-      h += '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">';
-      zonderBon.forEach(function(o){
-        var kl = o.status==='verwerkt' ? '#64748b' : '#10b981';
-        h += '<div class="card" style="padding:10px 14px;display:flex;align-items:center;gap:12px">';
-        h += '<div style="width:10px;height:10px;border-radius:50%;background:'+kl+';flex-shrink:0"></div>';
-        h += '<div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">'+fmtD(o.datum||'')+'<span style="font-weight:400;color:var(--muted);font-size:12px;margin-left:8px">'+esc(o.klantNaam||'\u2014')+'</span></div>';
-        h += '<div style="font-size:11px;color:var(--muted);margin-top:2px">'+esc(o.type||'\u2014')+(o.monteurNaam?' \u00b7 '+esc(o.monteurNaam):'')+'</div></div>';
-        h += '<span class="tag" style="background:'+_kleurTint(kl,'22')+';color:'+_klTekst(kl)+';font-size:11px">'+(o.status==='verwerkt'?'Verwerkt':'Afgehandeld')+'</span>';
-        h += '</div>';
-      });
-      h += '</div>';
-    }
-    h += '<div id="pomp-wb-acc"></div>';
-    wrap2.innerHTML = h;
-    if(bonnen.length) _wbHistorieAccordion('pomp-wb-acc', bonnen, 'pomp', pomp.id, false);
-  }).catch(function(){
-    var w = document.getElementById('pomp-wb-hist');
-    if(w) w.innerHTML = '<div style="font-size:12px;color:var(--red-t);padding:6px 0">Werkbonnen laden mislukt.</div>';
+// Vult de lijst Uitgevoerd. Afgeronde opdrachten waarvoor al een werkbon bestaat worden
+// weggelaten — de werkbon is de afhandeling van die opdracht, dus beide tonen zou dezelfde
+// klus dubbel tellen.
+function _pompWbHistorieVul(pomp, afgerondeOpdrachten, ops){
+  if(!document.getElementById('pomp-hist-uitg')) return;
+  Promise.all([
+    fsWerkbonnenVanPomp(pomp.id).catch(function(){ return null; }),
+    _pompWoHistorieVul(pomp.id)
+  ]).then(function(res){
+    var wrap = document.getElementById('pomp-hist-uitg');
+    if(!wrap) return;
+    var bonnen = res[0] || [], items = (res[1] || []).slice(), metBon = {};
+    bonnen.forEach(function(b){
+      if(b.planningId) metBon[String(b.planningId)] = 1;
+      var st = STATUS_DEF[b.status] || STATUS_DEF.afgehandeld;
+      var sub = [fmtD(b.datum||''), _prMonteurs(b)].filter(Boolean).map(esc).join(' · ');
+      items.push({ datum:b.datum||'', html:_pompHistRij('data-wb="'+esc(b.id)+'"', _otVanType(b.typeWerk).kleur, opdrachtTypeLabel(b.typeWerk) || 'Werkbon',
+        b.bonnummer || (b.planningId ? 'WB-'+String(b.planningId).slice(-6) : ''), sub, _rgStatusPil(st.kl, st.lbl)) });
+    });
+    (afgerondeOpdrachten||[]).forEach(function(o){
+      if(!metBon[String(o.id)]) items.push({ datum:o.datum||'', html:_pompOpdrachtRij(o, ops, true) });
+    });
+    items.sort(function(a,b){ return (b.datum||'').localeCompare(a.datum||''); });
+    var tel = document.getElementById('pomp-hist-tel'); if(tel) tel.textContent = items.length ? String(items.length) : '';
+    wrap.innerHTML = (items.length ? items.map(function(it){ return it.html; }).join('')
+        : '<p class="lf-leeg">Nog geen uitgevoerd werk. Werkbonnen, werkorders en opdrachten die hieraan zijn gekoppeld verschijnen hier automatisch.</p>')
+      + (res[0] === null ? '<p class="lf-leeg zp-fout">Werkbonnen laden mislukt.</p>' : '');
+    _pompHistBind(wrap);
   });
 }
 
