@@ -11946,12 +11946,12 @@ function renderDashboard() {
 
   // Persoonlijke cijfers
   var jaar = vandaag.slice(0,4);
-  var ouUren = function(st){ return mijnMed ? APP.overuren.filter(function(o){ return String(o.medId)===String(mijnId) && o.status===st && (o.datum||'').startsWith(jaar); }).reduce(function(s,o){ return s+(o.uren||0); },0) : 0; };
+  var ouUren = function(st){ return mijnMed ? APP.overuren.filter(function(o){ return String(o.medId)===String(mijnId) && o.status===st && (o.datum||'').startsWith(jaar); }).reduce(function(s,o){ return s+(parseFloat(o.uren)||0); },0) : 0; };
   var verlofUren = mijnMed ? getVerlofSaldoUren(mijnMed) : 0;
   var mijnVerzuim = mijnMed ? APP.verzuim.filter(function(v){ return String(v.medId)===String(mijnId) && (v.status==='actief'||v.status==='langdurig'); }) : [];
   var persoonlijk = {
     jaar: jaar, verlofUren: verlofUren, verlofDagen: verlofUrenNaarDagen(verlofUren, mijnMed),
-    ouSaldo: Math.round((ouUren('gecompenseerd') - ouUren('uitbetaald')) * 10) / 10,
+    ouSaldo: Math.round((ouUren('gecompenseerd') + ouUren('goedgekeurd') + ouUren('uitbetaald')) * 10) / 10,
     onkosten: mijnMed ? APP.onkosten.filter(function(o){ return String(o.medId)===String(mijnId) && o.status==='goedgekeurd' && (o.datum||'').startsWith(jaar); }).reduce(function(s,o){ return s+(o.bedrag||0); },0) : 0,
     verzuimDagen: mijnVerzuim.length && mijnVerzuim[0].van ? Math.max(1, Math.ceil((now - new Date(mijnVerzuim[0].van+'T00:00:00'))/86400000)) : 0,
     verzuimLang: mijnVerzuim.length && mijnVerzuim[0].status === 'langdurig'
@@ -12472,9 +12472,9 @@ function renderMedewerkers() {
     },
     __ouSaldo: function(m){
       var jr = new Date().getFullYear().toString();
-      var gecomp = APP.overuren.filter(function(o){return String(o.medId)===String(m.id)&&o.status==='gecompenseerd'&&(o.datum||'').startsWith(jr);}).reduce(function(s,o){return s+(o.uren||0);},0);
-      var uitbet = APP.overuren.filter(function(o){return String(o.medId)===String(m.id)&&o.status==='uitbetaald'&&(o.datum||'').startsWith(jr);}).reduce(function(s,o){return s+(o.uren||0);},0);
-      return Math.round((gecomp-uitbet)*10)/10;
+      var tel = ['gecompenseerd','goedgekeurd','uitbetaald'];
+      var som = APP.overuren.filter(function(o){return String(o.medId)===String(m.id)&&tel.indexOf(o.status)>=0&&(o.datum||'').startsWith(jr);}).reduce(function(s,o){return s+(parseFloat(o.uren)||0);},0);
+      return Math.round(som*10)/10;
     },
   });
   lijst = sorteerLijst(lijst, _medSortKey, _medSortDir);
@@ -23601,7 +23601,7 @@ function renderOveruren() {
   el.querySelectorAll('.ou-uitb-btn').forEach(function(b){b.addEventListener('click',function(){
     var o=APP.overuren.find(function(x){return String(x.id)===String(b.dataset.id);}); if(!o) return;
     var m=getMed(o.medId); var naam=m?m.voornaam+' '+m.achternaam:'onbekend';
-    bevestigActie('Uitbetaling bevestigen','Weet je zeker dat je '+_nlUren(o.uren)+' uur overuren van '+esc(naam)+' uitbetaalt? Dit kan niet ongedaan gemaakt worden.',function(){_voerKeuringOveruren(b.dataset.id,'uitbetaald',null);});
+    bevestigActie('Uitbetaling bevestigen',_ouUitbetaalTekst(o, naam),function(){_voerKeuringOveruren(b.dataset.id,'uitbetaald',null);});
   });});
   el.querySelectorAll('.ou-del-btn').forEach(function(b){b.addEventListener('click',function(e){
     e.stopPropagation();
@@ -23721,6 +23721,11 @@ function saveOveruren(id) {
   toast(isNew?'Overuren geregistreerd':'Overuren bijgewerkt','success');
 }
 
+function _ouUitbetaalTekst(o, naam) {
+  return 'Weet je zeker dat je '+_nlUren(o.uren)+' uur overuren van '+esc(naam)+' uitbetaalt? Dit kan niet ongedaan gemaakt worden.'
+    + (o.status === 'gecompenseerd' ? '\n\nDeze uren staan al op het verlofsaldo; ze worden daar weer afgehaald.' : '');
+}
+
 function keurOveruren(id, status) {
   var o = APP.overuren.find(function(x){return String(x.id)===String(id);}); if(!o) return;
   // Vangnet naast de afgeschermde knoppen: goed- of afkeuren mag alleen de ingestelde
@@ -23742,8 +23747,9 @@ function keurOveruren(id, status) {
     return;
   }
 
-  // Goedkeuren = direct compenseren
-  if (status === 'goedgekeurd') status = 'gecompenseerd';
+  // Goedkeuren: compensatie gaat direct naar het verlofsaldo; een uitbetaling blijft 'goedgekeurd'
+  // tot er is uitbetaald (dan komt er niets op het verlofsaldo).
+  if (status === 'goedgekeurd' && o.type !== 'uitbetaling') status = 'gecompenseerd';
 
   _voerKeuringOveruren(id, status, null);
 }
@@ -23771,6 +23777,22 @@ function _voerKeuringOveruren(id, status, reden) {
         'Compensatie overuren '+fmtD(o.datum)+' ('+compUren+' u)', nieuwDagen,
         { uren: compUren, saldoNaUren: nieuwUren });
       toast(compUren+' uur bijgeschreven aan het verlofsaldo van '+med.voornaam, 'success');
+    }
+  }
+
+  // Uitbetalen van uren die al op het verlofsaldo stonden: daar weer afhalen, anders tellen ze dubbel
+  if (status === 'uitbetaald' && o.status === 'gecompenseerd') {
+    var medU = getMed(o.medId);
+    if (medU) {
+      var terugUren = Math.round((parseFloat(o.uren)||0) * 10) / 10;
+      var saldoUren = Math.round((getVerlofSaldoUren(medU) - terugUren) * 10) / 10;
+      var saldoDagen = verlofUrenNaarDagen(saldoUren, medU);
+      medU.verlofSaldoUren = saldoUren;
+      medU.verlofSaldo     = saldoDagen;
+      dbSaveItem('medewerkers', medU.id, medU);
+      slaVerlofMutatie(medU.id, 'correctie', -verlofUrenNaarDagen(terugUren, medU),
+        'Terugboeking compensatie \u2014 overuren '+fmtD(o.datum)+' uitbetaald ('+terugUren+' u)', saldoDagen,
+        { uren: -terugUren, saldoNaUren: saldoUren });
     }
   }
 
@@ -23843,7 +23865,7 @@ function openOverurenPanel(id) {
   var uB=pb.querySelector('#op-uitb'); if(uB) uB.addEventListener('click',function(){
     var o2=APP.overuren.find(function(x){return String(x.id)===String(id);}); if(!o2) return;
     var m2=getMed(o2.medId); var naam2=m2?m2.voornaam+' '+m2.achternaam:'onbekend';
-    bevestigActie('Uitbetaling bevestigen','Weet je zeker dat je '+_nlUren(o2.uren)+' uur overuren van '+esc(naam2)+' uitbetaalt? Dit kan niet ongedaan gemaakt worden.',function(){
+    bevestigActie('Uitbetaling bevestigen',_ouUitbetaalTekst(o2, naam2),function(){
       _voerKeuringOveruren(id,'uitbetaald',null); closePanel();
     });
   });
