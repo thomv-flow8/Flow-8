@@ -1,0 +1,4 @@
+Contact: mailto:info@flow-8.nl
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: nl, en
+Canonical: https://flow-8.nl/.well-known/security.txt

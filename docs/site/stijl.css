@@ -836,3 +836,15 @@ p,li,summary{text-wrap:pretty}
 .band-licht.wit .formulier .knop{background:#0d0f14;color:#fff}
 @media (max-width:900px){.ct-raster{grid-template-columns:1fr;gap:40px}.band-licht.wit .formulier{padding:22px}}
 @media (max-width:900px){.ct-raster .formulier{order:-1}}
+.vr-meer{margin-top:22px}
+/* Over Flow 8 */
+.wa-meer{margin-top:18px}
+.ov-bedrijf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.ov-bedrijf .sectie-kop{margin-bottom:0}
+.ov-gegevens{display:grid;grid-template-columns:auto 1fr;gap:0 32px;padding:12px 32px;border-radius:20px;background:#fff;border:1px solid #e2e5eb}
+.ov-gegevens dt,.ov-gegevens dd{padding:16px 0;border-top:1px solid #e2e5eb}
+.ov-gegevens dt:first-of-type,.ov-gegevens dd:first-of-type{border-top:0}
+.ov-gegevens dt{font:400 12px/1.6 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#6d7384;padding-top:19px}
+.ov-gegevens dd{color:#0d0f14;font-size:16px}
+.ov-gegevens a{color:#2f4bc8}
+@media (max-width:900px){.ov-bedrijf{grid-template-columns:1fr;gap:28px}.ov-gegevens{padding:6px 22px}}

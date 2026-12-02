@@ -1,0 +1,22 @@
+# Flow 8
+
+> Flow 8 is field service management voor installatie- en servicebedrijven in Nederland: planning met route, digitale werkbonnen op de telefoon, werkorders voor de werkplaats, klanten en onderhoudscontracten, en teamadministratie (verlof, overuren, onkosten, storingsdienst). Gebouwd door iemand uit de branche; gegevens staan in de EU.
+
+## Product
+- [Productoverzicht](https://flow-8.nl/product/): de vijf onderdelen op een rij
+- [Planning](https://flow-8.nl/product/planning/): per monteur plannen, route en reistijd, kaartoverzicht, dashboard
+- [Werkbonnen](https://flow-8.nl/product/werkbonnen/): werkbon op de telefoon met checklist, uren, materialen, handtekening en pdf
+- [Werkplaats](https://flow-8.nl/product/werkplaats/): werkorders met eigen fasen, meetwaarden en logboek
+- [Klanten en service](https://flow-8.nl/product/klanten/): debiteuren, contracten, onderhoud, register en klantmails
+- [Team](https://flow-8.nl/product/team/): verlof, overuren, onkosten, storingsdienst en rapportage
+
+## Prijs en overstap
+- [Prijzen](https://flow-8.nl/prijzen/): € 9 per gebruiker per maand, plus € 15 werkbonlicentie per monteur; eerste 3 maanden gratis
+- [Overstappen](https://flow-8.nl/overstappen/): in twee weken live, gegevens via Excel-import
+- [Veelgestelde vragen](https://flow-8.nl/vragen/)
+
+## Over
+- [Over Flow 8](https://flow-8.nl/over/): gebouwd vanuit de installatiebranche, bedrijfsgegevens
+
+## Contact
+- [Demo aanvragen](https://flow-8.nl/contact/) · info@flow-8.nl · 06 – 28 70 24 22

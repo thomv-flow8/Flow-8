@@ -74,8 +74,9 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
   # browser de aanvraag — stil, met alleen een melding in de console.
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://europe-west1-flow8-715de.cloudfunctions.net; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 
-  # Pas aanzetten als https op Cloud86 bewezen werkt — browsers onthouden dit een jaar:
-  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # https draait sinds november 2026 stabiel op Cloud86 (besluit Thomas 02-12-2026). Browsers onthouden
+  # dit een jaar. Zonder includeSubDomains, zodat andere subdomeinen er niet onder vallen.
+  Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
 # ── Caching ──
@@ -194,6 +195,15 @@ try {
     schrijf(rel, rel.endsWith('.html') ? Buffer.from(metVersie(rel, html(rel))) : inhoud);
   }
   schrijf('.htaccess', Buffer.from(HTACCESS));
+
+  // ── sitemap.xml ── elke pagina behalve noindex; geen lastmod, zodat de uitvoer niet bij elke bouw verandert.
+  const SITE_URL = 'https://flow-8.nl/';
+  const urls = lijst.filter(f => f.endsWith('.html'))
+    .filter(f => !/<meta name="robots" content="[^"]*noindex/.test(fs.readFileSync(path.join(BRON, f), 'utf8')))
+    .map(f => SITE_URL + f.replace(/index\.html$/, ''))
+    .sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
+  schrijf('sitemap.xml', Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + urls.map(u => '  <url><loc>' + u + '</loc></url>').join('\n') + '\n</urlset>\n'));
 
   if (ALLEEN_CONTROLE) {
     if (gewijzigd === 0) { console.log('✓ docs/site is bij'); process.exit(0); }

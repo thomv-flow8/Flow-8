@@ -8,6 +8,8 @@
 <meta property="og:description" content="Plan opdrachten per monteur in een lijst-, week- of dagweergave. Flow 8 rekent de route en reistijd uit en toont alle klanten en routes op één kaart.">
 <meta property="og:url" content="https://flow-8.nl/product/planning/">
 <link rel="canonical" href="https://flow-8.nl/product/planning/">
+<link rel="preload" as="image" href="{{w}}beeld/thema/planning-week.webp" media="(min-width:701px)" fetchpriority="high">
+<link rel="preload" as="image" href="{{w}}beeld/thema/planning-week-m.webp" media="(max-width:700px)" fetchpriority="high">
 </head>
 <body>
 <!-- deel:bovenin -->
@@ -25,7 +27,7 @@
     <div class="gloed" aria-hidden="true"></div>
     <div class="wrap breed">
       <figure class="tp-scherm toon">
-        <picture><source media="(max-width:700px)" srcset="{{w}}beeld/thema/planning-week-m.webp"><img src="{{w}}beeld/thema/planning-week.webp" width="2400" height="1500" alt="De weekplanning in Flow 8: per monteur een rij met de opdrachten van maandag tot en met vrijdag, elk met tijd, klant, soort werk en status." loading="eager"></picture>
+        <picture><source media="(max-width:700px)" srcset="{{w}}beeld/thema/planning-week-m.webp"><img src="{{w}}beeld/thema/planning-week.webp" width="2400" height="1500" alt="De weekplanning in Flow 8: per monteur een rij met de opdrachten van maandag tot en met vrijdag, elk met tijd, klant, soort werk en status." loading="eager" fetchpriority="high"></picture>
         <figcaption>De weekweergave · voorbeeldgegevens</figcaption>
       </figure>
       <ul class="tp-feiten toon">
@@ -69,7 +71,7 @@
         </ul>
       </div>
       <figure class="tp-scherm toon">
-        <picture><source media="(max-width:700px)" srcset="{{w}}beeld/thema/kaart-m.webp"><img src="{{w}}beeld/thema/kaart.webp" width="2400" height="1500" alt="Het kaartoverzicht: de routes van vier monteurs in eigen kleuren en de serviceklanten als spelden rond Utrecht en de Betuwe." loading="lazy"></picture>
+        <picture><source media="(max-width:700px)" srcset="{{w}}beeld/thema/kaart-m.webp"><img src="{{w}}beeld/thema/kaart.webp" width="2200" height="1375" alt="Het kaartoverzicht: de routes van vier monteurs in eigen kleuren en de serviceklanten als spelden rond Utrecht en de Betuwe." loading="lazy"></picture>
       </figure>
     </div>
   </section>
