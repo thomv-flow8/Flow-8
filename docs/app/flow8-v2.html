@@ -813,8 +813,7 @@ button.lf-rij.wo-pompdoc{width:100%;border:0;border-bottom:1px solid var(--borde
 .obj-kop .rg-wis{width:38px;height:38px;padding:0;border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center}
 .lf-rij.rg-zonder{grid-template-columns:minmax(0,1fr) auto;min-height:50px}
 .lf-rij.rg-zonder > .lf-ic{display:none}
-.rg-kenm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
-.rg-kenm > .lf-rij:nth-last-child(2){border-bottom:0}
+.rg-kenm-paar .lf-kaart{flex:1 0 auto}
 .lf-l small.rg-mono{font-family:'Space Mono',monospace}
 .rg-doc{font:700 11px 'Space Mono',monospace;color:var(--accent-t);margin-left:8px}
 .lf-ic.rg-pos{font:700 10.5px 'Space Mono',monospace;letter-spacing:-.03em;color:var(--accent-t);overflow:hidden}
@@ -827,8 +826,8 @@ button.lf-rij.wo-pompdoc{width:100%;border:0;border-bottom:1px solid var(--borde
 .rg-doc-kop{font-weight:600;font-size:14px;margin-bottom:10px}
 .rg-clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:160px;max-width:280px}
 @media(max-width:720px){
-  .rg-paar,.rg-kenm{grid-template-columns:minmax(0,1fr)}
-  .rg-kenm > .lf-rij:nth-last-child(2){border-bottom:1px solid var(--border)}
+  .rg-paar{grid-template-columns:minmax(0,1fr)}
+  .rg-kenm-paar{row-gap:10px}
 }
 /* Checklists in de werkbon */
 .cl-kaart + .cl-kaart{margin-top:8px}
@@ -29242,14 +29241,19 @@ function renderPompTechnisch(pomp, klantNm, kanSchrijven) {
   // Type en besturing staan al hierboven.
   var velden = getRegisterVelden().filter(function(v){ return v.bron !== 'type' && v.bron !== 'besturing'; });
   if(velden.length){
-    var gevuld = 0, kenm = '';
+    var gevuld = 0, rijen = [];
     velden.forEach(function(v){
       var w = registerVeldWaarde(pomp, v), toon = null;
       if(v.type === 'janee'){ toon = w ? 'Ja' : 'Nee'; gevuld++; }
       else if(w !== '' && w != null){ toon = registerGetalTekst(w, v) + (v.eenheid ? ' '+v.eenheid : ''); gevuld++; }
-      kenm += lfRij('', esc(v.label), toon == null ? _rgLeeg('Niet ingevuld') : esc(toon), {cls:'rg-zonder'});
+      rijen.push(lfRij('', esc(v.label), toon == null ? _rgLeeg('Niet ingevuld') : esc(toon), {cls:'rg-zonder'}));
     });
-    h += _rgGroep('Kenmerken', '<span class="rg-tel">'+gevuld+' van '+velden.length+' ingevuld</span>') + '<div class="lf-kaart rg-kenm">'+kenm+'</div>';
+    // Twee losse kaarten naast elkaar (eerste helft links, rest rechts), zoals Pomp | Klant hierboven:
+    // zo loopt een waarde links niet meer tegen het label rechts aan.
+    var helft = Math.ceil(rijen.length / 2);
+    h += _rgGroep('Kenmerken', '<span class="rg-tel">'+gevuld+' van '+velden.length+' ingevuld</span>')
+      + '<div class="rg-paar rg-kenm-paar"><div class="rg-kol">'+_zpKaart(rijen.slice(0, helft).join(''))+'</div>'
+      + (rijen.length > 1 ? '<div class="rg-kol">'+_zpKaart(rijen.slice(helft).join(''))+'</div>' : '') + '</div>';
   }
 
   // Registratie | Meer (snel naar de andere tabbladen)
