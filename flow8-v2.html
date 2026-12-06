@@ -300,6 +300,7 @@ button.lf-rij{border:0;border-bottom:1px solid var(--border);background:none;fon
 .lf-mt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lf-op-plan{display:grid;grid-template-columns:minmax(0,1fr)}
 .lf-op-mont{padding-bottom:12px}
+.op-mont-warn{margin:-4px 0 6px 48px;font-size:12px;font-weight:600;color:var(--orange-t)}
 .lf-op-wanneer > .lf-rij:first-child,.lf-op-wanneer > .lf-kies:first-child{border-top:1px solid var(--border)}
 .lf-op-ts{display:flex;gap:8px;padding:0 0 10px}
 .lf-op-ts > span{align-items:center;gap:8px}
@@ -21912,6 +21913,13 @@ function _opContactOpties(cts, huidigeNaam){
   return h;
 }
 
+// De gekozen monteurs in het opdrachtformulier (Monteur 1 en 2), zonder lege en dubbele.
+function _opGekozenMonteurs(){
+  var uit = [];
+  ['op-mont-1','op-mont-2'].forEach(function(selId){ var sel = document.getElementById(selId); if(sel && sel.value && uit.indexOf(sel.value) < 0) uit.push(sel.value); });
+  return uit;
+}
+
 function openOpdrachtModal(id, prefill) {
   if(_licAlleenLezen()){ toast(_LIC_GESTOPT_TEKST, 'error'); return; }   // abonnement gestopt: bekijken kan via het paneel
   var isNew = !id;
@@ -22007,21 +22015,21 @@ function openOpdrachtModal(id, prefill) {
   // ── Planning: monteurs links, het tijdstip rechts ──
   var _planRollenModal = APP.planningRollen || ['monteur','extern'];
   var _opDatum = o.datum || vandaagISO();
-  var monteurGrid = '<div id="op-monteur-lijst" class="lf-mt-raster">';
-  APP.medewerkers.filter(function(m){ return m.status !== 'inactief' && _planRollenModal.indexOf(m.rol) >= 0 && (_isPlanbaar(m) || huidigeMonteurs.indexOf(String(m.id)) >= 0); }).forEach(function(m){
-    var isChecked = huidigeMonteurs.indexOf(String(m.id)) >= 0;
-    var verlofWaarschuwing = checkVerlofBeschikbaar(m.id, _opDatum, o.tijdVan || null);
-    var opVerzuim = !!verzuimOpDag(m.id, _opDatum);
-    var waarschuwing = verlofWaarschuwing || (opVerzuim ? '<svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg> Ziek' : '');
-    var kl = medKleur(m);
-    monteurGrid += '<button type="button" class="op-mont-btn lf-mt'+(isChecked?' aan':'')+(waarschuwing?' let':'')+'" data-id="'+m.id+'" data-kl="'+kl+'" style="--k:'+kl+'" aria-pressed="'+isChecked+'">'
-      + '<span class="lf-mt-av" style="background:'+kl+';color:'+_tekstOpKleur(kl)+'">'+esc(initials(m))+'</span>'
-      + '<span class="lf-mt-n"><span>'+esc(m.voornaam+' '+m.achternaam)+'</span><span class="mont-warn"'+(waarschuwing?'':' style="display:none"')+'>'+(waarschuwing||'')+'</span></span>'
-      + '<input type="hidden" class="op-mont-cb" data-id="'+m.id+'" data-checked="'+(isChecked?'1':'0')+'" value="'+(isChecked?m.id:'')+'"></button>';
-  });
-  monteurGrid += '</div>' + (monteurGrid.indexOf('op-mont-btn') < 0
-    ? '<p class="lf-leeg">Geen monteurs om te kiezen. Alleen monteurs met een werkbonlicentie kunnen worden ingepland.</p>'
-    : '<div id="op-monteur-hint" class="lf-hint" style="margin-top:8px">Kies maximaal 2 monteurs</div>');
+  // Twee keuzevelden (ook bij 20+ monteurs kort). De waarschuwing (verlof, ziek, bezet) staat achter
+  // de naam in de lijst en onder het veld; _opMontWaarschuw werkt hem bij als datum of tijd verandert.
+  var _opMontKeus = APP.medewerkers.filter(function(m){ return m.status !== 'inactief' && _planRollenModal.indexOf(m.rol) >= 0 && (_isPlanbaar(m) || huidigeMonteurs.indexOf(String(m.id)) >= 0); })
+    .sort(function(a,b){ return (a.voornaam+' '+a.achternaam).localeCompare(b.voornaam+' '+b.achternaam); });
+  var _opMontOpts = function(leeg, gekozen){
+    return '<option value="">'+leeg+'</option>' + _opMontKeus.map(function(m){
+      return '<option value="'+esc(String(m.id))+'"'+(String(gekozen||'')===String(m.id)?' selected':'')+'>'+esc(m.voornaam+' '+m.achternaam)+'</option>';
+    }).join('');
+  };
+  var monteurGrid = _opMontKeus.length
+    ? lfKies(ICO.user, 'Monteur 1', '<select class="input" id="op-mont-1">'+_opMontOpts('Kies monteur', huidigeMonteurs[0])+'</select>', {titel:'Monteur 1'})
+      + '<div class="op-mont-warn" id="op-mont-1-warn" hidden></div>'
+      + lfKies(ICO.user, 'Monteur 2', '<select class="input" id="op-mont-2">'+_opMontOpts('Geen tweede monteur', huidigeMonteurs[1])+'</select>', {titel:'Monteur 2'})
+      + '<div class="op-mont-warn" id="op-mont-2-warn" hidden></div>'
+    : '<p class="lf-leeg">Geen monteurs om te kiezen. Alleen monteurs met een werkbonlicentie kunnen worden ingepland.</p>';
   var _tsType = o.pinTijd ? 'vast' : (o.blokVan && o.blokTot) ? 'blok' : 'vrij';
   var _tsRadio = function(w, t, id2){ return '<label><input type="radio" name="op-ts" value="'+w+'" id="'+id2+'"'+(_tsType===w?' checked':'')+'><span>'+t+'</span></label>'; };
   var wanneer = lfRij(ICO.kalender, 'Datum', '<input class="lf-veld" type="date" id="op-datum" value="'+esc(o.datum || vandaagISO())+'" required>', {verplicht:true, voor:'op-datum'});
@@ -22033,7 +22041,7 @@ function openOpdrachtModal(id, prefill) {
   wanneer += '<div class="lf-op-ts"><span id="op-ts-blok-velden" style="display:'+(_tsType==='blok'?'flex':'none')+'"><span class="lf-hint">Tussen</span><select class="lf-veld" id="op-blok-van">'+tijdOpts(o.blokVan||'08:00')+'</select><span class="lf-hint">en</span><select class="lf-veld" id="op-blok-tot">'+tijdOpts(o.blokTot||'12:00')+'</select></span>'
     + '<span id="op-ts-vast-veld" style="display:'+(_tsType==='vast'?'inline-flex':'none')+'"><span class="lf-hint">Precies om</span><select class="lf-veld" id="op-pin-tijd">'+tijdOpts(o.pinTijd||'09:00')+'</select></span></div>';
   b += '<input type="hidden" id="op-tot" value="'+esc(o.tijdTot||'')+'">';
-  b += '<div class="lf-groep">Planning</div><div class="lf-blok-kaart lf-op-plan"><div class="lf-op-mont"><div class="lf-sub-l" style="border-top:0">Monteurs · max. 2</div>'+monteurGrid+'</div><div class="lf-op-wanneer">'+wanneer+'</div></div>';
+  b += '<div class="lf-groep">Planning</div><div class="lf-blok-kaart lf-op-plan"><div class="lf-op-mont"><div class="lf-sub-l" style="border-top:0">Monteurs</div>'+monteurGrid+'</div><div class="lf-op-wanneer">'+wanneer+'</div></div>';
 
   // ── Werk ──
   b += '<div class="lf-groep">Werk</div><div class="lf-blok-kaart">';
@@ -22434,31 +22442,34 @@ function openOpdrachtModal(id, prefill) {
     var datum = (document.getElementById('op-datum') || {}).value || '';
     var van = (document.getElementById('op-van') || {}).value || null;
     var vak = _opVak({ tijdVan:van, tijdTot:(document.getElementById('op-tot') || {}).value || '', duurUren:parseFloat((document.getElementById('op-duur') || {}).value) || null });
-    document.querySelectorAll('.op-mont-btn').forEach(function(btn){
-      var medId = btn.dataset.id;
-      var w = checkVerlofBeschikbaar(medId, datum, van) || (verzuimOpDag(medId, datum) ? '<svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg> Ziek' : '');
-      if(!w && vak){ var bz = _medOverlap(medId, datum, vak, id); if(bz.length) w = ICO.clock+' Bezet '+_vakTekst(_opVak(bz[0])); }
-      btn.classList.toggle('let', !!w);
-      var wd = btn.querySelector('.mont-warn'); if(wd){ wd.innerHTML = w || ''; wd.style.display = w ? '' : 'none'; }
+    ['op-mont-1','op-mont-2'].forEach(function(selId){
+      var sel = document.getElementById(selId); if(!sel) return;
+      [].forEach.call(sel.options, function(opt){
+        if(!opt.value) return;
+        if(!opt.dataset.naam) opt.dataset.naam = opt.textContent;
+        var medId = opt.value;
+        var w = checkVerlofBeschikbaar(medId, datum, van) || (verzuimOpDag(medId, datum) ? 'Ziek' : '');
+        if(!w && vak){ var bz = _medOverlap(medId, datum, vak, id); if(bz.length) w = 'Bezet '+_vakTekst(_opVak(bz[0])); }
+        w = String(w || '').replace(/<[^>]*>/g, '').trim();
+        opt.dataset.let = w;
+        opt.textContent = opt.dataset.naam + (w ? ' · '+w : '');
+      });
+      var gek = sel.options[sel.selectedIndex], wEl = document.getElementById(selId+'-warn');
+      if(wEl){ var wt = gek && gek.value ? gek.dataset.let : ''; wEl.textContent = wt ? 'Let op: '+wt : ''; wEl.hidden = !wt; }
+      lfKiesTekst(sel);
     });
   }
   var datumSel = document.getElementById('op-datum');
   if(datumSel) datumSel.addEventListener('change', _opMontWaarschuw);
 
-  // Monteur grid knoppen toggle
-  document.querySelectorAll('.op-mont-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var hiddenInp = btn.querySelector('.op-mont-cb');
-      var isSelected = hiddenInp.dataset.checked === '1';
-      var geselecteerd = Array.from(document.querySelectorAll('.op-mont-btn')).filter(function(b){ return b.querySelector('.op-mont-cb').dataset.checked === '1'; });
-      if(!isSelected && geselecteerd.length >= 2) { toast('Maximaal 2 monteurs selecteerbaar','warning'); return; }
-      isSelected = !isSelected;
-      hiddenInp.dataset.checked = isSelected ? '1' : '0';
-      hiddenInp.value = isSelected ? btn.dataset.id : '';
-      btn.classList.toggle('aan', isSelected);
-      btn.setAttribute('aria-pressed', isSelected);
-    });
-  });
+  // Monteur 1 en 2: niet twee keer dezelfde (kies je dezelfde, dan wordt het andere veld leeg)
+  function _opMontUniek(e){
+    var s1 = document.getElementById('op-mont-1'), s2 = document.getElementById('op-mont-2'); if(!s1 || !s2) return;
+    if(s1.value && s1.value === s2.value){ (e && e.target === s1 ? s2 : s1).value = ''; }
+    _opMontWaarschuw();
+  }
+  ['op-mont-1','op-mont-2'].forEach(function(selId){ var sel = document.getElementById(selId); if(sel) sel.addEventListener('change', _opMontUniek); });
+  _opMontUniek();
   _opMontWaarschuw();
 
   // + Locatie knop: snel een nieuwe locatie aanmaken en selecteren
@@ -22635,7 +22646,7 @@ function saveOpdracht(id) {
   // Geen monteur geselecteerd — niet blokkeren, alleen bevestigen. Alleen bij nieuwe
   // opdrachten; bij bewerken kan de toewijzing bewust zijn weggehaald.
   function _checkMonteurDaarnaOpslaan() {
-    var aantalMonteurs = document.querySelectorAll('.op-mont-cb[data-checked="1"]').length;
+    var aantalMonteurs = _opGekozenMonteurs().length;
     if(aantalMonteurs === 0 && !id) {
       bevestigActie(
         'Geen monteur geselecteerd',
@@ -22680,7 +22691,7 @@ function _doSaveOpdracht(id, datum, type) {
 
   var isNew    = !id;
   var bestaand = o2;
-  var monteurIds = Array.from(document.querySelectorAll('.op-mont-cb')).filter(function(inp){ return inp.dataset.checked === '1'; }).map(function(inp){return inp.dataset.id;}).filter(Boolean);
+  var monteurIds = _opGekozenMonteurs();
   var monteurId  = monteurIds[0] || null;
   // Wie er nieuw op komt, moet een werkbonlicentie hebben (wie er al op stond, mag blijven)
   var _oudeM = Array.isArray(o2.monteurIds) ? o2.monteurIds.map(String) : (o2.monteurId ? [String(o2.monteurId)] : []);
