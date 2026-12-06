@@ -228,7 +228,7 @@ button.lf-rij{border:0;border-bottom:1px solid var(--border);background:none;fon
 .lf-seg button{border:0;background:none;color:var(--muted);font:600 14px 'Instrument Sans',sans-serif;padding:9px;border-radius:var(--radius-pill);cursor:pointer}
 .lf-seg button.aan{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .lf-bedrag{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;padding:16px 0 14px;border-bottom:1px solid var(--border)}
-.lf-bedrag span{font:700 26px 'Space Mono',monospace;color:var(--muted)}
+.lf-bedrag > span{font:600 28px 'Instrument Sans',sans-serif;color:var(--muted)}
 .lf .lf-bedrag input{font:700 40px 'Space Mono',monospace!important;color:var(--text);background:none;border:0;width:170px;outline:none;-moz-appearance:textfield;padding:0}
 .lf .lf-bedrag input::placeholder{color:var(--muted2)}
 .lf-bedrag small{flex-basis:100%;text-align:center;font-size:12px;color:var(--muted)}
@@ -238,6 +238,8 @@ button.lf-rij{border:0;border-bottom:1px solid var(--border);background:none;fon
 .lf-bon img{width:100%;height:100%;object-fit:cover;cursor:pointer;display:block}
 .lf-bon-x{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .lf-bon-plus{width:72px;height:88px;border-radius:var(--radius);border:1.5px dashed var(--border);background:var(--surface2);color:var(--muted);display:grid;place-content:center;justify-items:center;gap:4px;font-size:12px;font-weight:600;cursor:pointer}
+.vl-saldo-na{display:block;margin-top:2px;font-weight:500;opacity:.85}
+.vl-saldo-na.neg{color:var(--red-t);opacity:1}
 .lf-samen{margin:12px 0 2px;padding:12px 14px;border-radius:var(--radius);background:rgba(79,110,245,.1);color:var(--accent-t);font-size:13.5px;font-weight:600;line-height:1.45}
 .lf-samen:empty{display:none}
 .lf-pk-achter{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
@@ -397,8 +399,8 @@ button.lf-rij{border:0;border-bottom:1px solid var(--border);background:none;fon
   .modal.modal-lf-groot{width:min(960px,95vw)}
   .modal.modal-lf-groot.modal-lf-breed{width:min(1200px,95vw)}
   .modal-lf-groot .lf-twee{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
-  .modal-lf-groot .lf-drie{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}
-  .modal-lf-groot .lf-sub-kaart .lf-drie > *{border-top:0}
+  .modal-lf-groot .lf-drie{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .modal-lf-groot .lf-sub-kaart .lf-drie > :nth-child(2){border-top:0}
   .modal-lf .lf-tekst{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);min-height:38px;box-sizing:border-box;padding:8px 13px;text-align:left;font-size:14px;max-width:240px}
   .modal-lf .lf-tekst:focus{border-color:var(--accent)}
   .modal-lf .lf-rij:has(> .lf-w > input.lf-veld[type="date"]){grid-template-columns:36px 132px minmax(0,1fr)}
@@ -634,6 +636,7 @@ button.lf-rij.wo-pompdoc{width:100%;border:0;border-bottom:1px solid var(--borde
 .lf-zoek-res{max-height:260px;overflow:auto;border-bottom:1px solid var(--border)}
 .lf-zoek-res .lf-art:last-child{border-bottom:0}
 .lf-gevonden{display:flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:12.5px;font-weight:600;color:var(--green-t)}
+.lf-gevonden[hidden]{display:none}
 .lf-verwijder{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;min-height:48px;border-radius:var(--radius-pill);border:1px solid rgba(239,68,68,.35);background:none;color:var(--red-t);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .lf-verwijder svg{width:18px;height:18px}
 .lf-av.klein{width:36px;height:36px;font-size:12px}
@@ -16720,7 +16723,7 @@ function openVerlofModal(voorMedId, bestaandId){
   b+=lfKies(ICO.zon,'Type',fsel('vl-type',[['Vakantie','Vakantie'],['Bijzonder verlof','Bijzonder verlof'],['Onbetaald verlof','Onbetaald verlof'],['ATV','ATV']],(_vBest&&_vBest.type)||'Vakantie'),{verplicht:true,titel:'Type verlof'});
   b+=lfRij(ICO.kalender,'Startdatum','<input class="lf-veld" type="date" id="vl-van" value="'+esc((_vBest&&_vBest.van)||'')+'" required>',{verplicht:true,voor:'vl-van'});
   b+=lfRij(ICO.kalender,'Einddatum','<input class="lf-veld" type="date" id="vl-tot" value="'+esc((_vBest&&_vBest.tot)||'')+'" required>',{verplicht:true,voor:'vl-tot'});
-  b+=lfRij(ICO.clock,'Hele dag',lfSchakel('vl-hele-dag',!(_vBest&&_vBest.gedeeltelijk)),{voor:'vl-hele-dag',sub:'Uit voor een deel van één dag'});
+  b+=lfRij(ICO.clock,'Hele dag',lfSchakel('vl-hele-dag',!(_vBest&&_vBest.gedeeltelijk)),{voor:'vl-hele-dag',sub:'Zet uit voor een paar uur vrij'});
   // Tijdstip velden (voor gedeeltelijk verlof)
   b+='<div id="vl-tijd-blok" style="display:'+((_vBest&&_vBest.gedeeltelijk)?'block':'none')+'">';
   b+=lfKies('','Van','<select class="input" id="vl-tijd-van">'+tijdOpts((_vBest&&_vBest.tijdVan)||'08:00')+'</select>',{titel:'Van'});
@@ -16774,7 +16777,20 @@ function openVerlofModal(voorMedId, bestaandId){
       var _saldoDagen = verlofUrenNaarDagen(_uren, _med);
       prev.textContent = _wd + ' werkdag' + (_wd!==1?'en':'') + ' · ' + _uren + ' uur (= ' + _saldoDagen + ' saldodag' + (_saldoDagen!==1?'en':'') + ')';
     }
+    // Wat er overblijft (niet bij een al goedgekeurde aanvraag: die is al van het saldo af)
+    if(_med && !(_vBest && _vBest.status === 'goedgekeurd')){
+      var _rest = Math.round((getVerlofSaldoUren(_med) - (parseFloat(_uren)||0)) * 10) / 10;
+      var _na = document.createElement('small');
+      _na.className = 'vl-saldo-na' + (_rest < 0 ? ' neg' : '');
+      _na.textContent = 'Saldo daarna: ' + _hrGetal(_rest) + ' uur';
+      prev.appendChild(_na);
+    }
   }
+  // Eén dag vrij komt het vaakst voor: de einddatum neemt de startdatum over zolang die leeg of eerder is
+  document.getElementById('vl-van').addEventListener('change', function(){
+    var t = document.getElementById('vl-tot'), v = this.value;
+    if(v && (!t.value || t.value < v)){ t.value = v; t.dispatchEvent(new Event('input', {bubbles:true})); }
+  });
   document.getElementById('vl-van').addEventListener('change', updateTijdBlok);
   document.getElementById('vl-tot').addEventListener('change', updateTijdBlok);
   document.getElementById('vl-hele-dag').addEventListener('change', updateTijdBlok);
@@ -22003,7 +22019,9 @@ function openOpdrachtModal(id, prefill) {
       + '<span class="lf-mt-n"><span>'+esc(m.voornaam+' '+m.achternaam)+'</span><span class="mont-warn"'+(waarschuwing?'':' style="display:none"')+'>'+(waarschuwing||'')+'</span></span>'
       + '<input type="hidden" class="op-mont-cb" data-id="'+m.id+'" data-checked="'+(isChecked?'1':'0')+'" value="'+(isChecked?m.id:'')+'"></button>';
   });
-  monteurGrid += '</div><div id="op-monteur-hint" class="lf-hint" style="margin-top:8px">Kies maximaal 2 monteurs</div>';
+  monteurGrid += '</div>' + (monteurGrid.indexOf('op-mont-btn') < 0
+    ? '<p class="lf-leeg">Geen monteurs om te kiezen. Alleen monteurs met een werkbonlicentie kunnen worden ingepland.</p>'
+    : '<div id="op-monteur-hint" class="lf-hint" style="margin-top:8px">Kies maximaal 2 monteurs</div>');
   var _tsType = o.pinTijd ? 'vast' : (o.blokVan && o.blokTot) ? 'blok' : 'vrij';
   var _tsRadio = function(w, t, id2){ return '<label><input type="radio" name="op-ts" value="'+w+'" id="'+id2+'"'+(_tsType===w?' checked':'')+'><span>'+t+'</span></label>'; };
   var wanneer = lfRij(ICO.kalender, 'Datum', '<input class="lf-veld" type="date" id="op-datum" value="'+esc(o.datum || vandaagISO())+'" required>', {verplicht:true, voor:'op-datum'});
@@ -23664,10 +23682,11 @@ function openOverurenModal(id, prefill) {
   b += lfRij(ICO.clock, 'Aantal uren', '<span class="lf-stap"><button type="button" data-lf-stap="-0.5" aria-label="Half uur minder">'+_LF_MIN+'</button><input type="number" inputmode="decimal" id="ou-uren" value="'+(o.uren||'')+'" min="0.5" max="24" step="0.5" placeholder="0" required><button type="button" data-lf-stap="0.5" aria-label="Half uur meer">'+_LF_PLUS+'</button></span>', {verplicht:true, voor:'ou-uren'});
   b += lfRij(ICO.refresh, 'Verrekenen als', '<input type="hidden" id="ou-type" value="'+ouType+'"><span class="lf-seg" role="radiogroup" aria-label="Verrekenen als" data-lf-seg="ou-type">'+segKnop('compensatie','Tijd voor tijd')+segKnop('uitbetaling','Uitbetaling')+'</span>', {blok:true});
   b += lfKies(ICO.clipboard, 'Opdracht', '<select class="input" id="ou-opdracht">'+_lfOpdrachtOpties(ouMedId, o.opdrachtId)+'</select>');
-  b += lfRij(ICO.edit, 'Omschrijving', '<input class="lf-tekst" type="text" id="ou-omschr" value="'+esc(o.omschrijving||'')+'" placeholder="Bijv. avondstoring">', {voor:'ou-omschr'});
-  b += lfRij(ICO.edit, 'Notitie', '<textarea class="lf-notitie" id="ou-notitie" rows="1" placeholder="Optioneel">'+esc(o.notitie||'')+'</textarea>', {blok:true, voor:'ou-notitie'});
+  b += lfRij(ICO.edit, 'Omschrijving', '<textarea class="lf-notitie" id="ou-omschr" rows="1" placeholder="Bijv. avondstoring bij een klant">'+esc(o.omschrijving||'')+'</textarea>', {blok:true, voor:'ou-omschr', sub:'Wat heb je gedaan?'});
+  b += lfRij(ICO.info, 'Notitie', '<textarea class="lf-notitie" id="ou-notitie" rows="1" placeholder="Optioneel">'+esc(o.notitie||'')+'</textarea>', {blok:true, voor:'ou-notitie', sub:'Extra uitleg voor wie de aanvraag beoordeelt'});
 
   lfOpen(isNew?'Overuren registreren':'Overuren bewerken', b, isNew?'Indienen':'Opslaan', 'ou-modal-save');
+  bindAutoGrow(document.getElementById('ou-omschr'));
   bindAutoGrow(document.getElementById('ou-notitie'));
   document.getElementById('ou-modal-save').addEventListener('click',function(){saveOveruren(id);});
   _lfVolgMedewerker('ou-med', 'ou-opdracht');
@@ -24131,11 +24150,12 @@ function openOnkostenModal(id, prefill) {
   b+=lfRij(ICO.kalender,'Datum','<input class="lf-veld" type="date" id="ok-datum" value="'+esc(o.datum||vandaagISO())+'" required>',{verplicht:true,voor:'ok-datum'});
   b+=lfKies(ICO.euro,'Categorie','<select class="input" id="ok-cat" required><option value="">Kies categorie</option>'+catOpts+'</select>',{verplicht:true});
   b+=lfKies(ICO.clipboard,'Opdracht','<select class="input" id="ok-opdracht">'+_lfOpdrachtOpties(okMedId,o.opdrachtId)+'</select>');
-  b+=lfRij(ICO.edit,'Omschrijving','<input class="lf-tekst" type="text" id="ok-omschr" value="'+esc(o.omschrijving||'')+'" placeholder="Bijv. parkeren Utrecht">',{voor:'ok-omschr'});
+  b+=lfRij(ICO.edit,'Omschrijving','<textarea class="lf-notitie" id="ok-omschr" rows="1" placeholder="Bijv. parkeren Utrecht">'+esc(o.omschrijving||'')+'</textarea>',{blok:true,voor:'ok-omschr',sub:'Waarvoor heb je betaald?'});
   // Bon/foto upload
   b+=lfRij(ICO.foto,'Bonnen','<div class="lf-bonnen"><div id="ok-bon-preview" class="lf-bonnen-lijst"></div><label for="ok-bon-input" class="lf-bon-plus">'+_LF_PLUS+'<span>Foto</span><input type="file" id="ok-bon-input" accept="image/*,application/pdf" multiple style="display:none"></label></div>',{blok:true,sub:'Maximaal 5, foto of pdf'});
-  b+=lfRij(ICO.edit,'Notitie','<textarea class="lf-notitie" id="ok-notitie" rows="1" placeholder="Optioneel">'+esc(o.notitie||'')+'</textarea>',{blok:true,voor:'ok-notitie'});
+  b+=lfRij(ICO.info,'Notitie','<textarea class="lf-notitie" id="ok-notitie" rows="1" placeholder="Optioneel">'+esc(o.notitie||'')+'</textarea>',{blok:true,voor:'ok-notitie',sub:'Extra uitleg voor wie de declaratie beoordeelt'});
   lfOpen(isNew?'Onkosten declareren':'Onkosten bewerken',b,isNew?'Declareren':'Opslaan','ok-modal-save');
+  bindAutoGrow(document.getElementById('ok-omschr'));
   bindAutoGrow(document.getElementById('ok-notitie'));
   document.getElementById('ok-modal-save').addEventListener('click',function(){saveOnkosten(id);});
   _lfVolgMedewerker('ok-med','ok-opdracht');
@@ -24582,11 +24602,11 @@ function openVerzuimModal(id,prefill){
   var _vzMagTekst = magVerzuimInzageAlle();
   if(_vzMagTekst){
     var _vzT = verzuimTekst(v);
-    b+=lfRij(ICO.edit,'Omschrijving','<input class="lf-tekst" type="text" id="vz-omschr" value="'+esc(_vzT.omschrijving||'')+'" placeholder="Optioneel">',{voor:'vz-omschr'});
-    b+=lfRij(ICO.lock,'Notitie','<textarea class="lf-notitie" id="vz-notitie" rows="1" placeholder="Optioneel">'+esc(_vzT.notitie||'')+'</textarea>',{blok:true,voor:'vz-notitie',sub:'Alleen zichtbaar voor wie verzuim mag inzien'});
+    b+=lfRij(ICO.edit,'Omschrijving','<textarea class="lf-notitie" id="vz-omschr" rows="1" placeholder="Optioneel">'+esc(_vzT.omschrijving||'')+'</textarea>',{blok:true,voor:'vz-omschr',sub:'Geen medische details'});
+    b+=lfRij(ICO.lock,'Notitie','<textarea class="lf-notitie" id="vz-notitie" rows="1" placeholder="Optioneel">'+esc(_vzT.notitie||'')+'</textarea>',{blok:true,voor:'vz-notitie',sub:'Alleen zichtbaar voor wie verzuim mag inzien · geen medische details'});
   }
   lfOpen(isNew?'Verzuim registreren':'Verzuim bewerken',b,isNew?'Registreren':'Opslaan','vz-modal-save');
-  if(_vzMagTekst) bindAutoGrow(document.getElementById('vz-notitie'));
+  if(_vzMagTekst){ bindAutoGrow(document.getElementById('vz-omschr')); bindAutoGrow(document.getElementById('vz-notitie')); }
   document.getElementById('vz-modal-save').addEventListener('click',function(){saveVerzuim(id);});
 
   // Toon/verberg gedeeltelijk uren veld
@@ -29674,7 +29694,7 @@ function openPompModal(id, opties) {
   var _rgInst = getRegisterInst();
   var _prT = function(id2, waarde, ph, extra){ return '<input class="lf-tekst" type="text" id="'+id2+'" value="'+esc(waarde||'')+'" placeholder="'+esc(ph||'')+'"'+(extra||'')+'>'; };
   var b = '<div class="lf-groep">'+esc(registerItemEnkel(true))+'</div><div class="lf-blok-kaart"><div class="lf-twee">';
-  b += lfRij(_LF_PAKKET, esc(_rgInst.veld1Label), _prT('pr-m-type', pomp?pomp.type:'', 'Bijv. BARRACUDA 50HZ GRP26 D', ' required'), {verplicht:true, voor:'pr-m-type'});
+  b += lfRij(_LF_PAKKET, esc(_rgInst.veld1Label), _prT('pr-m-type', pomp?pomp.type:'', 'Bijv. Barracuda GRP26', ' required'), {verplicht:true, voor:'pr-m-type'});
   b += lfRij(ICO.settings, esc(_rgInst.veld2Label), _prT('pr-m-besturing', pomp?pomp.besturing||'':'', 'Bijv. HCON 25D'), {voor:'pr-m-besturing'});
   b += '</div></div>';
 
