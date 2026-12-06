@@ -1,16 +1,16 @@
 /* Flow 8 · schermen van 'Volg één opdracht' op de homepage.
    Staan in een shadow root (zie volg.js), zodat deze klassen niet botsen met stijl.css en andersom.
-   Opbouw, maten en kleuren volgen de app (flow8-v2.html, donker thema). Gegevens zijn fictief. */
-:host{display:block;position:absolute;inset:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#f4f6fb;-webkit-font-smoothing:antialiased}
+   Opbouw, maten en kleuren volgen de app (flow8-v2.html, licht thema: zo gebruiken klanten de app; besluit 02-11-2026). Toestellen blijven donker. Gegevens zijn fictief. */
+:host{display:block;position:absolute;inset:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#0d0f14;-webkit-font-smoothing:antialiased}
 .omhul,.kaart{position:absolute;inset:0;overflow:hidden}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :host{
-  /* app-tokens, donker thema (flow8-v2.html :root) */
-  --bg:#0a0b10;--surface:#101320;--surface2:#181a2c;--border:#262b3d;
-  --accent:#4f6ef5;--accent2:#35c4e3;--accent-knop:#4c6aeb;--accent-t:#93a6ff;
-  --green:#10b981;--green-t:#34d99f;--green-knop:#047857;--orange-t:#e0b072;--red:#ef4444;
-  --text:#f4f6fb;--muted:#a8aec0;--muted2:#868da3;
+  /* app-tokens, licht thema (flow8-v2.html body.light) */
+  --bg:#f5f6f8;--surface:#ffffff;--surface2:#f2f4f8;--border:#e2e5ec;
+  --accent:#4f6ef5;--accent2:#35c4e3;--accent-knop:#4c6aeb;--accent-t:#2f4bc8;
+  --green:#10b981;--green-t:#065f46;--green-knop:#047857;--orange-t:#92400e;--red:#ef4444;
+  --text:#0d0f14;--muted:#5f6572;--muted2:#6b7180;
   --radius-sm:8px;--radius:12px;--radius-lg:14px;--radius-pill:100px;
 }
 
@@ -328,3 +328,29 @@
 .wo-opt.hover{background:var(--surface2)}
 .fase-nr{transition:background .3s,color .3s}
 .kaart.blok-klaar .fase-nr{background:rgba(16,185,129,.16);color:var(--green-t)}
+
+
+/* ── Licht thema: aanpassingen die niet via de tokens gaan ── */
+.rand{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 18px 2px rgba(79,110,245,.22)}
+.kaart[data-fase="5"] .rand{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 22px 3px rgba(53,196,227,.32)}
+.thuis{background:rgba(13,15,20,.35)}
+.stlbl{color:#0e7490;background:rgba(6,182,212,.14)}
+.zb-item.aan{color:var(--accent-t);background:rgba(79,110,245,.10)}
+.wo-pil{color:#6d28d9;background:rgba(139,92,246,.14)}
+.kaart.getest .wo-pil{color:#475569;background:rgba(100,116,139,.16)}
+.ltoast em{background:var(--surface2);border-color:var(--border)}
+.toast,.ltoast,.opm{box-shadow:0 12px 30px rgba(15,20,40,.16)}
+.dim{background:rgba(13,15,20,.35)}.wo-dim{background:rgba(13,15,20,.3)}
+/* Klant: vergrendelscherm blijft donker (achtergrond van de telefoon), Mail-app in licht */
+.k-scherm .status{color:#fff}
+.kaart.mail-open .k-scherm .status{background:#fff;color:var(--text)}
+.ma,.ma-balk{background:#fff}
+.ma-balk{color:#2f6bff}
+.ma-kop{border-bottom-color:#e5e7eb}
+.ma-av{background:#e0e7ff;color:#3730a3}
+.ma-van small,.ma-bijlage small{color:#6b7180}
+.ma-bijlage{background:var(--surface2);border-color:var(--border)}
+.kaart.mail-open .thuis,.kaart:not([data-soort="klant"]) .thuis{background:rgba(13,15,20,.35)}
+.kaart[data-soort="klant"]:not(.mail-open) .thuis{background:rgba(255,255,255,.55)}
+.status svg{fill:currentColor}
+.toast svg,.ltoast svg{stroke:#059669}
