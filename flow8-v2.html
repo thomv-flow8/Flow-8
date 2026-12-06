@@ -252,6 +252,8 @@ button.lf-rij{border:0;border-bottom:1px solid var(--border);background:none;fon
 .lf-pk-lijst button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .lf-pk-leeg{padding:14px 0;font-size:14px;color:var(--muted)}
 .lf-pk-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.lf-pk-av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+.lf-kw .lf-pk-av{width:22px;height:22px;font-size:9.5px;margin-right:8px;vertical-align:middle}
 .lf-pk-let{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:var(--radius-pill);background:rgba(245,158,11,.14);color:var(--orange-t);font-size:12px;font-weight:600}
 .lf-pk-lijst button .lf-pk-let svg{opacity:1;color:currentColor;width:12px;height:12px}
 @keyframes lfPkOp{from{transform:translateY(100%)}}
@@ -11380,7 +11382,7 @@ function _lfBindKies(root){
     rij.setAttribute('data-lf-gebonden', '1');
     var toon = function(){
       var opt = sel.options[sel.selectedIndex], t = opt ? opt.textContent : '';
-      var kw = rij.querySelector('.lf-kw'); if(kw){ kw.textContent = t; kw.classList.toggle('leeg', !sel.value); }
+      var kw = rij.querySelector('.lf-kw'); if(kw){ if(opt && opt.value && opt.dataset.av) kw.innerHTML = _lfPkAv(opt)+esc(t); else kw.textContent = t; kw.classList.toggle('leeg', !sel.value); }
       if(rij.hasAttribute('data-lf-persoon')) rij.querySelector('.lf-av').textContent = _lfInit(t);
     };
     toon();
@@ -11436,6 +11438,7 @@ function _lfKlantKop(d){
 // Na het opnieuw vullen of zetten van een keuzelijst in code: de zichtbare tekst bijwerken.
 function lfKiesTekst(sel){ if(sel && sel._lfToon) sel._lfToon(); }
 // Icoon bij een waarschuwing in de keuzelijst. Een functie: ICO bestaat pas verderop in het script.
+function _lfPkAv(opt){ var kl = opt.dataset.kl || '#6b7694'; return '<span class="lf-pk-av" style="background:'+esc(kl)+';color:'+_tekstOpKleur(kl)+'" aria-hidden="true">'+esc(opt.dataset.av)+'</span>'; }
 function _lfPkIco(k){ return k === 'zon' ? ICO.zon : k === 'klok' ? ICO.clock : k === 'ziek' ? '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg>' : ''; }
 function lfKeuzelijst(titel, sel){
   var oud = document.getElementById('lf-pk'); if(oud) oud.remove();
@@ -11446,8 +11449,10 @@ function lfKeuzelijst(titel, sel){
     if(opt.disabled){ h += '<div class="lf-pk-leeg">'+esc(opt.textContent)+'</div>'; return; }
     var aan = i === sel.selectedIndex;
     // Een optie met data-let (bijv. een monteur met verlof) krijgt een oranje label met icoon achter de naam
-    var _tekst = opt.dataset.let
-      ? '<span class="lf-pk-t">'+esc(opt.dataset.naam || opt.textContent)+'<span class="lf-pk-let">'+_lfPkIco(opt.dataset.letIco)+esc(opt.dataset.let)+'</span></span>'
+    // Met data-av (bijv. een monteur) komt er een gekleurd rondje met initialen vóór de naam
+    var _av = opt.dataset.av ? _lfPkAv(opt) : '';
+    var _tekst = (opt.dataset.let || _av)
+      ? '<span class="lf-pk-t">'+_av+esc(opt.dataset.naam || opt.textContent)+(opt.dataset.let ? '<span class="lf-pk-let">'+_lfPkIco(opt.dataset.letIco)+esc(opt.dataset.let)+'</span>' : '')+'</span>'
       : '<span>'+esc(opt.textContent)+'</span>';
     h += '<button type="button" role="option" aria-selected="'+aan+'"'+(aan ? ' class="aan"' : '')+' data-i="'+i+'">'+_tekst+ICO.check+'</button>';
   });
@@ -22034,7 +22039,8 @@ function openOpdrachtModal(id, prefill) {
     .sort(function(a,b){ return (a.voornaam+' '+a.achternaam).localeCompare(b.voornaam+' '+b.achternaam); });
   var _opMontOpts = function(leeg, gekozen){
     return '<option value="">'+leeg+'</option>' + _opMontKeus.map(function(m){
-      return '<option value="'+esc(String(m.id))+'"'+(String(gekozen||'')===String(m.id)?' selected':'')+'>'+esc(m.voornaam+' '+m.achternaam)+'</option>';
+      var kl = medKleur(m);
+      return '<option value="'+esc(String(m.id))+'" data-kl="'+esc(kl)+'" data-av="'+esc(initials(m))+'"'+(String(gekozen||'')===String(m.id)?' selected':'')+'>'+esc(m.voornaam+' '+m.achternaam)+'</option>';
     }).join('');
   };
   var monteurGrid = _opMontKeus.length
