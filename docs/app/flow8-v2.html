@@ -29296,7 +29296,8 @@ function renderPompDocumenten(pomp, kanUpload) {
   }
 
   if(docs.length === 0 && !artDocHtml) {
-    // Eén melding; uploaden gaat via het vak hierboven
+    // Eén melding; uploaden gaat via het vak hierboven. Geen grote lege staat: dit is een blok
+    // binnen Overzicht, geen eigen tabblad, en hij zou als kader-in-kader in het uploadvak staan.
     h += '<p class="lf-leeg">Nog geen documenten. Upload handleidingen, explosietekeningen of certificaten, of koppel een artikel.</p>';
   } else {
     h += artDocHtml;
@@ -29425,7 +29426,9 @@ function renderPompOnderdelen(pomp, kanSchrijven) {
     : '';
   var h = _rgGroep('Onderdelen'+(onderdelen.length ? ' '+_rgTel(onderdelen.length) : ''), acties);
   if(!onderdelen.length) {
-    return h + _zpKaart('<p class="lf-leeg">Nog geen onderdelenlijst.'+(kanSchrijven ? ' Voeg onderdelen toe of importeer ze uit een pdf.' : '')+'</p>');
+    return h + legeStaat('<svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>', 'Nog geen onderdelenlijst',
+      'Voeg onderdelen handmatig toe of importeer ze uit een pdf.',
+      kanSchrijven ? '+ Onderdeel toevoegen' : null, kanSchrijven ? 'pr-ond-add-empty' : null);
   }
   // Positie in het icoonvak, artikelnummer onder de omschrijving, aantal rechts. Tik = bewerken.
   var r = '';
@@ -29443,8 +29446,10 @@ function renderPompOnderdelen(pomp, kanSchrijven) {
 function _bindOnderdelenEvents(el, pomp, kanSchrijven) {
   if(!kanSchrijven) return;
 
-  var addBtn = el.querySelector('#pr-ond-add-btn');
-  if(addBtn) addBtn.addEventListener('click',function(){ openOnderdeelModal(pomp.id, null); });
+  ['#pr-ond-add-btn','#pr-ond-add-empty'].forEach(function(sel){
+    var addBtn = el.querySelector(sel);
+    if(addBtn) addBtn.addEventListener('click',function(){ openOnderdeelModal(pomp.id, null); });
+  });
 
   var pdfBtn = el.querySelector('#pr-ond-pdf-btn');
   if(pdfBtn) pdfBtn.addEventListener('click',function(){ openPdfImportModal(pomp.id); });
@@ -29638,6 +29643,13 @@ function _pompWbHistorieVul(pomp, afgerondeOpdrachten, ops){
     });
     items.sort(function(a,b){ return (b.datum||'').localeCompare(a.datum||''); });
     var tel = document.getElementById('pomp-hist-tel'); if(tel) tel.textContent = items.length ? String(items.length) : '';
+    if(!items.length && !((ops && ops.gepland) || []).length && res[0] !== null){
+      if(tel && tel.closest('.rg-groep')) tel.closest('.rg-groep').style.display = 'none';
+      wrap.className = '';
+      wrap.innerHTML = legeStaat('<svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h5M7 16.5h8"/></svg>', 'Nog geen werkhistorie',
+        'Werkbonnen, werkorders en opdrachten die hieraan zijn gekoppeld verschijnen hier automatisch.', null, null);
+      return;
+    }
     wrap.innerHTML = (items.length ? items.map(function(it){ return it.html; }).join('')
         : '<p class="lf-leeg">Nog geen uitgevoerd werk. Werkbonnen, werkorders en opdrachten die hieraan zijn gekoppeld verschijnen hier automatisch.</p>')
       + (res[0] === null ? '<p class="lf-leeg zp-fout">Werkbonnen laden mislukt.</p>' : '');
