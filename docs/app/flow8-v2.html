@@ -251,6 +251,9 @@ button.lf-rij{border:0;border-bottom:1px solid var(--border);background:none;fon
 .lf-pk-lijst button.aan{font-weight:600}.lf-pk-lijst button.aan svg{opacity:1}
 .lf-pk-lijst button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .lf-pk-leeg{padding:14px 0;font-size:14px;color:var(--muted)}
+.lf-pk-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.lf-pk-let{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:var(--radius-pill);background:rgba(245,158,11,.14);color:var(--orange-t);font-size:12px;font-weight:600}
+.lf-pk-lijst button .lf-pk-let svg{opacity:1;color:currentColor;width:12px;height:12px}
 @keyframes lfPkOp{from{transform:translateY(100%)}}
 @media(min-width:769px){
   .lf-pk-achter{align-items:center}
@@ -300,7 +303,9 @@ button.lf-rij{border:0;border-bottom:1px solid var(--border);background:none;fon
 .lf-mt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lf-op-plan{display:grid;grid-template-columns:minmax(0,1fr)}
 .lf-op-mont{padding-bottom:12px}
-.op-mont-warn{margin:-4px 0 6px 48px;font-size:12px;font-weight:600;color:var(--orange-t)}
+.op-mont-warn{display:flex;align-items:center;gap:5px;margin:-4px 0 6px 48px;font-size:12px;font-weight:600;color:var(--orange-t)}
+.op-mont-warn[hidden]{display:none}
+.op-mont-warn svg{width:12px;height:12px;flex:none}
 .lf-op-wanneer > .lf-rij:first-child,.lf-op-wanneer > .lf-kies:first-child{border-top:1px solid var(--border)}
 .lf-op-ts{display:flex;gap:8px;padding:0 0 10px}
 .lf-op-ts > span{align-items:center;gap:8px}
@@ -11428,6 +11433,8 @@ function _lfKlantKop(d){
 }
 // Na het opnieuw vullen of zetten van een keuzelijst in code: de zichtbare tekst bijwerken.
 function lfKiesTekst(sel){ if(sel && sel._lfToon) sel._lfToon(); }
+// Icoon bij een waarschuwing in de keuzelijst. Een functie: ICO bestaat pas verderop in het script.
+function _lfPkIco(k){ return k === 'zon' ? ICO.zon : k === 'klok' ? ICO.clock : k === 'ziek' ? '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg>' : ''; }
 function lfKeuzelijst(titel, sel){
   var oud = document.getElementById('lf-pk'); if(oud) oud.remove();
   var w = document.createElement('div');
@@ -11436,7 +11443,11 @@ function lfKeuzelijst(titel, sel){
   [].forEach.call(sel.options, function(opt, i){
     if(opt.disabled){ h += '<div class="lf-pk-leeg">'+esc(opt.textContent)+'</div>'; return; }
     var aan = i === sel.selectedIndex;
-    h += '<button type="button" role="option" aria-selected="'+aan+'"'+(aan ? ' class="aan"' : '')+' data-i="'+i+'"><span>'+esc(opt.textContent)+'</span>'+ICO.check+'</button>';
+    // Een optie met data-let (bijv. een monteur met verlof) krijgt een oranje label met icoon achter de naam
+    var _tekst = opt.dataset.let
+      ? '<span class="lf-pk-t">'+esc(opt.dataset.naam || opt.textContent)+'<span class="lf-pk-let">'+_lfPkIco(opt.dataset.letIco)+esc(opt.dataset.let)+'</span></span>'
+      : '<span>'+esc(opt.textContent)+'</span>';
+    h += '<button type="button" role="option" aria-selected="'+aan+'"'+(aan ? ' class="aan"' : '')+' data-i="'+i+'">'+_tekst+ICO.check+'</button>';
   });
   w.innerHTML = h + '</div></div>';
   document.body.appendChild(w);
@@ -22448,14 +22459,16 @@ function openOpdrachtModal(id, prefill) {
         if(!opt.value) return;
         if(!opt.dataset.naam) opt.dataset.naam = opt.textContent;
         var medId = opt.value;
-        var w = checkVerlofBeschikbaar(medId, datum, van) || (verzuimOpDag(medId, datum) ? 'Ziek' : '');
-        if(!w && vak){ var bz = _medOverlap(medId, datum, vak, id); if(bz.length) w = 'Bezet '+_vakTekst(_opVak(bz[0])); }
+        var w = checkVerlofBeschikbaar(medId, datum, van), ico = w ? 'zon' : '';
+        if(!w && verzuimOpDag(medId, datum)){ w = 'Ziek'; ico = 'ziek'; }
+        if(!w && vak){ var bz = _medOverlap(medId, datum, vak, id); if(bz.length){ w = 'Bezet '+_vakTekst(_opVak(bz[0])); ico = 'klok'; } }
+        opt.dataset.letIco = ico;
         w = String(w || '').replace(/<[^>]*>/g, '').trim();
         opt.dataset.let = w;
         opt.textContent = opt.dataset.naam + (w ? ' · '+w : '');
       });
       var gek = sel.options[sel.selectedIndex], wEl = document.getElementById(selId+'-warn');
-      if(wEl){ var wt = gek && gek.value ? gek.dataset.let : ''; wEl.textContent = wt ? 'Let op: '+wt : ''; wEl.hidden = !wt; }
+      if(wEl){ var wt = gek && gek.value ? gek.dataset.let : ''; wEl.innerHTML = wt ? _lfPkIco(gek.dataset.letIco)+'Let op: '+esc(wt) : ''; wEl.hidden = !wt; }
       lfKiesTekst(sel);
     });
   }
