@@ -216,7 +216,11 @@
   </section>
   <section class="slot" aria-labelledby="slot-kop">
     <div class="wrap slot-in toon"><h2 id="slot-kop">Eén opdracht, vier mensen, nul keer overtypen.</h2><p>En daaromheen regelt Flow 8 de rest van je bedrijf. Bekijk alle functies, reken uit wat het kost of vraag een demo aan.</p><div class="acties"><a class="knop groot" href="./contact/">Demo aanvragen</a><a class="link-pijl" href="./prijzen/">Bekijk de prijzen <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div></div>
-    <img class="slot-beeld" src="./beeld/reis/overzicht.webp" alt="De hele reis van bovenaf: kantoor, monteur, klant en werkplaats, verbonden door één lichtlijn." loading="lazy" width="1920" height="1080">
+    <!-- Lus van 6 s; laadt pas als hij in beeld komt (site.js). Zonder JS of bij "minder beweging": alleen de poster. -->
+    <video class="slot-beeld" id="slot-lus" muted loop playsinline preload="none" poster="./beeld/reis/overzicht.webp" width="1920" height="1080" aria-label="De hele reis van bovenaf: kantoor, monteur, klant en werkplaats, verbonden door één lichtlijn.">
+      <source data-src="./beeld/reis/slot-720.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source data-src="./beeld/reis/slot-1080.mp4" type="video/mp4">
+    </video>
   </section>
 </main>
 
@@ -480,7 +484,7 @@
     </div>
 
     </div></template>
-<script src="./site.js?v=60a5172cdc"></script>
+<script src="./site.js?v=a75882e113"></script>
 <script src="./volg/volg.js?v=b408c72f7d"></script>
 </body>
 </html>

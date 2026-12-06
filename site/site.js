@@ -179,6 +179,17 @@
     new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? aan : uit)()), { threshold: drempel || 0 }).observe(el);
   };
 
+  // Slotbeeld: de lus pas laden als hij bijna in beeld is, en buiten beeld pauzeren.
+  // Bij "minder beweging" blijft het de poster (het stilstaande overzicht).
+  const slot = document.getElementById('slot-lus');
+  if (slot && !stil) {
+    let geladen = false;
+    zichtbaar(slot, () => {
+      if (!geladen) { geladen = true; slot.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src; }); slot.load(); }
+      slot.play().catch(() => {});
+    }, () => slot.pause(), 0.15);
+  }
+
   // Hero: bij "minder beweging" alleen het stilstaande beeld; buiten beeld pauzeren.
   const rit = document.getElementById('rit');
   if (rit) {
