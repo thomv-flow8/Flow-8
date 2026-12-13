@@ -178,17 +178,30 @@
     if (!('IntersectionObserver' in window)) { aan(); return; }
     new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? aan : uit)()), { threshold: drempel || 0 }).observe(el);
   };
+  // Pauzeknop (WCAG 2.2.2): wie zelf pauzeert blijft gepauzeerd, ook na weg- en terugscrollen.
+  // Bij "minder beweging" begint hij stil en kan de bezoeker de animatie zelf starten.
+  const speelKnop = (video, voorStart) => {
+    const knop = document.querySelector(`.speel-knop[aria-controls="${video.id}"]`);
+    video._stop = stil;
+    const toon = () => { const s = video._stop || video.paused; if (!knop) return; knop.classList.toggle('stil', s); knop.setAttribute('aria-label', s ? 'Animatie afspelen' : 'Animatie pauzeren'); };
+    if (knop) knop.addEventListener('click', () => {
+      video._stop = !(video._stop || video.paused) ;
+      if (video._stop) video.pause(); else { if (voorStart) voorStart(); video.play().catch(() => {}); }
+      toon();
+    });
+    ['play', 'pause'].forEach(t => video.addEventListener(t, toon)); toon();
+    return { speel: () => { if (!video._stop) video.play().catch(() => {}); }, hervat: () => { video._stop = false; video.play().catch(() => {}); toon(); } };
+  };
 
   // Slotbeeld: de lus pas laden als hij bijna in beeld is, en buiten beeld pauzeren.
   // Bij "minder beweging" blijft het de poster (alle vier schermen aan).
   const slot = document.getElementById('slot-lus');
   if (slot && slot.dataset.posterMobiel && matchMedia('(max-width: 820px)').matches) slot.poster = slot.dataset.posterMobiel;
-  if (slot && !stil) {
+  if (slot) {
     let geladen = false;
-    zichtbaar(slot, () => {
-      if (!geladen) { geladen = true; slot.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src; }); slot.load(); }
-      slot.play().catch(() => {});
-    }, () => slot.pause(), 0.15);
+    const laad = () => { if (!geladen) { geladen = true; slot.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src; }); slot.load(); } };
+    const sk = speelKnop(slot, laad);
+    if (!stil) zichtbaar(slot, () => { laad(); sk.speel(); }, () => slot.pause(), 0.15);
   }
 
   // Hero: bij "minder beweging" alleen het stilstaande beeld; buiten beeld pauzeren.
@@ -197,10 +210,11 @@
     // telefoon: stilstaand beeld uit het mobiele blok (de liggende poster valt daar verkeerd bij)
     if (rit.dataset.posterMobiel && matchMedia('(max-width: 820px)').matches) rit.poster = rit.dataset.posterMobiel;
     if (stil) { rit.removeAttribute('autoplay'); rit.pause(); }
-    else zichtbaar(rit, () => rit.play().catch(() => {}), () => rit.pause());
+    const rk = speelKnop(rit);
+    if (!stil) zichtbaar(rit, rk.speel, () => rit.pause());
     // De tijdlijn loopt mee met de video; klikken springt naar die plek.
     const knoppen = [...document.querySelectorAll('.held-tijdlijn button')];
-    knoppen.forEach(k => k.addEventListener('click', () => { rit.currentTime = +k.dataset.t; if (!stil) rit.play().catch(() => {}); }));
+    knoppen.forEach(k => k.addEventListener('click', () => { rit.currentTime = +k.dataset.t; if (!stil) rk.hervat(); }));
     const werk = () => {
       const t = rit.currentTime;
       knoppen.forEach(k => {

@@ -571,6 +571,14 @@ p,li,summary{text-wrap:pretty}
 .held-tijdlijn button.nu{color:#fff;border-color:rgba(127,224,245,.5);background:rgba(79,110,245,.22)}
 .held-tijdlijn button:focus-visible,.volg-kaart:focus-visible,.held .link-pijl:focus-visible{outline:2px solid #7fe0f5;outline-offset:3px}
 .held-feiten{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:14px;color:#a8aec0}
+/* Pauzeknop (WCAG 2.2.2): zelfde glas als de tijdlijnknoppen; toont pauze tijdens afspelen, afspelen als het stilstaat */
+.held-bediening{display:flex;gap:8px;min-width:0}
+.speel-knop{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(10,13,21,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#c3c8d6;cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.speel-knop:hover{color:#fff;border-color:rgba(127,224,245,.5)}
+.speel-knop:focus-visible{outline:2px solid #7fe0f5;outline-offset:3px}
+.speel-knop .i-speel,.speel-knop.stil .i-pauze{display:none}.speel-knop.stil .i-speel{display:block}
+.slot-lijst{position:relative;width:min(1600px,100%);margin:-1vw auto 0}
+.slot-lijst .speel-knop{position:absolute;z-index:1;right:clamp(16px,3vw,40px);bottom:21%}
 .held-feiten span{display:inline-flex;align-items:center;gap:8px}
 .held-feiten svg{color:#7fe0f5}
 
@@ -601,7 +609,7 @@ p,li,summary{text-wrap:pretty}
 
 .slot{position:relative;z-index:6;padding-top:120px;overflow:hidden;text-align:center}
 .slot-in{display:grid;justify-items:center}
-.slot-beeld{display:block;width:min(1600px,100%);height:auto;aspect-ratio:16/9;object-fit:cover;margin:-1vw auto 0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%)}
+.slot-beeld{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%)}
 .slot h2{font-weight:400;font-size:clamp(36px,4.8vw,60px);line-height:1.03;letter-spacing:-.04em;max-width:18ch;text-wrap:balance}
 .slot p{margin-top:16px;font-size:18px;color:var(--zacht);max-width:34em;text-wrap:pretty}
 .slot .acties{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
@@ -612,7 +620,8 @@ p,li,summary{text-wrap:pretty}
   .held-video{position:relative;inset:auto;z-index:0;display:block;width:100%;height:auto;aspect-ratio:1080/1300;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
   .held-waas{background:linear-gradient(180deg,rgba(7,8,13,.55) 0,rgba(7,8,13,0) 90px,rgba(7,8,13,0) 70%,var(--rust) 100%)}
   .held-in{position:relative;padding-top:0;padding-bottom:28px;margin-top:-34px}
-  .held-tijdlijn{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}
+  .held-bediening{width:100%}
+  .held-tijdlijn{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
   .held-tijdlijn button{min-width:96px}
   .held-feiten{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:13px}
   .volg{padding-top:72px}
@@ -621,7 +630,17 @@ p,li,summary{text-wrap:pretty}
   .vk-tekst{left:18px;right:18px;bottom:18px;font-size:15px}
   .slot{padding-top:80px}
   /* telefoon: het slotbeeld staand (4:5), zodat de vier apparaten groot genoeg zijn */
+  .slot-lijst .speel-knop{bottom:13%}
   .slot-beeld{width:100%;aspect-ratio:1080/1350;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 88%,transparent)}
+}
+/* Smallere laptops: de video vult het scherm op hoogte, waardoor de toestellen achter de tekst kwamen (contrast tot 1,1:1).
+   Tekstblok smaller, video iets naar rechts, waas achter de tekst steviger. */
+@media (min-width:821px) and (max-width:1366px){
+  .held-video{object-position:35% 50%}
+  .held-waas{background:linear-gradient(90deg,rgba(7,8,13,.92) 0%,rgba(7,8,13,.86) 38%,rgba(7,8,13,.6) 50%,rgba(7,8,13,0) 68%),linear-gradient(180deg,rgba(7,8,13,.55) 0%,rgba(7,8,13,0) 18%,rgba(7,8,13,0) 66%,var(--rust) 100%)}
+  .held-kop{max-width:min(500px,44vw)}
+  .held h1{font-size:clamp(42px,4.9vw,64px)}
+  .held-kop p{font-size:17px}
 }
 @media (max-width:520px){
   .volg-kaart{aspect-ratio:360/580}
