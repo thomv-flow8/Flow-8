@@ -2585,18 +2585,25 @@ body.light .dash-grafiek .laatst{filter:drop-shadow(0 4px 8px rgba(79,110,245,.3
 .um-rijlbl{font-size:12px;color:var(--muted);margin:12px 0 4px}
 .um-gewerkt div{font-size:12px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
 .um-gewerkt div.leeg{color:var(--muted);font-weight:400}
-.um-stapel{width:min(100%,28px);display:flex;flex-direction:column-reverse;gap:2px}
-.um-stapel i{display:block;border-radius:2px}
-.um-stapel i:last-child{border-radius:4px 4px 2px 2px}
-.um-tot{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.um-stapel{width:min(100%,22px);display:flex;flex-direction:column-reverse;gap:2px}
+.um-stapel i{display:block;border-radius:3px;background:linear-gradient(180deg,color-mix(in srgb,var(--kl) 78%,#fff),var(--kl) 45%,color-mix(in srgb,var(--kl) 70%,var(--surface)));box-shadow:0 0 14px -3px color-mix(in srgb,var(--kl) 75%,transparent)}
+.um-stapel i:last-child{border-radius:6px 6px 3px 3px}
+body.light .um-stapel i{background:linear-gradient(180deg,color-mix(in srgb,var(--kl) 75%,#fff),var(--kl));box-shadow:none}
+.um-tot{font:400 11px 'Space Mono',monospace;color:var(--text);margin-bottom:5px}
 .sw-leg{margin:10px 0 12px}
 .sw-rij{display:grid;grid-template-columns:170px 1fr 44px;gap:12px;align-items:center;width:100%;min-height:44px;padding:6px;border:none;border-radius:var(--radius);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .sw-rij:hover,.sw-rij.aan{background:var(--surface2)}
 .sw-rij:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .sw-naam{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;min-width:0}
 .sw-naam-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sw-balk{display:flex;gap:2px;height:16px}
-.sw-balk i{display:block;height:100%;border-radius:2px;min-width:3px}
+.sw-balk{display:flex;gap:2px;height:12px}
+.sw-balk i{display:block;height:100%;border-radius:3px;min-width:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--kl) 72%,var(--surface)),var(--kl) 55%,color-mix(in srgb,var(--kl) 80%,#fff));box-shadow:0 0 12px -3px color-mix(in srgb,var(--kl) 75%,transparent)}
+.sw-balk i:first-child{border-top-left-radius:6px;border-bottom-left-radius:6px}.sw-balk i:last-child{border-top-right-radius:6px;border-bottom-right-radius:6px}
+body.light .sw-balk i{background:linear-gradient(90deg,var(--kl),color-mix(in srgb,var(--kl) 78%,#fff));box-shadow:none}
+.sw-leg i,.sw-uit i{border-radius:50%!important}
+/* Liggende balk met spoor (o.a. Verlof saldo overzicht), zelfde vorm als de balkjes in de legenda */
+.gr-hbalk{flex:1;height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
+.gr-hbalk u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--kl) 45%,transparent),var(--kl))}
 .sw-n{font-size:13px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .sw-uit{margin:2px 6px 10px 188px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
 .sw-uit[hidden]{display:none}
@@ -33942,7 +33949,7 @@ function _rapSoortWerkPerMonteur(opJaar, monteurs){
     h += '<button type="button" class="sw-rij" aria-expanded="false">';
     h += '<span class="sw-naam"><span class="avatar" style="width:28px;height:28px;font-size:10px;background:'+kl+';color:'+_tekstOpKleur(kl)+';flex-shrink:0">'+initials(m)+'</span><span class="sw-naam-t">'+esc(m.voornaam+' '+m.achternaam)+'</span></span>';
     h += '<span class="sw-balk" style="width:'+Math.max(4, Math.round(r.tot/max*100))+'%">';
-    typeVolg.forEach(function(k){ if(r.per[k]) h += '<i style="flex:'+r.per[k]+';background:'+typeInfo[k].kleur+'"></i>'; });
+    typeVolg.forEach(function(k){ if(r.per[k]) h += '<i style="flex:'+r.per[k]+';--kl:'+typeInfo[k].kleur+'"></i>'; });
     h += '</span><span class="sw-n">'+r.tot+'</span></button>';
     h += '<div class="sw-uit" hidden>';
     typeVolg.slice().sort(function(a,b){ return (r.per[b]||0)-(r.per[a]||0); }).forEach(function(k){
@@ -34652,7 +34659,7 @@ function _rapMedewerkersGrafieken(actieve, metRollen){
     if(a >= 0.5) h += '<div class="um-tot">'+fmt(a)+'</div>';
     h += '<div class="um-stapel">';
     ['verlof','verzuim','over'].forEach(function(k){
-      if(d[k] >= 0.5) h += '<i style="height:'+Math.max(3, Math.round(d[k] / maxA * UM_H))+'px;background:'+KL[k]+'"></i>';
+      if(d[k] >= 0.5) h += '<i style="height:'+Math.max(3, Math.round(d[k] / maxA * UM_H))+'px;--kl:'+KL[k]+'"></i>';
     });
     h += '</div><div class="staaf-mnd">'+d.mn+'</div></div>';
   });
@@ -34960,7 +34967,7 @@ function renderRapVerlof(el) {
     h+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">';
     h+='<div class="avatar" style="width:28px;height:28px;font-size:10px;background:'+medKleur(m)+';color:'+_tekstOpKleur(medKleur(m))+';flex-shrink:0">'+initials(m)+'</div>';
     h+='<div style="font-size:12px;width:90px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(m.voornaam)+'</div>';
-    h+='<div style="flex:1;background:var(--surface2);border-radius:4px;height:8px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+kl+';border-radius:4px"></div></div>';
+    h+='<span class="gr-hbalk"><u style="width:'+pct+'%;--kl:'+kl+'"></u></span>';
     h+='<div style="font-size:12px;font-weight:700;color:'+_klTekst(kl)+';width:52px;text-align:right">'+_nlAantal(saldo)+' u</div>';
     h+='</div>';
   });
