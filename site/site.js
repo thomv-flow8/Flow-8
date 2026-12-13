@@ -171,7 +171,7 @@
   matchMedia('(min-width:821px)').addEventListener('change', e => { if (e.matches) zet(false); });
 })();
 
-// ── Ronde 1: hero met de camerarit, kaarten "Volg één opdracht" en de lichtlijn ertussen ──
+// ── Ronde 1: hero met de animatie (schermen), kaarten "Volg één opdracht" en de lichtlijn ertussen ──
 (function () {
   const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const zichtbaar = (el, aan, uit, drempel) => {
@@ -193,6 +193,8 @@
   // Hero: bij "minder beweging" alleen het stilstaande beeld; buiten beeld pauzeren.
   const rit = document.getElementById('rit');
   if (rit) {
+    // telefoon: stilstaand beeld uit het mobiele blok (de liggende poster valt daar verkeerd bij)
+    if (rit.dataset.posterMobiel && matchMedia('(max-width: 820px)').matches) rit.poster = rit.dataset.posterMobiel;
     if (stil) { rit.removeAttribute('autoplay'); rit.pause(); }
     else zichtbaar(rit, () => rit.play().catch(() => {}), () => rit.pause());
     // De tijdlijn loopt mee met de video; klikken springt naar die plek.
