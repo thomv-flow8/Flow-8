@@ -745,6 +745,27 @@ jaarplanning (spreiden van onderhoud), medewerkers, debiteuren en materialen.
 - [ ] **Verwerkersovereenkomst** (AVG art. 28): Flow 8 is verwerker van persoonsgegevens van klanten. Concept
       concept staat klaar (6 november 2026): https://claude.ai/artifact/EbSMEvBR53SLFVhDFk8cxw — eerst de open
       punten onderaan invullen, dan laten nakijken door een jurist. Daarna de vraag erover terug op /vragen/.
-- [ ] **Sitemap en robots.txt** toevoegen nu er meerdere pagina's zijn, en de pagina's aanmelden in Google Search Console.
-- [ ] **Kabelbundel-hero op een echte iPhone nalopen** (vloeiendheid; bij minder dan 40 beelden per seconde
-      gaat de resolutie omlaag, onder 28 vervalt de gloed).
+- [x] **Sitemap en robots.txt** (2 december 2026): robots.txt in `site/`, sitemap.xml maakt `tools/bouw-site.js` zelf
+      uit de pagina's (noindex overgeslagen). Onderdeel van de audit (squirrelscan 53/F → 92/A).
+- [ ] **Google Search Console** (Thomas): flow-8.nl aanmelden en `https://flow-8.nl/sitemap.xml` indienen.
+- [ ] **Sociale accounts aanmaken** (Thomas, binnenkort): LinkedIn-bedrijfspagina, Instagram, Facebook. De social-set
+      staat klaar in `beeldbron/social/` (profielfoto 1080, LinkedIn-omslag 1128×191, Facebook-omslag 1640×624, met
+      LEESMIJ). Daarna (Claude): links in de footer als SVG-iconen met aria-label, en de profiel-URL's als `sameAs` in de
+      Organization-gegevens (JSON-LD in `site/index.html`). Linkvoorbeeld testen: WhatsApp met `?v=2`, LinkedIn Post Inspector.
+- [x] ~~Kabelbundel-hero op een echte iPhone nalopen~~ — vervallen: de hero is sinds 13 december 2026 een video.
+
+**Bijgewerkt 13 december 2026 — motion-animaties, grafiekstijl app, audit homepage (13/20 → 17/20).**
+- [x] **App: nieuwe grafiekstijl** (19a787f, 6d8d0fc): dunne ringen met verloop, staven met spoor en verloop, grote
+      cijfers; ook Uren per maand, Soort werk per monteur en Verlof saldo. Door Thomas goedgekeurd in de app.
+- [x] **Hero en slotbeeld als motion-animatie** (cfaec45, 7f0cf72): echte appschermen in apparaten met lichtlijn,
+      bron `beeldbron/hero-mg/` (niet in git). Telefoon: eigen blok boven de kop (hero) en staand 4:5 (slot).
+- [x] **Audit homepage** (impeccable): pauzeknop bij beide animaties en hero-tekst leesbaar op 821–1366 px (406ea93);
+      menu past op 821–1180 px en geen video bij "minder beweging" (b71bf89); footerlinks 44 px op touch en nieuwe
+      opnames rapportage/dashboard met de nieuwe grafieken (5a242d0); video's 38–44% lichter, `--zacht2` licht
+      #636979 (4,5:1), nieuw deelbeeld uit de hero met `?v=2` (3593e0c).
+- [ ] **Hero, slotbeeld en menu op een echte iPhone nalopen** (Thomas): Safari, pauzeknop, telefoonblok bovenaan,
+      vloeiendheid van de lus, en een deellink in WhatsApp (nieuw deelbeeld). Getest is alleen in Chromium.
+- [ ] **Optioneel voor 18/20:** losse kleurwaarden in `site/stijl.css` (o.a. hero `#f4f6fb`/`#07080d`, `#6d7384` in
+      `.hub-chips`, `.ov-gegevens dt`) omzetten naar de variabelen. Let op: die staan op witte vlakken binnen donkere
+      pagina's, dus `var(--zacht2)` zou daar de donkere waarde pakken.
+- [ ] **Overige schermafbeeldingen nalopen** op oude grafieken: alleen rapportage en dashboard zijn vernieuwd.
