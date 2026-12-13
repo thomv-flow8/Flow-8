@@ -210,7 +210,8 @@
     // telefoon: stilstaand beeld uit het mobiele blok (de liggende poster valt daar verkeerd bij)
     if (rit.dataset.posterMobiel && matchMedia('(max-width: 820px)').matches) rit.poster = rit.dataset.posterMobiel;
     if (stil) { rit.removeAttribute('autoplay'); rit.pause(); }
-    const rk = speelKnop(rit);
+    // Bij "minder beweging" kiest de browser geen bron (media-voorwaarde in de HTML); pas op de afspeelknop laden.
+    const rk = speelKnop(rit, () => { if (rit.currentSrc) return; rit.querySelectorAll('source').forEach(s => { s.media = s.media.replace('(prefers-reduced-motion: no-preference) and ', '').replace('(prefers-reduced-motion: no-preference)', ''); }); rit.load(); });
     if (!stil) zichtbaar(rit, rk.speel, () => rit.pause());
     // De tijdlijn loopt mee met de video; klikken springt naar die plek.
     const knoppen = [...document.querySelectorAll('.held-tijdlijn button')];
