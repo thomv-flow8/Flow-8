@@ -180,8 +180,9 @@
   };
 
   // Slotbeeld: de lus pas laden als hij bijna in beeld is, en buiten beeld pauzeren.
-  // Bij "minder beweging" blijft het de poster (het stilstaande overzicht).
+  // Bij "minder beweging" blijft het de poster (alle vier schermen aan).
   const slot = document.getElementById('slot-lus');
+  if (slot && slot.dataset.posterMobiel && matchMedia('(max-width: 820px)').matches) slot.poster = slot.dataset.posterMobiel;
   if (slot && !stil) {
     let geladen = false;
     zichtbaar(slot, () => {

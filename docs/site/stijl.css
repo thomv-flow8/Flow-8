@@ -620,6 +620,8 @@ p,li,summary{text-wrap:pretty}
   .vk-kop{left:18px;top:18px;right:18px}
   .vk-tekst{left:18px;right:18px;bottom:18px;font-size:15px}
   .slot{padding-top:80px}
+  /* telefoon: het slotbeeld staand (4:5), zodat de vier apparaten groot genoeg zijn */
+  .slot-beeld{width:100%;aspect-ratio:1080/1350;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 88%,transparent)}
 }
 @media (max-width:520px){
   .volg-kaart{aspect-ratio:360/580}
