@@ -8,7 +8,7 @@
 @font-face{font-family:'Syne';src:url(fonts/Syne-800.woff2) format('woff2');font-weight:800;font-display:swap}
 @font-face{font-family:'Inter Tight';src:url(fonts/InterTight-500.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Inter Tight';src:url(fonts/InterTight-600.woff2) format('woff2');font-weight:600;font-display:swap}
-:root{--bg:#eef0f4;--bg-rand:#dde1e8;--vlak:#fff;--vlak2:#f2f4f8;--lijn:#e2e5eb;--tekst:#0d0f14;--zacht:#565c6b;--zacht2:#6d7384;--knop:#0d0f14;--knop-tekst:#fff;--acc:#4f6ef5;--acc-t:#2f4bc8;--cyaan:#1a9fc2;--glas:rgba(255,255,255,.82);--glas-lijn:rgba(13,15,20,.08)}
+:root{--bg:#eef0f4;--bg-rand:#dde1e8;--vlak:#fff;--vlak2:#f2f4f8;--lijn:#e2e5eb;--tekst:#0d0f14;--zacht:#565c6b;--zacht2:#636979;--knop:#0d0f14;--knop-tekst:#fff;--acc:#4f6ef5;--acc-t:#2f4bc8;--cyaan:#1a9fc2;--glas:rgba(255,255,255,.82);--glas-lijn:rgba(13,15,20,.08)}
 [data-thema="donker"]{--bg:#07080d;--bg-rand:#030407;--vlak:#12151e;--vlak2:#1a1e2b;--lijn:#262b3d;--tekst:#f4f6fb;--zacht:#a8aec0;--zacht2:#868da3;--knop:#f4f6fb;--knop-tekst:#0d0f14;--acc-t:#93a6ff;--cyaan:#7fe0f5;--glas:rgba(10,13,21,.62);--glas-lijn:rgba(255,255,255,.1)}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -303,7 +303,7 @@ svg{display:block;flex-shrink:0}
 @media (prefers-reduced-motion:reduce){.m::after,.beeld .schaal::after{animation:none}}
 /* slotzin links, de bundel rechts ervan */
 /* ── Afwisselend licht en donker: in lichte banden dragen alleen de donkere blokken het licht ── */
-.band-licht{background:#f3f4f7;color:#0d0f14;--tekst:#0d0f14;--zacht:#565c6b;--zacht2:#6d7384;--lijn:#e2e5eb;--vlak:#fff;--vlak2:#eef0f4;--acc-t:#2f4bc8;--knop:#0d0f14;--knop-tekst:#fff}
+.band-licht{background:#f3f4f7;color:#0d0f14;--tekst:#0d0f14;--zacht:#565c6b;--zacht2:#636979;--lijn:#e2e5eb;--vlak:#fff;--vlak2:#eef0f4;--acc-t:#2f4bc8;--knop:#0d0f14;--knop-tekst:#fff}
 .band-licht::before,.band-licht + .sectie::before{display:none}
 .band-licht .tegel,.band-licht .stappen3 li,.band-licht .licht-kaart,.band-licht .waarom{background:#0c0f16!important;border:1px solid rgba(255,255,255,.06)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#f4f6fb;--tekst:#f4f6fb;--zacht:#a8aec0;--zacht2:#868da3;--lijn:#262b3d;--acc-t:#9fb3ff}
 .band-licht .tegel::before,.band-licht .stappen3 li::before,.band-licht .licht-kaart::before{background:radial-gradient(80% 85% at 50% -15%,rgba(200,244,255,1),rgba(127,224,245,.75) 22%,rgba(79,110,245,.6) 42%,rgba(124,92,255,.22) 64%,transparent 80%)!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Crect width='3' height='3' fill-opacity='.45'/%3E%3Crect width='2.2' height='2.2'/%3E%3C/svg%3E");-webkit-mask-size:3px 3px;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Crect width='3' height='3' fill-opacity='.45'/%3E%3Crect width='2.2' height='2.2'/%3E%3C/svg%3E");mask-size:3px 3px}
@@ -814,7 +814,7 @@ p,li,summary{text-wrap:pretty}
 .ov-citaat li b{color:#0d0f14;font-size:16.5px;font-weight:600}
 .ov-lijst{perspective:none;padding:34px 40px;border-radius:20px;background:#fff;border:1px solid #e2e5eb;align-items:start}
 @media (max-width:900px){.ov-citaat{grid-template-columns:1fr;gap:28px;padding:28px}.ov-lijst{padding:26px}}
-.band-licht.wit .tegel,.band-licht.wit .stappen3 li{color:#0d0f14!important;--tekst:#0d0f14;--zacht:#565c6b;--zacht2:#6d7384}
+.band-licht.wit .tegel,.band-licht.wit .stappen3 li{color:#0d0f14!important;--tekst:#0d0f14;--zacht:#565c6b;--zacht2:#636979}
 .band-licht.wit .tegel h3,.band-licht.wit .stappen3 h3{color:#0d0f14}
 .band-licht.wit .tegel .ico{background:color-mix(in srgb,var(--acc) 10%,#fff);color:#2f4bc8}
 /* Open tegels: geen kader, alleen een lijn erboven (rustiger dan een raster vol lege kaarten) */
