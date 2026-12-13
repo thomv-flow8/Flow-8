@@ -189,6 +189,8 @@ svg{display:block;flex-shrink:0}
 .voet nav{display:grid;gap:8px;align-content:start}
 .voet nav b{color:var(--tekst);font-weight:600;margin-bottom:4px}
 .voet nav a:hover{color:var(--tekst)}
+/* touchscherm: footerlinks 44 px hoog (padding i.p.v. tussenruimte, zelfde ritme in beeld) */
+@media (pointer:coarse){.voet nav{gap:0}.voet nav b{margin-bottom:2px}.voet nav a{padding:11px 0}.voet-o a{display:inline-block;padding:12px 0}}
 .voet-o{margin-top:48px;padding-top:20px;border-top:1px solid var(--lijn);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
 
 /* Register: dossier van één machine met koppelingen */
